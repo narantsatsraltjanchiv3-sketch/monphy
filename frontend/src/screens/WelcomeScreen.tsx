@@ -1,13 +1,18 @@
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
-import { Button } from '../components/Button'
-import { GoogleIcon } from '../components/icons'
+import { Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { useAuth } from '../auth/useAuth'
+import { GoogleSignInButton } from '../components/GoogleSignInButton'
 import { LanguageSwitch } from '../components/LanguageSwitch'
 import { Logo } from '../components/Logo'
 
 export function WelcomeScreen() {
   const { t } = useTranslation()
+  const { user } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
+  const from = (location.state as { from?: string } | null)?.from ?? '/home'
+
+  if (user) return <Navigate to={from} replace />
 
   return (
     <div className="flex min-h-svh flex-col bg-white px-5 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
@@ -25,15 +30,8 @@ export function WelcomeScreen() {
       </main>
 
       <div className="mx-auto w-full max-w-sm pb-10">
-        {/* TODO(Prompt 4): replace with real Google sign-in. For now it opens Home. */}
-        <Button
-          variant="secondary"
-          fullWidth
-          icon={<GoogleIcon />}
-          onClick={() => navigate('/home')}
-        >
-          {t('welcome.google')}
-        </Button>
+        <GoogleSignInButton onSuccess={() => navigate(from, { replace: true })} />
+        <p className="mt-4 text-center text-sm text-balance text-muted">{t('auth.privacyNote')}</p>
       </div>
     </div>
   )

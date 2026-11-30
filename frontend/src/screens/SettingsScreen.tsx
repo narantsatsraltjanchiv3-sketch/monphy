@@ -1,0 +1,64 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../auth/useAuth'
+import { Button } from '../components/Button'
+import { LanguageSwitch } from '../components/LanguageSwitch'
+
+export function SettingsScreen() {
+  const { t } = useTranslation()
+  const { user, signOut } = useAuth()
+  const navigate = useNavigate()
+  const [photoFailed, setPhotoFailed] = useState(false)
+
+  if (!user) return null
+
+  return (
+    <div>
+      <h1 className="text-3xl font-bold tracking-tight">{t('nav.settings')}</h1>
+
+      <section className="mt-6 flex items-center gap-4 rounded-3xl border border-line bg-card p-5">
+        {user.picture && !photoFailed ? (
+          <img
+            src={user.picture}
+            alt=""
+            width={56}
+            height={56}
+            referrerPolicy="no-referrer"
+            onError={() => setPhotoFailed(true)}
+            className="h-14 w-14 rounded-full object-cover"
+          />
+        ) : (
+          <span
+            aria-hidden
+            className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-xl font-bold text-white"
+          >
+            {user.name.charAt(0).toUpperCase()}
+          </span>
+        )}
+        <div className="min-w-0">
+          <p className="text-sm text-muted">{t('auth.signedInAs')}</p>
+          <p className="truncate text-lg font-semibold">{user.name}</p>
+          <p className="truncate text-muted">{user.email}</p>
+        </div>
+      </section>
+
+      <section className="mt-4 flex items-center justify-between gap-4 rounded-3xl border border-line bg-card p-5">
+        <span className="font-semibold">{t('lang.label')}</span>
+        <LanguageSwitch />
+      </section>
+
+      <Button
+        variant="secondary"
+        fullWidth
+        className="mt-6"
+        onClick={() => {
+          signOut()
+          navigate('/welcome', { replace: true })
+        }}
+      >
+        {t('auth.signOut')}
+      </Button>
+    </div>
+  )
+}

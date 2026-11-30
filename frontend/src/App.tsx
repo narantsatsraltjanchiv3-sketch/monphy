@@ -1,8 +1,10 @@
 import { useCallback, useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
+import { RequireAuth } from './auth/RequireAuth'
 import { AppShell } from './components/AppShell'
 import { ComingSoonScreen } from './screens/ComingSoonScreen'
 import { HomeScreen } from './screens/HomeScreen'
+import { SettingsScreen } from './screens/SettingsScreen'
 import { SplashScreen } from './screens/SplashScreen'
 import { WelcomeScreen } from './screens/WelcomeScreen'
 
@@ -14,15 +16,21 @@ export default function App() {
     <>
       {!splashDone && <SplashScreen onDone={finishSplash} />}
       <Routes>
+        {/* Public */}
         <Route path="/" element={<Navigate to="/welcome" replace />} />
         <Route path="/welcome" element={<WelcomeScreen />} />
-        <Route element={<AppShell />}>
-          <Route path="/home" element={<HomeScreen />} />
-          <Route path="/images" element={<ComingSoonScreen titleKey="nav.images" />} />
-          <Route path="/formulas" element={<ComingSoonScreen titleKey="nav.formulas" />} />
-          <Route path="/teacher" element={<ComingSoonScreen titleKey="nav.teacher" />} />
-          <Route path="/settings" element={<ComingSoonScreen titleKey="nav.settings" />} />
+
+        {/* Signed-in only */}
+        <Route element={<RequireAuth />}>
+          <Route element={<AppShell />}>
+            <Route path="/home" element={<HomeScreen />} />
+            <Route path="/images" element={<ComingSoonScreen titleKey="nav.images" />} />
+            <Route path="/formulas" element={<ComingSoonScreen titleKey="nav.formulas" />} />
+            <Route path="/teacher" element={<ComingSoonScreen titleKey="nav.teacher" />} />
+            <Route path="/settings" element={<SettingsScreen />} />
+          </Route>
         </Route>
+
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>

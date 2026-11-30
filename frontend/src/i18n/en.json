@@ -14,14 +14,19 @@
   },
   "welcome": {
     "title": "Welcome to MonPhy",
-    "subtitle": "A physics app for students in grades 6–12 and college",
-    "google": "Continue with Google"
+    "subtitle": "A physics app for students in grades 6–12 and college"
   },
   "home": {
     "greeting": "Hi there!",
     "question": "What do you want to study today?",
-    "images": { "title": "Physics Images", "subtitle": "Grades 6–12" },
-    "formulas": { "title": "Physics Formulas", "subtitle": "Sorted by topic" },
+    "images": {
+      "title": "Physics Images",
+      "subtitle": "Grades 6–12"
+    },
+    "formulas": {
+      "title": "Physics Formulas",
+      "subtitle": "Sorted by topic"
+    },
     "teacher": "AI Teacher",
     "teacherHint": "Connect Gemini first"
   },
@@ -33,5 +38,20 @@
     "teacher": "Teacher",
     "settings": "Settings"
   },
-  "common": { "comingSoon": "Coming soon" }
+  "common": {
+    "comingSoon": "Coming soon"
+  },
+  "auth": {
+    "loading": "Loading Google sign-in…",
+    "signingIn": "Signing in…",
+    "retry": "Try again",
+    "signOut": "Sign out",
+    "signedInAs": "Signed in as",
+    "privacyNote": "We use your Google account only to know who you are.",
+    "errors": {
+      "config": "Google sign-in is not set up yet. The admin needs to set VITE_GOOGLE_CLIENT_ID.",
+      "network": "Could not reach Google. Check your internet connection and try again.",
+      "failed": "Sign-in failed. Please try again."
+    }
+  }
 }
