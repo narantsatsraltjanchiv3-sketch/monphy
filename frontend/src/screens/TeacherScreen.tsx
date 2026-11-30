@@ -25,6 +25,8 @@ import {
 } from '../teacher/prompt'
 import { useTeacherSettings } from '../teacher/settings'
 import { useTeacherChat } from '../teacher/useTeacherChat'
+import { pickSample } from '../visuals/samples'
+import { VisualsPanel } from '../visuals/VisualsPanel'
 import { ConnectGeminiScreen } from './ConnectGeminiScreen'
 
 const MAX_PHOTOS = 3
@@ -167,6 +169,7 @@ function TeacherChat({ client, userId }: { client: GeminiClient; userId: string 
   const [attaching, setAttaching] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
   const [confirmClear, setConfirmClear] = useState(false)
+  const [visualTopic, setVisualTopic] = useState<string | null>(null)
   const fileInput = useRef<HTMLInputElement>(null)
   const bottom = useRef<HTMLDivElement>(null)
 
@@ -397,6 +400,17 @@ function TeacherChat({ client, userId }: { client: GeminiClient; userId: string 
           aria-label={t('teacher.quickLabel')}
           className="-mx-4 mb-2 flex gap-2 overflow-x-auto px-4 pb-1"
         >
+          <button
+            type="button"
+            onClick={() => {
+              const lastQuestion =
+                [...chat.messages].reverse().find((m) => m.role === 'user' && m.text)?.text ?? ''
+              setVisualTopic(text.trim() || lastQuestion)
+            }}
+            className="min-h-9 shrink-0 rounded-full border border-accent/40 bg-accent/5 px-3 text-sm font-semibold whitespace-nowrap text-accent hover:border-accent focus-visible:outline-2 focus-visible:outline-accent"
+          >
+            {t('visuals.visualize')}
+          </button>
           {QUICK_ACTIONS.map((a) => (
             <button
               key={a}
@@ -506,6 +520,29 @@ function TeacherChat({ client, userId }: { client: GeminiClient; userId: string 
         </form>
         <p className="mt-1.5 text-center text-xs text-muted">{t('teacher.disclaimer')}</p>
       </div>
+
+      {visualTopic !== null && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={t('visuals.title')}
+          className="fixed inset-0 z-40 overflow-y-auto bg-white"
+        >
+          <div className="mx-auto flex max-w-3xl flex-col gap-4 px-4 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(2rem+env(safe-area-inset-bottom))]">
+            <div className="flex items-center justify-between">
+              <h2 className="text-2xl font-bold tracking-tight">{t('visuals.title')}</h2>
+              <Button
+                variant="secondary"
+                className="min-h-10 px-4"
+                onClick={() => setVisualTopic(null)}
+              >
+                {t('visuals.close')}
+              </Button>
+            </div>
+            <VisualsPanel topic={visualTopic} suggestedSample={pickSample(visualTopic)} />
+          </div>
+        </div>
+      )}
     </div>
   )
 }

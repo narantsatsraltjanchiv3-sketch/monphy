@@ -174,7 +174,9 @@
     "grade": "Grade {{grade}}",
     "college": "University",
     "explain": "Explain with AI Teacher",
-    "explainSoon": "The AI Teacher explains this formula step by step."
+    "explainSoon": "The AI Teacher explains this formula step by step.",
+    "tabFormula": "Formula",
+    "tabVisuals": "Visuals"
   },
   "teacher": {
     "title": "AI Teacher",
@@ -218,5 +220,41 @@
     "you": "You",
     "teacherName": "MonPhy Teacher",
     "historyNote": "Your chat history is saved only on this device."
+  },
+  "visuals": {
+    "title": "Visuals",
+    "visualize": "Visualize",
+    "close": "Close",
+    "topicLabel": "What should we visualize?",
+    "modes": {
+      "diagram": "Diagram",
+      "animation": "Animation",
+      "illustration": "AI illustration",
+      "examples": "Examples"
+    },
+    "generateDiagram": "Draw diagram",
+    "generateAnimation": "Create animation",
+    "generateIllustration": "Create illustration",
+    "generating": "Gemini is drawing… (10–40 seconds)",
+    "tryAgain": "Try again",
+    "downloadSvg": "Download SVG",
+    "downloadPng": "Download PNG",
+    "play": "Play",
+    "pause": "Pause",
+    "reset": "Reset",
+    "noControls": "This animation has no controls.",
+    "frameTitle": "Physics animation",
+    "diagramAlt": "{{topic}} — diagram",
+    "fallbackNote": "Gemini couldn't build an animation, so here's a ready-made example instead.",
+    "illustrationUnavailable": "Your Gemini account can't generate images. Diagrams and animations work on every account.",
+    "needKey": "Connect Gemini to create new visuals. The ready-made examples always work.",
+    "warning": "AI visuals can contain mistakes. Check them against your textbook.",
+    "errors": {
+      "no-svg": "Gemini didn't return a valid diagram. Please try again.",
+      "no-html": "Gemini didn't return a valid animation. Please try again.",
+      "too-big": "Gemini's visual was too large. Please try again.",
+      "invalid": "The visual was in the wrong format. Please try again.",
+      "runtime": "The animation hit an error. Try again or look at a ready-made example."
+    }
   }
 }

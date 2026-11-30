@@ -135,7 +135,13 @@ async function toGeminiError(res: Response): Promise<GeminiError> {
 }
 
 type Candidate = {
-  content?: { parts?: { text?: string; thought?: boolean }[] }
+  content?: {
+    parts?: {
+      text?: string
+      thought?: boolean
+      inlineData?: { mimeType?: string; data?: string }
+    }[]
+  }
   finishReason?: string
 }
 type GenerateResponse = {
@@ -296,6 +302,46 @@ export function createGeminiClient({
       } finally {
         reader.releaseLock()
       }
+    },
+
+    /** Image-generation models this key can use (may be none on free accounts). */
+    async listImageModels(signal?: AbortSignal): Promise<GeminiModel[]> {
+      const res = await request(`${GEMINI_BASE_URL}/models?pageSize=200`, { method: 'GET', signal })
+      const data = (await res.json()) as {
+        models?: { name: string; displayName?: string; supportedGenerationMethods?: string[] }[]
+      }
+      return (data.models ?? [])
+        .filter(
+          (m) =>
+            m.supportedGenerationMethods?.includes('generateContent') &&
+            /gemini.*image/i.test(m.name),
+        )
+        .map((m) => ({ id: m.name.replace(/^models\//, ''), label: m.displayName || m.name }))
+    },
+
+    /** Native image generation (Gemini image models). Returns the first image in the answer. */
+    async generateImage(
+      prompt: string,
+      model: string,
+      signal?: AbortSignal,
+    ): Promise<{ mimeType: string; data: string }> {
+      const res = await request(`${modelPath(model)}:generateContent`, {
+        method: 'POST',
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: { responseModalities: ['TEXT', 'IMAGE'] },
+        }),
+        signal,
+      })
+      const data = (await res.json()) as GenerateResponse & {
+        candidates?: {
+          content?: { parts?: { inlineData?: { mimeType?: string; data?: string } }[] }
+        }[]
+      }
+      assertNotBlocked(data, false)
+      const part = data.candidates?.[0]?.content?.parts?.find((p) => p.inlineData?.data)
+      if (!part?.inlineData?.data) throw new GeminiError('unknown', 'No image in answer')
+      return { mimeType: part.inlineData.mimeType || 'image/png', data: part.inlineData.data }
     },
 
     /** Tiny request to prove the key and model work. */
