@@ -1,0 +1,44 @@
+{
+  "name": "monphy-frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint src",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "preview": "vite preview",
+    "docker:up": "docker compose -f ../docker-compose.yml up -d --build frontend",
+    "docker:down": "docker compose -f ../docker-compose.yml --profile prod --profile backend down",
+    "docker:build": "docker compose -f ../docker-compose.yml --profile prod build frontend-prod",
+    "docker:test": "docker compose -f ../docker-compose.yml run --rm --no-deps frontend npm test"
+  },
+  "dependencies": {
+    "i18next": "^27.2.10",
+    "i18next-browser-languagedetector": "^8.3.1",
+    "katex": "^0.19.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-i18next": "^18.0.3",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jsdom": "^31.0.1",
+    "oxlint": "^1.94.0",
+    "prettier": "^3.10.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}

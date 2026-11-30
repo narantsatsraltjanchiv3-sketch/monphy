@@ -1,0 +1,21 @@
+# Dependencies and builds
+node_modules/
+dist/
+dev-dist/
+.aws-sam/
+coverage/
+
+# Secrets (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*secret*
+credentials*
+
+# OS / editor
+.DS_Store
+*.log
+.vscode/*
+!.vscode/extensions.json
