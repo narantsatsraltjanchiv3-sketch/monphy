@@ -90,7 +90,7 @@
     "statusNotConnected": "Not connected",
     "manage": "Manage",
     "connect": "Connect",
-    "signOutNote": "Signing out deletes your Gemini key from this device.",
+    "signOutNote": "Signing out deletes your Gemini key and AI Teacher history from this device.",
     "limits": {
       "title": "About free limits",
       "body": "Free keys have a daily limit on how many questions you can ask. If you need more, you can upgrade your own Google AI plan. MonPhy never charges you for it."
@@ -145,8 +145,7 @@
       "downloadFailed": "Download failed. Please try again.",
       "zoomHint": "Pinch to zoom, or double-tap to zoom in.",
       "askTeacher": "Ask AI Teacher",
-      "looksWrong": "Looks wrong? Asking the AI Teacher is",
-      "comingSoon": "coming soon."
+      "looksWrong": "Confusing or looks wrong? Ask the AI Teacher."
     }
   },
   "formulas": {
@@ -175,6 +174,49 @@
     "grade": "Grade {{grade}}",
     "college": "University",
     "explain": "Explain with AI Teacher",
-    "explainSoon": "AI Teacher explanations are coming soon."
+    "explainSoon": "The AI Teacher explains this formula step by step."
+  },
+  "teacher": {
+    "title": "AI Teacher",
+    "needKey": "Connect your own Gemini first to talk with the AI Teacher.",
+    "greeting": "Hi! I'm the MonPhy Teacher.",
+    "intro": "Type a physics question or send a photo of a problem. I'll explain it step by step.",
+    "example1": "What is pressure?",
+    "example2": "Explain Newton's second law with an example",
+    "example3": "Why is the sky blue?",
+    "grade": "Grade",
+    "difficulty": "Level",
+    "easy": "Easy",
+    "medium": "Medium",
+    "hard": "Hard",
+    "quickLabel": "Quick actions",
+    "quick": {
+      "solve": "Solve this problem",
+      "simple": "Explain simply",
+      "similar": "Similar problem",
+      "check": "Check my answer"
+    },
+    "placeholder": "Type your question…",
+    "inputLabel": "Question",
+    "send": "Send",
+    "stop": "Stop",
+    "attachPhoto": "Attach a photo",
+    "removeAttachment": "Remove attachment",
+    "photo": "Photo",
+    "attaching": "Attaching…",
+    "photoFailed": "Couldn't read that image. Try another one.",
+    "tooManyPhotos": "You can attach up to 3 photos at a time.",
+    "thinking": "Thinking…",
+    "retry": "Try again",
+    "empty": "Gemini didn't send an answer. Please try again.",
+    "offline": "You're offline. Send again when you're connected.",
+    "disclaimer": "AI can make mistakes. Check with your textbook.",
+    "deleteHistory": "Delete history",
+    "confirmDelete": "Delete the whole conversation?",
+    "yesDelete": "Yes, delete",
+    "cancel": "Cancel",
+    "you": "You",
+    "teacherName": "MonPhy Teacher",
+    "historyNote": "Your chat history is saved only on this device."
   }
 }

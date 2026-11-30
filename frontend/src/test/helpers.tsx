@@ -41,7 +41,7 @@ export function signInStored(user: UserProfile = testUser) {
   localStorage.setItem('monphy.profile', JSON.stringify(user))
 }
 
-export function renderApp(path: string) {
+export function renderApp(path: string | { pathname: string; state?: unknown }) {
   return render(
     <AuthProvider>
       <GeminiProvider>

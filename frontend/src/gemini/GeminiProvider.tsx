@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react
 import { useAuth } from '../auth/useAuth'
 import { createGeminiClient, DEFAULT_MODEL, GeminiError, modelCandidates } from '../lib/gemini'
 import { deleteApiKey, hasStoredApiKey, loadApiKey, saveApiKey } from '../lib/keyStore'
+import { deleteAllChats } from '../teacher/chatStore'
 import { GeminiContext, type GeminiStatus } from './useGemini'
 
 const MODEL_KEY = 'monphy.gemini.model'
@@ -28,6 +29,7 @@ export function GeminiProvider({ children }: { children: ReactNode }) {
     const run = async () => {
       if (!userId) {
         if (hasStoredApiKey()) await deleteApiKey()
+        await deleteAllChats() // shared devices: next student must not see this chat
         if (!cancelled) {
           setApiKey(null)
           setLoadedFor(null)

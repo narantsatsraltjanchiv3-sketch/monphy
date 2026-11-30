@@ -6,6 +6,7 @@ import { ChevronIcon, TeacherIcon } from '../../components/icons'
 import { ZoomableImage, type ZoomHandle } from '../../components/ZoomableImage'
 import type { ImageItem } from '../../content/types'
 import { downloadImage } from '../../lib/download'
+import { teacherState } from '../../teacher/launch'
 import { useLocalized } from '../../lib/useLocalized'
 
 type Props = { items: ImageItem[]; basePath: string }
@@ -183,13 +184,19 @@ export function ImageViewer({ items, basePath }: Props) {
             >
               {t(downloadState === 'busy' ? 'images.viewer.downloading' : 'images.viewer.download')}
             </Button>
-            {/* Prompt 8 wires this to the AI Teacher */}
-            <Button variant="secondary" disabled icon={<TeacherIcon />} aria-describedby="ask-soon">
+            <Button
+              variant="secondary"
+              icon={<TeacherIcon />}
+              aria-describedby="ask-soon"
+              onClick={() =>
+                navigate('/teacher', { state: teacherState({ kind: 'image', imageId: item.id }) })
+              }
+            >
               {t('images.viewer.askTeacher')}
             </Button>
           </div>
           <p id="ask-soon" className="mt-2 text-center text-sm text-muted sm:text-right">
-            {t('images.viewer.looksWrong')} {t('images.viewer.comingSoon')}
+            {t('images.viewer.looksWrong')}
           </p>
           {downloadState === 'failed' && (
             <p role="alert" className="mt-2 text-sm text-accent">

@@ -2,7 +2,6 @@ import { useCallback, useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { RequireAuth } from './auth/RequireAuth'
 import { AppShell } from './components/AppShell'
-import { ComingSoonScreen } from './screens/ComingSoonScreen'
 import { ConnectGeminiScreen } from './screens/ConnectGeminiScreen'
 import { FavoritesScreen } from './screens/formulas/FavoritesScreen'
 import { FormulaScreen } from './screens/formulas/FormulaScreen'
@@ -14,6 +13,7 @@ import { ImagesScreen } from './screens/images/ImagesScreen'
 import { TopicScreen } from './screens/images/TopicScreen'
 import { SettingsScreen } from './screens/SettingsScreen'
 import { SplashScreen } from './screens/SplashScreen'
+import { TeacherScreen } from './screens/TeacherScreen'
 import { WelcomeScreen } from './screens/WelcomeScreen'
 
 export default function App() {
@@ -39,7 +39,7 @@ export default function App() {
             <Route path="/formulas/favorites" element={<FavoritesScreen />} />
             <Route path="/formulas/:topicId" element={<FormulaTopicScreen />} />
             <Route path="/formulas/:topicId/:formulaId" element={<FormulaScreen />} />
-            <Route path="/teacher" element={<ComingSoonScreen titleKey="nav.teacher" />} />
+            <Route path="/teacher" element={<TeacherScreen />} />
             <Route path="/settings" element={<SettingsScreen />} />
             <Route path="/connect-gemini" element={<ConnectGeminiScreen />} />
           </Route>

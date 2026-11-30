@@ -36,7 +36,7 @@ test('topic → formula detail with KaTeX, variables, usage, example and grades'
   expect(screen.getByRole('heading', { name: 'Хэзээ хэрэглэх вэ?' })).toBeInTheDocument()
   expect(screen.getByRole('heading', { name: 'Жишээ' })).toBeInTheDocument()
   expect(screen.getByText('9-р анги')).toBeInTheDocument()
-  expect(screen.getByRole('button', { name: /AI багшаар тайлбарлуулах/ })).toBeDisabled()
+  expect(screen.getByRole('button', { name: /AI багшаар тайлбарлуулах/ })).toBeEnabled()
 })
 
 test('copy puts the LaTeX on the clipboard', async () => {

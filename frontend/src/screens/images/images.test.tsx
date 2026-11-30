@@ -31,7 +31,7 @@ test('grade → topic → gallery → full-screen viewer', async () => {
   expect(within(dialog).getByText(/v = s \/ t/)).toBeInTheDocument()
   expect(within(dialog).getByText('1 / 2')).toBeInTheDocument()
   expect(within(dialog).getByRole('button', { name: 'Татаж авах' })).toBeEnabled()
-  expect(within(dialog).getByRole('button', { name: /AI багшаас асуух/ })).toBeDisabled()
+  expect(within(dialog).getByRole('button', { name: /AI багшаас асуух/ })).toBeEnabled()
 })
 
 test('viewer: next/previous, Escape closes', async () => {

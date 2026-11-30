@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Navigate, useParams } from 'react-router-dom'
+import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { BackLink } from '../../components/BackLink'
 import { Button } from '../../components/Button'
 import { FavoriteButton } from '../../components/FavoriteButton'
@@ -8,6 +8,7 @@ import { TeacherIcon } from '../../components/icons'
 import { MathText, Tex } from '../../components/Tex'
 import { getFormula, getFormulaTopic } from '../../content/formulaRepo'
 import { copyText } from '../../lib/clipboard'
+import { teacherState } from '../../teacher/launch'
 import { useAsync } from '../../lib/useAsync'
 import { useLocalized } from '../../lib/useLocalized'
 
@@ -28,6 +29,7 @@ export function FormulaScreen() {
     formula: await getFormula(formulaId),
     topic: await getFormulaTopic(topicId),
   }))
+  const navigate = useNavigate()
   const [copied, setCopied] = useState<'idle' | 'ok' | 'fail'>('idle')
 
   useEffect(() => {
@@ -74,8 +76,16 @@ export function FormulaScreen() {
               ? t('formulas.copyFailed')
               : t('formulas.copy')}
         </Button>
-        {/* Prompt 8 wires this to the AI Teacher */}
-        <Button variant="secondary" disabled icon={<TeacherIcon />} aria-describedby="explain-soon">
+        <Button
+          variant="secondary"
+          icon={<TeacherIcon />}
+          aria-describedby="explain-soon"
+          onClick={() =>
+            navigate('/teacher', {
+              state: teacherState({ kind: 'formula', formulaId: formula.id }),
+            })
+          }
+        >
           {t('formulas.explain')}
         </Button>
       </div>
