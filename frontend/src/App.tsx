@@ -5,6 +5,9 @@ import { AppShell } from './components/AppShell'
 import { ComingSoonScreen } from './screens/ComingSoonScreen'
 import { ConnectGeminiScreen } from './screens/ConnectGeminiScreen'
 import { HomeScreen } from './screens/HomeScreen'
+import { GradeScreen } from './screens/images/GradeScreen'
+import { ImagesScreen } from './screens/images/ImagesScreen'
+import { TopicScreen } from './screens/images/TopicScreen'
 import { SettingsScreen } from './screens/SettingsScreen'
 import { SplashScreen } from './screens/SplashScreen'
 import { WelcomeScreen } from './screens/WelcomeScreen'
@@ -25,7 +28,9 @@ export default function App() {
         <Route element={<RequireAuth />}>
           <Route element={<AppShell />}>
             <Route path="/home" element={<HomeScreen />} />
-            <Route path="/images" element={<ComingSoonScreen titleKey="nav.images" />} />
+            <Route path="/images" element={<ImagesScreen />} />
+            <Route path="/images/:grade" element={<GradeScreen />} />
+            <Route path="/images/:grade/:topicId/:imageId?" element={<TopicScreen />} />
             <Route path="/formulas" element={<ComingSoonScreen titleKey="nav.formulas" />} />
             <Route path="/teacher" element={<ComingSoonScreen titleKey="nav.teacher" />} />
             <Route path="/settings" element={<SettingsScreen />} />

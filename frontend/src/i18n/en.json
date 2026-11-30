@@ -114,5 +114,39 @@
       "code": "(code {{code}})"
     },
     "savedButBusy": "Your key is valid and saved, but the test answer didn't come through:"
+  },
+  "images": {
+    "title": "Physics Images",
+    "subtitle": "Pick your grade, then a topic",
+    "grade": "Grade {{grade}}",
+    "topicCount_one": "{{count}} topic",
+    "topicCount_other": "{{count}} topics",
+    "imageCount_one": "{{count}} image",
+    "imageCount_other": "{{count}} images",
+    "searchLabel": "Search images",
+    "searchPlaceholder": "Speed, magnet, prism…",
+    "searchResults": "Results for “{{query}}”",
+    "noResults": "Nothing found. Try another word.",
+    "clearSearch": "Clear",
+    "back": "Back",
+    "allTopics": "All",
+    "allImages": "All images",
+    "filterLabel": "Filter by topic",
+    "notFound": "Image not found",
+    "viewer": {
+      "close": "Close",
+      "prev": "Previous image",
+      "next": "Next image",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "position": "{{index}} / {{total}}",
+      "download": "Download",
+      "downloading": "Downloading…",
+      "downloadFailed": "Download failed. Please try again.",
+      "zoomHint": "Pinch to zoom, or double-tap to zoom in.",
+      "askTeacher": "Ask AI Teacher",
+      "looksWrong": "Looks wrong? Asking the AI Teacher is",
+      "comingSoon": "coming soon."
+    }
   }
 }

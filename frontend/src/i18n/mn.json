@@ -114,5 +114,39 @@
       "code": "(код {{code}})"
     },
     "savedButBusy": "Түлхүүр зөв бөгөөд хадгалагдлаа. Гэхдээ туршилтын хариу ирсэнгүй:"
+  },
+  "images": {
+    "title": "Физикийн зургууд",
+    "subtitle": "Ангиа сонгоод, сэдвээр нь үзээрэй",
+    "grade": "{{grade}}-р анги",
+    "topicCount_one": "{{count}} сэдэв",
+    "topicCount_other": "{{count}} сэдэв",
+    "imageCount_one": "{{count}} зураг",
+    "imageCount_other": "{{count}} зураг",
+    "searchLabel": "Зураг хайх",
+    "searchPlaceholder": "Хурд, соронз, призм…",
+    "searchResults": "«{{query}}» хайлтын үр дүн",
+    "noResults": "Олдсонгүй. Өөр үгээр хайгаад үзээрэй.",
+    "clearSearch": "Цэвэрлэх",
+    "back": "Буцах",
+    "allTopics": "Бүгд",
+    "allImages": "Бүх зураг",
+    "filterLabel": "Сэдвээр шүүх",
+    "notFound": "Зураг олдсонгүй",
+    "viewer": {
+      "close": "Хаах",
+      "prev": "Өмнөх зураг",
+      "next": "Дараах зураг",
+      "zoomIn": "Томруулах",
+      "zoomOut": "Жижигрүүлэх",
+      "position": "{{index}} / {{total}}",
+      "download": "Татаж авах",
+      "downloading": "Татаж байна…",
+      "downloadFailed": "Татаж авч чадсангүй. Дахин оролдоно уу.",
+      "zoomHint": "Хоёр хуруугаар томруулж, хоёр товшвол ойртуулна.",
+      "askTeacher": "AI багшаас асуух",
+      "looksWrong": "Буруу юм шиг байна уу? AI багшаас асуух боломж",
+      "comingSoon": "удахгүй нэмэгдэнэ."
+    }
   }
 }
