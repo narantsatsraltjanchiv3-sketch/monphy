@@ -78,7 +78,7 @@ describe('Google sign-in flow', () => {
     const token = makeIdToken()
     google.respond(token)
 
-    expect(await screen.findByRole('heading', { name: 'Томьёо' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Физикийн томьёо' })).toBeInTheDocument()
     const stored = localStorage.getItem('monphy.profile') ?? ''
     expect(JSON.parse(stored)).toEqual(testUser)
     // The Google token must never be written to localStorage

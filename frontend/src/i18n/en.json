@@ -148,5 +148,33 @@
       "looksWrong": "Looks wrong? Asking the AI Teacher is",
       "comingSoon": "coming soon."
     }
+  },
+  "formulas": {
+    "title": "Physics Formulas",
+    "subtitle": "Pick a topic to find the formula you need",
+    "count_one": "{{count}} formula",
+    "count_other": "{{count}} formulas",
+    "searchLabel": "Search formulas",
+    "searchPlaceholder": "Speed, F = ma, pressure…",
+    "searchResults": "Results for “{{query}}”",
+    "noResults": "No formulas found. Try another word.",
+    "favorites": "Favorites",
+    "favoritesEmpty": "No favorites yet. Tap ☆ on a formula to add it.",
+    "addFavorite": "Add to favorites",
+    "removeFavorite": "Remove from favorites",
+    "copy": "Copy formula",
+    "copied": "Copied",
+    "copyFailed": "Couldn't copy",
+    "variables": "Symbols and units",
+    "symbol": "Symbol",
+    "meaning": "Meaning",
+    "unit": "Unit",
+    "usage": "When to use it",
+    "example": "Example",
+    "grades": "Usually studied in",
+    "grade": "Grade {{grade}}",
+    "college": "University",
+    "explain": "Explain with AI Teacher",
+    "explainSoon": "AI Teacher explanations are coming soon."
   }
 }
