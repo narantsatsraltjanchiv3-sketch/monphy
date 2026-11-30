@@ -53,5 +53,66 @@
       "network": "Could not reach Google. Check your internet connection and try again.",
       "failed": "Sign-in failed. Please try again."
     }
+  },
+  "gemini": {
+    "title": "Connect Gemini",
+    "intro": "MonPhy is a bridge to your own Gemini. You only need to add your key once.",
+    "steps": {
+      "1": {
+        "title": "Open Google AI Studio",
+        "body": "Tap the button below and sign in with your Google account."
+      },
+      "2": {
+        "title": "Create an API key",
+        "body": "Press “Create API key” and copy the key it shows."
+      },
+      "3": {
+        "title": "Paste it here",
+        "body": "Paste the key into the box below and press “Test and save”."
+      }
+    },
+    "screenshotSoon": "Screenshot coming soon",
+    "openStudio": "Open Google AI Studio",
+    "keyLabel": "Your Gemini API key",
+    "show": "Show",
+    "hide": "Hide",
+    "testSave": "Test and save",
+    "testing": "Checking your key…",
+    "cancel": "Cancel",
+    "connected": "Gemini connected",
+    "connectedHint": "You can now use the AI Teacher.",
+    "model": "Model",
+    "modelHint": "Flash models work best on free keys. Pick a stronger model if your account allows it.",
+    "replace": "Use a different key",
+    "disconnect": "Disconnect and delete key",
+    "settingsRow": "Gemini",
+    "statusConnected": "Connected",
+    "statusNotConnected": "Not connected",
+    "manage": "Manage",
+    "connect": "Connect",
+    "signOutNote": "Signing out deletes your Gemini key from this device.",
+    "limits": {
+      "title": "About free limits",
+      "body": "Free keys have a daily limit on how many questions you can ask. If you need more, you can upgrade your own Google AI plan. MonPhy never charges you for it."
+    },
+    "privacy": {
+      "title": "Where is your key stored?",
+      "body": "Your key is stored encrypted only in this browser on this device. It is sent directly to Google's Gemini and never to MonPhy's servers; we never store it. It is deleted when you press Disconnect or sign out."
+    },
+    "errors": {
+      "empty": "Please paste your key.",
+      "invalid-key": "That key doesn't work. Copy it again from AI Studio.",
+      "quota": "You've reached your free limit or sent too many questions. Wait a bit and try again.",
+      "retryIn": "Try again in {{seconds}} seconds.",
+      "model-unavailable": "This model isn't available for your key. Pick another model.",
+      "blocked": "Gemini declined to answer this. Try asking another way.",
+      "network": "Check your internet connection and try again.",
+      "server": "Gemini is busy right now. Please try again shortly.",
+      "aborted": "Request cancelled.",
+      "storage": "This browser couldn't save the key (maybe a private window).",
+      "unknown": "Something went wrong. Please try again.",
+      "code": "(code {{code}})"
+    },
+    "savedButBusy": "Your key is valid and saved, but the test answer didn't come through:"
   }
 }

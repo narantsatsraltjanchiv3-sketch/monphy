@@ -3,6 +3,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { RequireAuth } from './auth/RequireAuth'
 import { AppShell } from './components/AppShell'
 import { ComingSoonScreen } from './screens/ComingSoonScreen'
+import { ConnectGeminiScreen } from './screens/ConnectGeminiScreen'
 import { HomeScreen } from './screens/HomeScreen'
 import { SettingsScreen } from './screens/SettingsScreen'
 import { SplashScreen } from './screens/SplashScreen'
@@ -28,6 +29,7 @@ export default function App() {
             <Route path="/formulas" element={<ComingSoonScreen titleKey="nav.formulas" />} />
             <Route path="/teacher" element={<ComingSoonScreen titleKey="nav.teacher" />} />
             <Route path="/settings" element={<SettingsScreen />} />
+            <Route path="/connect-gemini" element={<ConnectGeminiScreen />} />
           </Route>
         </Route>
 

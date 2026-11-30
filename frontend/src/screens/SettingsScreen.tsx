@@ -1,14 +1,16 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
 import { Button } from '../components/Button'
 import { LanguageSwitch } from '../components/LanguageSwitch'
+import { useGemini } from '../gemini/useGemini'
 
 export function SettingsScreen() {
   const { t } = useTranslation()
   const { user, signOut } = useAuth()
   const navigate = useNavigate()
+  const { status: geminiStatus } = useGemini()
   const [photoFailed, setPhotoFailed] = useState(false)
 
   if (!user) return null
@@ -48,10 +50,30 @@ export function SettingsScreen() {
         <LanguageSwitch />
       </section>
 
+      <Link
+        to="/connect-gemini"
+        className="mt-4 flex items-center justify-between gap-4 rounded-3xl border border-line bg-card p-5 hover:border-neutral-300 focus-visible:outline-2 focus-visible:outline-accent"
+      >
+        <span>
+          <span className="block font-semibold">{t('gemini.settingsRow')}</span>
+          <span
+            className={`block text-sm ${geminiStatus === 'connected' ? 'text-green-700' : 'text-muted'}`}
+          >
+            {t(
+              geminiStatus === 'connected' ? 'gemini.statusConnected' : 'gemini.statusNotConnected',
+            )}
+          </span>
+        </span>
+        <span className="font-semibold text-accent">
+          {t(geminiStatus === 'connected' ? 'gemini.manage' : 'gemini.connect')}
+        </span>
+      </Link>
+
+      <p className="mt-6 text-sm text-muted">{t('gemini.signOutNote')}</p>
       <Button
         variant="secondary"
         fullWidth
-        className="mt-6"
+        className="mt-2"
         onClick={() => {
           signOut()
           navigate('/welcome', { replace: true })

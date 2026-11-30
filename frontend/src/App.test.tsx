@@ -30,13 +30,16 @@ test('welcome is in Mongolian by default and switches to English', () => {
   expect(document.documentElement.lang).toBe('en')
 })
 
-test('home has the two section cards and a disabled AI Teacher button', () => {
+test('home has the two section cards and a disabled AI Teacher button', async () => {
   signInStored()
   renderApp('/home')
   expect(screen.getByRole('link', { name: /Физикийн зургууд/ })).toHaveAttribute('href', '/images')
   expect(screen.getByRole('link', { name: /Физикийн томьёо/ })).toHaveAttribute('href', '/formulas')
   expect(screen.getByRole('button', { name: 'AI багш' })).toBeDisabled()
-  expect(screen.getByText('Эхлээд Gemini-ээ холбоно уу')).toBeInTheDocument()
+  expect(await screen.findByRole('link', { name: 'Эхлээд Gemini-ээ холбоно уу' })).toHaveAttribute(
+    'href',
+    '/connect-gemini',
+  )
 })
 
 test('bottom nav has all five items', () => {

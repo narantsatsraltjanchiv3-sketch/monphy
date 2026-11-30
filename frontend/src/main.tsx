@@ -6,13 +6,16 @@ import './index.css'
 import './i18n'
 import App from './App.tsx'
 import { AuthProvider } from './auth/AuthContext'
+import { GeminiProvider } from './gemini/GeminiProvider'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <AuthProvider>
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
+      <GeminiProvider>
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
+      </GeminiProvider>
     </AuthProvider>
   </StrictMode>,
 )

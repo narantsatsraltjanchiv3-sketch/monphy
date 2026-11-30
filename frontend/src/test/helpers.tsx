@@ -2,6 +2,7 @@ import { render } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import App from '../App'
 import { AuthProvider } from '../auth/AuthContext'
+import { GeminiProvider } from '../gemini/GeminiProvider'
 import type { UserProfile } from '../auth/google'
 
 export const TEST_CLIENT_ID = 'test-client.apps.googleusercontent.com'
@@ -43,9 +44,11 @@ export function signInStored(user: UserProfile = testUser) {
 export function renderApp(path: string) {
   return render(
     <AuthProvider>
-      <MemoryRouter initialEntries={[path]}>
-        <App />
-      </MemoryRouter>
+      <GeminiProvider>
+        <MemoryRouter initialEntries={[path]}>
+          <App />
+        </MemoryRouter>
+      </GeminiProvider>
     </AuthProvider>,
   )
 }

@@ -1,11 +1,15 @@
 import { useTranslation } from 'react-i18next'
+import { Link, useNavigate } from 'react-router-dom'
 import { Button } from '../components/Button'
 import { Card } from '../components/Card'
 import { FormulaIcon, ImageIcon, TeacherIcon } from '../components/icons'
+import { useGemini } from '../gemini/useGemini'
 
 export function HomeScreen() {
   const { t } = useTranslation()
-  const geminiConnected = false // Prompt 5 connects this
+  const navigate = useNavigate()
+  const { status } = useGemini()
+  const geminiConnected = status === 'connected'
 
   return (
     <div>
@@ -32,14 +36,19 @@ export function HomeScreen() {
           variant="primary"
           icon={<TeacherIcon />}
           disabled={!geminiConnected}
-          aria-describedby="teacher-hint"
+          aria-describedby={geminiConnected ? undefined : 'teacher-hint'}
+          onClick={() => navigate('/teacher')}
         >
           {t('home.teacher')}
         </Button>
-        {!geminiConnected && (
-          <p id="teacher-hint" className="text-sm text-muted">
+        {status === 'disconnected' && (
+          <Link
+            id="teacher-hint"
+            to="/connect-gemini"
+            className="rounded text-sm font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-accent"
+          >
             {t('home.teacherHint')}
-          </p>
+          </Link>
         )}
       </div>
     </div>
