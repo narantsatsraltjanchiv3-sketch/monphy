@@ -1,4 +1,37 @@
 {
-  "app": { "name": "MonPhy", "tagline": "Физикийг ойлгомжтой, хялбар сур" },
-  "lang": { "mn": "Монгол", "en": "English" }
+  "app": {
+    "name": "MonPhy",
+    "tagline": "Физикийг ойлгомжтой, амархан сур",
+    "loading": "Ачаалж байна…",
+    "logoAlt": "MonPhy лого"
+  },
+  "lang": {
+    "label": "Хэл сонгох",
+    "mn": "МН",
+    "en": "EN",
+    "mnFull": "Монгол",
+    "enFull": "English"
+  },
+  "welcome": {
+    "title": "MonPhy-д тавтай морил",
+    "subtitle": "6–12-р ангийн сурагчид болон оюутнуудад зориулсан физикийн апп",
+    "google": "Google-ээр нэвтрэх"
+  },
+  "home": {
+    "greeting": "Сайн уу!",
+    "question": "Өнөөдөр юу судлах вэ?",
+    "images": { "title": "Физикийн зургууд", "subtitle": "6–12-р анги" },
+    "formulas": { "title": "Физикийн томьёо", "subtitle": "Сэдвээр ангилсан" },
+    "teacher": "AI багш",
+    "teacherHint": "Эхлээд Gemini-ээ холбоно уу"
+  },
+  "nav": {
+    "label": "Үндсэн цэс",
+    "home": "Нүүр",
+    "images": "Зураг",
+    "formulas": "Томьёо",
+    "teacher": "Багш",
+    "settings": "Тохиргоо"
+  },
+  "common": { "comingSoon": "Удахгүй нэмэгдэнэ" }
 }

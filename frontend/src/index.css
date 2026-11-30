@@ -1,10 +1,21 @@
+@import '@fontsource-variable/inter';
 @import 'tailwindcss';
 
+/* MonPhy design tokens: calm, clean, white, one red accent */
 @theme {
   --color-accent: #e11d2e;
+  --color-accent-dark: #b91524;
   --color-ink: #111111;
+  --color-muted: #5f5f5f;
   --color-card: #f5f5f5;
-  --font-sans: 'Inter', 'Noto Sans', system-ui, sans-serif;
+  --color-line: #e6e6e6;
+  --font-sans: 'Inter Variable', 'Noto Sans', system-ui, sans-serif;
+}
+
+html {
+  font-size: 17px; /* slightly larger base for phones */
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html,
@@ -13,4 +24,31 @@ body,
   min-height: 100svh;
   background: #ffffff;
   color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+@keyframes loader-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-loader {
+  transform-origin: left;
+  animation: loader-grow 1.6s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-loader {
+    animation: none;
+    transform: scaleX(1);
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,5 +1,5 @@
 # MonPhy daily commands. Run `make help` to list them.
-.PHONY: help up down build test lint logs restart prod prod-down clean
+.PHONY: help up down build test lint logs restart prod prod-down clean install
 
 help:   ## Show commands
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-10s %s\n", $$1, $$2}'
@@ -10,6 +10,10 @@ up:     ## Start the app with hot reload (http://localhost:5173)
 
 down:   ## Stop everything
 	docker compose --profile prod --profile backend down
+
+install: ## Re-install packages inside Docker (run after package.json changes)
+	docker compose run --rm --no-deps frontend npm install --no-fund --no-audit
+	docker compose restart frontend
 
 logs:   ## Follow app logs (Ctrl+C to exit)
 	docker compose logs -f frontend

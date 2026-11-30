@@ -1,4 +1,37 @@
 {
-  "app": { "name": "MonPhy", "tagline": "Learn physics the clear and simple way" },
-  "lang": { "mn": "Монгол", "en": "English" }
+  "app": {
+    "name": "MonPhy",
+    "tagline": "Learn physics the clear and simple way",
+    "loading": "Loading…",
+    "logoAlt": "MonPhy logo"
+  },
+  "lang": {
+    "label": "Choose language",
+    "mn": "МН",
+    "en": "EN",
+    "mnFull": "Монгол",
+    "enFull": "English"
+  },
+  "welcome": {
+    "title": "Welcome to MonPhy",
+    "subtitle": "A physics app for students in grades 6–12 and college",
+    "google": "Continue with Google"
+  },
+  "home": {
+    "greeting": "Hi there!",
+    "question": "What do you want to study today?",
+    "images": { "title": "Physics Images", "subtitle": "Grades 6–12" },
+    "formulas": { "title": "Physics Formulas", "subtitle": "Sorted by topic" },
+    "teacher": "AI Teacher",
+    "teacherHint": "Connect Gemini first"
+  },
+  "nav": {
+    "label": "Main menu",
+    "home": "Home",
+    "images": "Images",
+    "formulas": "Formulas",
+    "teacher": "Teacher",
+    "settings": "Settings"
+  },
+  "common": { "comingSoon": "Coming soon" }
 }
