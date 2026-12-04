@@ -71,7 +71,7 @@ const teacherBubbles = () => screen.getAllByRole('listitem', { name: 'MonPhy б�
 test('without a Gemini key it shows the Connect Gemini screen', async () => {
   await deleteApiKey()
   renderApp('/teacher')
-  expect(await screen.findByText(/эхлээд өөрийн Gemini-г холбоно уу/)).toBeInTheDocument()
+  expect(await screen.findByText(/өөрийн Gemini-г холбоно уу/)).toBeInTheDocument()
   expect(screen.getByLabelText('Таны Gemini API түлхүүр')).toBeInTheDocument()
 })
 
@@ -200,27 +200,27 @@ test('opened from a formula: the formula is attached and sent as context', async
   replies = [['Тайлбар']]
   renderApp({
     pathname: '/teacher',
-    state: { attach: { kind: 'formula', formulaId: 'mechanics-newton-2' } },
+    state: { attach: { kind: 'formula', formulaId: 'dynamics-01' } },
   })
   expect(await screen.findByText('Ньютоны II хууль')).toBeInTheDocument()
   await ask('Энгийнээр тайлбарлаач')
   await waitFor(() => expect(teacherBubbles().at(-1)).toHaveTextContent('Тайлбар'))
   const parts = bodies()[0].contents[0].parts
   expect(parts[0].text).toContain('Томьёо: Ньютоны II хууль')
-  expect(parts[0].text).toContain('$$F = m a$$')
+  expect(parts[0].text).toContain('$$\\vec{F} = m \\vec{a}$$')
   expect(parts[1]).toEqual({ text: 'Энгийнээр тайлбарлаач' })
 })
 
 test('opened from a gallery image: the image is attached as inline data with its caption', async () => {
   replies = [['Энэ бол хурд']]
-  renderApp({ pathname: '/teacher', state: { attach: { kind: 'image', imageId: '7-motion-01' } } })
-  expect(await screen.findByRole('img', { name: 'Хурд' })).toBeInTheDocument()
+  renderApp({ pathname: '/teacher', state: { attach: { kind: 'image', imageId: '7-sound-01' } } })
+  expect(await screen.findByRole('img', { name: '3.1 Дуу авиа үүсэх' })).toBeInTheDocument()
   const simple = await screen.findByRole('button', { name: 'Энгийнээр тайлбарла' })
   await waitFor(() => expect(simple).toBeEnabled())
   fireEvent.click(simple)
   await waitFor(() => expect(teacherBubbles().at(-1)).toHaveTextContent('Энэ бол хурд'))
   const parts = bodies()[0].contents[0].parts
-  expect(parts[0].text).toContain('Хавсаргасан зураг (MonPhy сангаас): Хурд')
+  expect(parts[0].text).toContain('Хавсаргасан зураг (MonPhy сангаас): 3.1 Дуу авиа үүсэх')
   expect(parts[1]).toEqual({ inlineData: { mimeType: 'image/jpeg', data: 'R0FMTEVSWQ==' } })
 })
 

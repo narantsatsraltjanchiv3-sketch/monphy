@@ -28,7 +28,12 @@ export function ImageGrid({
               alt=""
               loading={i < 4 ? 'eager' : 'lazy'}
               decoding="async"
-              className="aspect-[4/3] w-full bg-white object-cover transition group-hover:scale-[1.02]"
+              className={`aspect-[4/3] w-full bg-white transition group-hover:scale-[1.02] ${
+                // Posters and other non-4:3 images are shown whole instead of cropped
+                Math.abs(item.width / item.height - 4 / 3) > 0.15
+                  ? 'object-contain p-1'
+                  : 'object-cover'
+              }`}
             />
             <span className="block p-3 text-sm leading-snug font-semibold">{l(item.title)}</span>
           </Link>

@@ -3,8 +3,9 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { Button } from '../components/Button'
-import { useGemini } from '../gemini/useGemini'
+import { useAi } from '../ai/useAi'
 import { GeminiError } from '../lib/gemini'
+import { animationsLeft, useUsage } from '../lib/usage'
 import { AnimationFrame } from './AnimationFrame'
 import { VisualError } from './errors'
 import { generateAnimation, generateDiagram, generateIllustration } from './generate'
@@ -14,11 +15,13 @@ import { SvgView } from './SvgView'
 
 type Mode = 'diagram' | 'animation' | 'illustration' | 'examples'
 const MODES: Mode[] = ['diagram', 'animation', 'illustration', 'examples']
+/** Errors about the student's MonPhy AI plan: show them (with a link to plans), not a sample. */
+const PLAN_ERRORS = new Set(['limit', 'plan-required', 'busy', 'free-cap', 'budget', 'signin'])
 
 type Result =
   | { status: 'idle' }
   | { status: 'loading' }
-  | { status: 'error'; message: string }
+  | { status: 'error'; message: string; plans?: boolean }
   | { status: 'diagram'; svg: string }
   | { status: 'animation'; doc: string; fallback?: SampleId }
   | { status: 'illustration'; mimeType: string; data: string }
@@ -47,13 +50,21 @@ type Props = {
 export function VisualsPanel({ topic: initialTopic, suggestedSample }: Props) {
   const { t, i18n } = useTranslation()
   const lang = i18n.resolvedLanguage === 'en' ? 'en' : 'mn'
-  const { client, status } = useGemini()
-  const connected = status === 'connected' && !!client
+  const ai = useAi()
+  const engine = ai.engine
+  const connected = ai.status === 'ready' && !!engine
+  const monphy = engine?.source === 'monphy'
+  const usage = useUsage(monphy)
+  // Free MonPhy AI plan: no animations, so don't offer to make one
+  const animationLocked = monphy && usage?.animations.limit === 0
+  // Image generation only with the student's own key
+  const modes = engine?.client ? MODES : MODES.filter((m) => m !== 'illustration')
 
   const [topic, setTopic] = useState(initialTopic)
   // null = not chosen yet: decide once we know whether Gemini is connected
   const [chosenMode, setMode] = useState<Mode | null>(null)
-  const mode: Mode = chosenMode ?? (connected ? 'diagram' : 'examples')
+  const mode: Mode =
+    chosenMode && modes.includes(chosenMode) ? chosenMode : connected ? 'diagram' : 'examples'
   const [results, setResults] = useState<Partial<Record<Mode, Result>>>({})
   const [sample, setSample] = useState<SampleId>(
     suggestedSample ?? pickSample(initialTopic) ?? 'projectile',
@@ -68,7 +79,7 @@ export function VisualsPanel({ topic: initialTopic, suggestedSample }: Props) {
   const exampleDoc = useMemo(() => sampleDoc(sample, lang), [sample, lang])
 
   const run = async (m: Mode) => {
-    if (!client || !topic.trim()) return
+    if (!engine || !topic.trim()) return
     abort.current?.abort()
     const ctrl = new AbortController()
     abort.current = ctrl
@@ -78,20 +89,30 @@ export function VisualsPanel({ topic: initialTopic, suggestedSample }: Props) {
       if (m === 'diagram')
         setResult(m, {
           status: 'diagram',
-          svg: await generateDiagram(client, topic, lang, ctrl.signal),
+          svg: await generateDiagram(engine, topic, lang, ctrl.signal),
         })
       else if (m === 'animation')
         setResult(m, {
           status: 'animation',
-          doc: await generateAnimation(client, topic, lang, ctrl.signal),
+          doc: await generateAnimation(engine, topic, lang, ctrl.signal),
         })
-      else if (m === 'illustration')
+      else if (m === 'illustration' && engine.client)
         setResult(m, {
           status: 'illustration',
-          ...(await generateIllustration(client, topic, lang, ctrl.signal)),
+          ...(await generateIllustration(engine.client, topic, lang, ctrl.signal)),
         })
     } catch (e) {
       if (e instanceof GeminiError && e.kind === 'aborted') return
+      if (e instanceof GeminiError && PLAN_ERRORS.has(e.kind)) {
+        setResult(m, {
+          status: 'error',
+          message: t(`gemini.errors.${e.kind}${m === 'animation' ? 'Animation' : ''}`, {
+            defaultValue: t(`gemini.errors.${e.kind}`),
+          }),
+          plans: e.kind !== 'signin',
+        })
+        return
+      }
       if (m === 'animation') {
         // Fall back to a hand-made example so the student still sees something
         const fb = pickSample(topic) ?? suggestedSample ?? 'projectile'
@@ -102,7 +123,9 @@ export function VisualsPanel({ topic: initialTopic, suggestedSample }: Props) {
 
   const tab = (active: boolean) =>
     `min-h-10 shrink-0 rounded-full px-4 text-sm font-semibold whitespace-nowrap transition focus-visible:outline-2 focus-visible:outline-accent ${
-      active ? 'bg-ink text-white' : 'border border-line bg-white text-ink hover:border-neutral-400'
+      active
+        ? 'bg-ink text-surface'
+        : 'border border-line bg-surface text-ink hover:border-neutral-400'
     }`
   const generateLabel = {
     diagram: 'visuals.generateDiagram',
@@ -116,7 +139,7 @@ export function VisualsPanel({ topic: initialTopic, suggestedSample }: Props) {
       .replace(/[^\p{L}\p{N}]+/gu, '-')
       .replace(/^-|-$/g, '') || 'monphy'
 
-  if (status === 'loading') {
+  if (ai.status === 'loading') {
     return (
       <section
         aria-label={t('visuals.title')}
@@ -139,7 +162,7 @@ export function VisualsPanel({ topic: initialTopic, suggestedSample }: Props) {
         aria-label={t('visuals.title')}
         className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1"
       >
-        {MODES.map((m) => (
+        {modes.map((m) => (
           <button
             key={m}
             role="tab"
@@ -155,7 +178,7 @@ export function VisualsPanel({ topic: initialTopic, suggestedSample }: Props) {
 
       {mode !== 'examples' && (
         <>
-          {!connected ? (
+          {mode === 'animation' && animationLocked ? null : !connected ? (
             <p className="rounded-2xl bg-card p-4 text-muted">
               {t('visuals.needKey')}{' '}
               <Link to="/connect-gemini" className="font-semibold text-accent underline">
@@ -170,7 +193,7 @@ export function VisualsPanel({ topic: initialTopic, suggestedSample }: Props) {
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
                   rows={2}
-                  className="resize-none rounded-2xl border border-line bg-white px-4 py-3 [field-sizing:content] focus-visible:outline-2 focus-visible:outline-accent"
+                  className="resize-none rounded-2xl border border-line bg-surface px-4 py-3 [field-sizing:content] focus-visible:outline-2 focus-visible:outline-accent"
                 />
               </label>
               <Button
@@ -194,9 +217,30 @@ export function VisualsPanel({ topic: initialTopic, suggestedSample }: Props) {
             </>
           )}
 
+          {connected && monphy && mode === 'animation' && usage && (
+            <p className="text-sm text-muted">
+              {usage.animations.limit > 0
+                ? t('usage.animationsLeft', {
+                    left: animationsLeft(usage),
+                    limit: usage.animations.limit,
+                  })
+                : t('usage.animationsPro')}{' '}
+              <Link to="/plans" className="font-semibold text-accent underline">
+                {t('plans.link')}
+              </Link>
+            </p>
+          )}
           {result.status === 'error' && (
             <p role="alert" className="rounded-2xl bg-accent/5 p-4">
               {result.message}
+              {result.plans && (
+                <>
+                  {' '}
+                  <Link to="/plans" className="font-semibold text-accent underline">
+                    {t('plans.link')}
+                  </Link>
+                </>
+              )}
             </p>
           )}
           {result.status === 'diagram' && (
@@ -211,7 +255,7 @@ export function VisualsPanel({ topic: initialTopic, suggestedSample }: Props) {
               {result.fallback && (
                 <p
                   role="status"
-                  className="rounded-2xl border border-amber-500/40 bg-amber-50 p-3 text-amber-900"
+                  className="rounded-2xl border border-amber-500/40 bg-amber-50 dark:bg-amber-950/40 p-3 text-amber-900 dark:text-amber-200"
                 >
                   {t('visuals.fallbackNote')}
                 </p>

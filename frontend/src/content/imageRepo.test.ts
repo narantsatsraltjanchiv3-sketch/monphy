@@ -56,22 +56,30 @@ describe('getImages', () => {
     expect(all7.length).toBeGreaterThan(0)
     expect(all7.every((i) => i.grade === 7)).toBe(true)
 
-    const motion = await getImages(7, 'motion')
-    expect(motion.length).toBeGreaterThan(0)
-    expect(motion.every((i) => i.grade === 7 && i.topicId === 'motion')).toBe(true)
-    expect(motion.length).toBeLessThan(all7.length)
+    const sound = await getImages(7, 'sound')
+    expect(sound.length).toBe(5)
+    expect(sound.every((i) => i.grade === 7 && i.topicId === 'sound')).toBe(true)
+    expect(sound.length).toBeLessThan(all7.length)
   })
 
   test('unknown topic or grade gives an empty list', async () => {
     expect(await getImages(7, 'no-such-topic')).toEqual([])
+    // poster numbers are kept in the ids (1.2 → 02)
+    expect((await getImages(7, 'measurement')).map((i) => i.id)).toEqual([
+      '7-measurement-02',
+      '7-measurement-03',
+      '7-measurement-04',
+      '7-measurement-05',
+    ])
     expect(await getImages(5 as Grade)).toEqual([])
   })
 
   test('getTopics and getImage', async () => {
     expect((await getTopics(9)).map((t) => t.id)).toEqual([
+      'heat',
+      'fields',
       'electric-current',
-      'magnetism',
-      'waves-sound',
+      'light',
     ])
     expect((await getImage('10-dynamics-01'))?.title.en).toBe("Newton's second law")
     expect(await getImage('nope')).toBeUndefined()
@@ -87,9 +95,12 @@ describe('searchImages', () => {
   test('all words must match', async () => {
     const res = await searchImages('хурд график')
     expect(res.length).toBeGreaterThan(0)
-    expect(res.every((i) => /график|graph/i.test(i.title.mn + i.title.en + i.tags.join(' ')))).toBe(
-      true,
-    )
+    // search looks at titles, descriptions and tags, so every hit must mention both words somewhere
+    const text = (i: (typeof res)[number]) =>
+      [i.title.mn, i.title.en, i.description.mn, i.description.en, ...i.tags]
+        .join(' ')
+        .toLowerCase()
+    expect(res.every((i) => /график|graph/.test(text(i)) && /хурд|speed/.test(text(i)))).toBe(true)
   })
 
   test('can be limited to one grade; empty query returns nothing', async () => {

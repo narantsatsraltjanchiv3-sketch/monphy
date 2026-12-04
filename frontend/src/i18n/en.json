@@ -28,7 +28,11 @@
       "subtitle": "Sorted by topic"
     },
     "teacher": "AI Teacher",
-    "teacherHint": "Connect Gemini first"
+    "teacherHint": "Connect Gemini first",
+    "tools": {
+      "title": "Tools",
+      "subtitle": "Converter, calculator, dictionary"
+    }
   },
   "nav": {
     "label": "Main menu",
@@ -39,7 +43,8 @@
     "settings": "Settings"
   },
   "common": {
-    "comingSoon": "Coming soon"
+    "comingSoon": "Coming soon",
+    "back": "Back"
   },
   "auth": {
     "loading": "Loading Google sign-in…",
@@ -111,7 +116,14 @@
       "aborted": "Request cancelled.",
       "storage": "This browser couldn't save the key (maybe a private window).",
       "unknown": "Something went wrong. Please try again.",
-      "code": "(code {{code}})"
+      "code": "(code {{code}})",
+      "limit": "Today’s questions are used up. They reset at midnight.",
+      "limitAnimation": "This month’s animations are used up.",
+      "plan-required": "Animations come with the Pro and Max plans.",
+      "busy": "MonPhy AI is busy right now. Please wait a minute and try again.",
+      "signin": "Please sign in again.",
+      "free-cap": "Today’s free MonPhy AI questions are used up for everyone. Come back tomorrow. Pro and Max plans don’t have this limit.",
+      "budget": "You’ve reached this month’s AI limit. It resets on the 1st of next month."
     },
     "savedButBusy": "Your key is valid and saved, but the test answer didn't come through:"
   },
@@ -176,11 +188,12 @@
     "explain": "Explain with AI Teacher",
     "explainSoon": "The AI Teacher explains this formula step by step.",
     "tabFormula": "Formula",
-    "tabVisuals": "Visuals"
+    "tabVisuals": "Visuals",
+    "constants": "Physical constants"
   },
   "teacher": {
     "title": "AI Teacher",
-    "needKey": "Connect your own Gemini first to talk with the AI Teacher.",
+    "needKey": "Connect your own Gemini to talk with the AI Teacher.",
     "greeting": "Hi! I'm the MonPhy Teacher.",
     "intro": "Type a physics question or send a photo of a problem. I'll explain it step by step.",
     "example1": "What is pressure?",
@@ -256,5 +269,194 @@
       "invalid": "The visual was in the wrong format. Please try again.",
       "runtime": "The animation hit an error. Try again or look at a ready-made example."
     }
+  },
+  "tools": {
+    "title": "Tools",
+    "subtitle": "Handy helpers for homework",
+    "converter": {
+      "title": "Unit converter",
+      "subtitle": "km/h → m/s, °C → K and more",
+      "quantity": "Quantity",
+      "value": "Value",
+      "from": "From unit",
+      "to": "To unit",
+      "swap": "Swap",
+      "invalid": "Type a number, for example 12.5 or 3e8.",
+      "allUnits": "In all units"
+    },
+    "calculator": {
+      "title": "Calculator",
+      "subtitle": "sin, log, powers, constants",
+      "input": "Expression",
+      "angle": "Angle unit",
+      "deg": "DEG",
+      "rad": "RAD",
+      "clear": "Clear all",
+      "back": "Delete last",
+      "ans": "Last answer",
+      "exp": "Times ten to the power",
+      "constants": "Insert a constant",
+      "history": "History",
+      "help": "Tip: type with the keyboard too. 2π, 3(4+1) and 2sin30 multiply automatically. ×10ˣ writes 6.02E23. Press Enter or = to finish.",
+      "errors": {
+        "syntax": "Check the expression",
+        "domain": "Not defined for this number",
+        "divzero": "Cannot divide by zero",
+        "overflow": "Number too large",
+        "empty": ""
+      }
+    },
+    "dictionary": {
+      "title": "Physics dictionary",
+      "subtitle": "Mongolian ⇄ English terms",
+      "search": "Search the dictionary",
+      "placeholder": "Speed, хүч, density…",
+      "count_one": "{{count}} term",
+      "count_other": "{{count}} terms",
+      "topics": "Topics",
+      "noResults": "No term found. Try another word.",
+      "topic": {
+        "all": "All",
+        "general": "General",
+        "mechanics": "Mechanics",
+        "thermo": "Heat",
+        "electricity": "Electricity",
+        "magnetism": "Magnetism",
+        "waves": "Waves & sound",
+        "optics": "Light",
+        "modern": "Atoms & nuclei",
+        "astro": "Space"
+      }
+    }
+  },
+  "daily": {
+    "tipToday": "Tip of the day",
+    "problemToday": "Problem of the day",
+    "tip": "Tip",
+    "problem": "Problem",
+    "grade": "Grade {{grade}}",
+    "answer": "Answer",
+    "showAnswer": "Show answer",
+    "hideAnswer": "Hide answer",
+    "next": "Next one"
+  },
+  "theme": {
+    "label": "Appearance",
+    "system": "Auto",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "offline": {
+    "title": "Offline mode",
+    "about": "Formulas, tools and the dictionary already work without internet. Save the images too so you can study anywhere.",
+    "status": "{{saved}} of {{total}} images saved on this device",
+    "progress": "Saving {{done}} of {{total}}…",
+    "used": "{{mb}} MB used",
+    "save": "Save all images",
+    "allSaved": "All images saved",
+    "remove": "Remove saved images",
+    "done": "Done! The images now open without internet.",
+    "someFailed": "{{count}} images could not be saved. Try again later.",
+    "failed": "Could not save the images. Try again later.",
+    "removed": "Saved images removed.",
+    "needInternet": "Connect to the internet to save images.",
+    "unsupported": "This browser cannot save images for offline use.",
+    "banner": "You are offline. Formulas, tools, the dictionary and saved images still work. The AI Teacher needs internet."
+  },
+  "units": {
+    "title": "Units (SI)",
+    "base": "The 7 base units",
+    "derived": "Derived units",
+    "prefixes": "Prefixes"
+  },
+  "safety": {
+    "noteLabel": "Note for students under 18",
+    "noteSignIn": "Under 18? Use MonPhy with a parent or guardian's knowledge.",
+    "noteGemini": "Under 18? Google's Gemini terms have age rules. Ask a parent or guardian to read them and set up the key with you.",
+    "readMore": "Read more",
+    "title": "For students under 18 and their parents",
+    "intro": "MonPhy is a study app. Please read this together with a parent or guardian.",
+    "who": {
+      "title": "Who MonPhy is for",
+      "text": "Students in grades 6–12 and college. Students under 18 should use MonPhy with a parent's or guardian's knowledge."
+    },
+    "google": {
+      "title": "Signing in with Google",
+      "text": "MonPhy uses Google sign-in only to know who you are: your name, email and profile photo. MonPhy never sees your Google password.\nGoogle has its own minimum age for accounts. Younger children need an account that a parent manages (for example with Google Family Link)."
+    },
+    "gemini": {
+      "title": "The AI Teacher",
+      "text": "The AI Teacher uses Google’s Gemini. By default it runs as “MonPhy AI”: MonPhy’s server sends your question to Gemini with MonPhy’s own key, so you don’t need a key. The free plan has 10 questions a day.\nYou can also connect your own Gemini API key. Google’s Gemini API terms have age rules, which may require the key owner to be 18 or older. If you are under 18, a parent or guardian should create and manage such a key.\nImages, formulas, tools and the dictionary work without the AI."
+    },
+    "ai": {
+      "title": "Using AI safely",
+      "text": "AI can make mistakes. Check important answers with your textbook or teacher.\nNever write passwords, your home address, phone number or other private details in the chat.\nIf something in a chat makes you uncomfortable, stop and tell a parent or teacher."
+    },
+    "data": {
+      "title": "What MonPhy keeps",
+      "text": "With MonPhy AI, your question (and photo, if any) passes through MonPhy’s server to Google to get the answer. MonPhy does not store questions or answers; it only counts how many you asked.\nIf you use your own Gemini key, it is stored encrypted on this device only and goes straight to Google, never to MonPhy.\nAI Teacher chats are saved only on this device.\nMonPhy’s server keeps your favourite formulas, what you opened last, your plan and your question count."
+    },
+    "help": {
+      "title": "Removing your data",
+      "text": "Settings → Sign out removes the Gemini key and the AI Teacher chats from this device.\nTo delete saved images, use Settings → Offline mode → Remove saved images."
+    }
+  },
+  "ai": {
+    "sectionTitle": "Which AI answers",
+    "sourceMonphy": "MonPhy AI",
+    "sourceMonphyHint": "No key needed. 10 free questions a day.",
+    "sourceMonphyUsage": "{{plan}} plan · {{left}}/{{limit}} questions left today",
+    "sourceOwn": "My own Gemini key",
+    "sourceOwnHint": "Connected. MonPhy sets no limits.",
+    "ownNotConnected": "Not connected. Connect it under “Gemini” below.",
+    "monphyTitle": "Use MonPhy AI",
+    "monphyAbout": "No key needed. Ask 10 questions a day for free.",
+    "useMonphy": "Use MonPhy AI",
+    "orOwnKey": "Or connect your own Gemini key and use it without limits."
+  },
+  "usage": {
+    "questionsLeft": "{{left}}/{{limit}} questions",
+    "questionsLeftLong": "{{left}} of {{limit}} questions left today. See plans",
+    "outToday": "Today’s questions are used up. They reset at midnight.",
+    "animationsLeft": "{{left}} of {{limit}} animations left this month.",
+    "animationsPro": "Animations come with the Pro and Max plans.",
+    "outMonth": "You’ve reached this month’s AI limit. It resets on the 1st of next month."
+  },
+  "plans": {
+    "link": "Plans",
+    "title": "MonPhy AI plans",
+    "intro": "MonPhy AI works without a key. The free plan has 10 questions a day. Want more? Choose a monthly plan.",
+    "names": {
+      "free": "Free",
+      "pro": "Pro",
+      "max": "Max"
+    },
+    "current": "Your plan: {{plan}}",
+    "until": "Until {{date}}",
+    "usedToday": "Today: {{left}} of {{limit}} questions left",
+    "usedMonth": "This month: {{left}} of {{limit}} animations left",
+    "resets": "Questions reset every day at midnight, animations on the 1st of each month (Ulaanbaatar time).",
+    "yours": "Yours",
+    "freePrice": "$0",
+    "price": "${{usd}} / month",
+    "questionsPerDay": "{{n}} questions a day",
+    "animationsPerMonth": "{{n}} animations a month",
+    "noAnimations": "No animations",
+    "diagrams": "Diagrams (count as questions)",
+    "photos": "Ask with a photo of your homework",
+    "howToBuyTitle": "How to get a plan",
+    "howToBuy": "Paying with QPay is coming soon. For now, contact MonPhy and give them your ID below.",
+    "yourId": "Your ID:",
+    "copy": "Copy",
+    "copied": "Copied ✓",
+    "ownTitle": "Your own Gemini key",
+    "ownAbout": "Get a free key from Google AI Studio and connect it: MonPhy sets no limits. The key is stored encrypted on your device only.",
+    "ownLink": "Connect a key",
+    "usedBest": "Newest Gemini Flash: {{left}} of {{limit}} questions left this month",
+    "bestModel": "Newest Gemini Flash for the first {{n}} questions a month (better at Mongolian physics)",
+    "standardModel": "Standard Gemini model",
+    "monthUse": "AI use this month: {{percent}}%",
+    "monthUseLabel": "AI use this month",
+    "fairUse": "Fair-use monthly limit (very heavy use pauses until the next month)"
   }
 }

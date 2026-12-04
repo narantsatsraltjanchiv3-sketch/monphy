@@ -24,6 +24,7 @@ export function FormulaTopicScreen() {
     <div className="flex flex-col gap-4">
       <BackLink to="/formulas" label={t('formulas.title')} />
       <h1 className="text-3xl font-bold tracking-tight">{topic.data ? l(topic.data.name) : ''}</h1>
+      {topic.data?.description && <p className="-mt-2 text-muted">{l(topic.data.description)}</p>}
       <SearchBox
         value={query}
         onChange={setQuery}

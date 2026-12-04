@@ -31,24 +31,37 @@ export const isGrade = (n: number): n is Grade => (GRADES as readonly number[]).
 // ---------- Section 2: formulas ----------
 
 export type FormulaVariable = {
-  symbol: string // LaTeX
+  symbol: string // LaTeX (Mongolian view)
+  /** LaTeX for the English view when it differs (e.g. Mongolian subscripts translated) */
+  symbolEn?: string
   meaning: Localized
-  unit: Localized // SI unit, e.g. { mn: 'м/с', en: 'm/s' }; '—' if none
+  unit: Localized // e.g. { mn: 'м/с', en: 'm/s' }; '—' if none
 }
 
 export type Formula = {
-  id: string // `${topicId}-${slug}`
+  id: string // `${topicId}-${nn}`
   topicId: string
   name: Localized
-  latex: string // KaTeX
+  latex: string // KaTeX (Mongolian view)
+  /** KaTeX for the English view when it differs */
+  latexEn?: string
   variables: FormulaVariable[]
-  usage: Localized // when to use it; may contain inline math in $…$
-  example: Localized // tiny worked example; may contain inline math in $…$
-  grades: number[] // grades that usually study it (13 = college)
+  /** Optional hand-written extras; may contain inline math in $…$ */
+  usage?: Localized
+  example?: Localized
+  grades?: number[] // 13 = college
 }
 
 export type FormulaTopic = {
   id: string
   name: Localized
   icon: string // short symbol shown on the topic card
+  description?: Localized
+}
+
+export type FormulaConstant = {
+  symbol: string // LaTeX
+  name: Localized
+  value: string // e.g. "6.674e-11"
+  unit: Localized
 }

@@ -19,6 +19,13 @@ export type GeminiErrorKind =
   | 'server'
   | 'aborted'
   | 'unknown'
+  // MonPhy AI (our server) only:
+  | 'limit' // today's questions / this month's animations are used up
+  | 'plan-required' // this plan has no animations
+  | 'busy' // MonPhy AI is very busy right now (try again in a minute)
+  | 'free-cap' // all free questions for today are used up (come back tomorrow)
+  | 'budget' // this month's Pro/Max limit is used up
+  | 'signin' // sign in again
 
 export class GeminiError extends Error {
   readonly kind: GeminiErrorKind

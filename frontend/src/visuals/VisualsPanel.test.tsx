@@ -35,17 +35,17 @@ beforeEach(async () => {
 afterEach(() => vi.unstubAllGlobals())
 
 const openVisualsTab = async () => {
-  renderApp('/formulas/mechanics/mechanics-newton-2?tab=visuals')
+  renderApp('/formulas/dynamics/dynamics-01?tab=visuals')
   return screen.findByRole('region', { name: 'Дүрслэл' })
 }
 
 test('formula page has a Visuals tab with the formula as the topic', async () => {
-  renderApp('/formulas/mechanics/mechanics-newton-2')
+  renderApp('/formulas/dynamics/dynamics-01')
   fireEvent.click(await screen.findByRole('tab', { name: 'Дүрслэл' }))
   const panel = await screen.findByRole('region', { name: 'Дүрслэл' })
   expect(
     ((await within(panel).findByLabelText('Юуг дүрслэх вэ?')) as HTMLTextAreaElement).value,
-  ).toContain('Ньютоны II хууль: F = m a')
+  ).toContain('Ньютоны II хууль: \\vec{F} = m \\vec{a}')
   fireEvent.click(screen.getByRole('tab', { name: 'Томьёо' }))
   expect(await screen.findByTestId('formula-display')).toBeInTheDocument()
 })
@@ -159,7 +159,7 @@ test('illustration: uses an image model when available and shows the picture', a
 
 test('examples work without a Gemini key; the suggested sample matches the formula', async () => {
   await deleteApiKey()
-  renderApp('/formulas/oscillations/oscillations-pendulum?tab=visuals')
+  renderApp('/formulas/waves/waves-04?tab=visuals')
   const panel = await screen.findByRole('region', { name: 'Дүрслэл' })
   expect(await within(panel).findByRole('tab', { name: 'Бэлэн жишээ' })).toHaveAttribute(
     'aria-selected',

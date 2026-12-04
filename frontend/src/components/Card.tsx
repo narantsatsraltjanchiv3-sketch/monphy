@@ -16,7 +16,7 @@ export function Card({ to, icon, title, subtitle }: CardProps) {
       to={to}
       className="group flex min-h-36 flex-col justify-between rounded-3xl border border-line bg-card p-5 transition hover:border-neutral-300 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
-      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-accent shadow-[0_0_0_1px_var(--color-line)]">
+      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-surface text-accent shadow-[0_0_0_1px_var(--color-line)]">
         {icon}
       </span>
       <span className="mt-6 flex items-end justify-between gap-3">

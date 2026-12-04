@@ -4,6 +4,7 @@ import { useAuth } from '../auth/useAuth'
 import { GoogleSignInButton } from '../components/GoogleSignInButton'
 import { LanguageSwitch } from '../components/LanguageSwitch'
 import { Logo } from '../components/Logo'
+import { ParentNote } from '../components/ParentNote'
 
 export function WelcomeScreen() {
   const { t } = useTranslation()
@@ -15,7 +16,7 @@ export function WelcomeScreen() {
   if (user) return <Navigate to={from} replace />
 
   return (
-    <div className="flex min-h-svh flex-col bg-white px-5 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+    <div className="flex min-h-svh flex-col bg-surface px-5 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
       <div className="flex justify-end py-4">
         <LanguageSwitch />
       </div>
@@ -32,6 +33,9 @@ export function WelcomeScreen() {
       <div className="mx-auto w-full max-w-sm pb-10">
         <GoogleSignInButton onSuccess={() => navigate(from, { replace: true })} />
         <p className="mt-4 text-center text-sm text-balance text-muted">{t('auth.privacyNote')}</p>
+        <div className="mt-4">
+          <ParentNote context="signIn" />
+        </div>
       </div>
     </div>
   )

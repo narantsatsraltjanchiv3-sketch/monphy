@@ -2,7 +2,8 @@ import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
 import { Button } from '../components/Button'
 import { Card } from '../components/Card'
-import { FormulaIcon, ImageIcon, TeacherIcon } from '../components/icons'
+import { DailyCard } from '../components/DailyCard'
+import { FormulaIcon, ImageIcon, TeacherIcon, ToolsIcon } from '../components/icons'
 import { useGemini } from '../gemini/useGemini'
 
 export function HomeScreen() {
@@ -29,6 +30,12 @@ export function HomeScreen() {
           title={t('home.formulas.title')}
           subtitle={t('home.formulas.subtitle')}
         />
+        <Card
+          to="/tools"
+          icon={<ToolsIcon />}
+          title={t('home.tools.title')}
+          subtitle={t('home.tools.subtitle')}
+        />
       </div>
 
       <div className="mt-8 flex flex-col items-center gap-2">
@@ -50,6 +57,10 @@ export function HomeScreen() {
             {t('home.teacherHint')}
           </Link>
         )}
+      </div>
+
+      <div className="mt-8">
+        <DailyCard />
       </div>
     </div>
   )

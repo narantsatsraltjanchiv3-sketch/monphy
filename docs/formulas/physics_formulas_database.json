@@ -1,0 +1,727 @@
+{
+  "app_metadata": {
+    "title": "Universal Physics Formulas Database",
+    "languages": [
+      "en",
+      "mn"
+    ],
+    "format_version": "1.0",
+    "notes": "Designed for VS Code / Claude AI ingestion. Each entry includes English & Mongolian titles, LaTeX notation, variables, and SI units."
+  },
+  "categories": [
+    {
+      "id": "mechanics_kinematics",
+      "name_en": "1. Mechanics: Kinematics",
+      "name_mn": "1. Механик: Кинематик",
+      "formulas": [
+        {
+          "id": "kin_01",
+          "name_en": "Uniform Velocity",
+          "name_mn": "Жигд хөдөлгөөний хурд",
+          "latex": "v = \\frac{s}{t}",
+          "variables": "v: velocity (m/s), s: displacement (m), t: time (s)"
+        },
+        {
+          "id": "kin_02",
+          "name_en": "Acceleration",
+          "name_mn": "Хурдатгал",
+          "latex": "a = \\frac{v - v_0}{t}",
+          "variables": "a: acceleration (m/s²), v: final velocity (m/s), v_0: initial velocity (m/s), t: time (s)"
+        },
+        {
+          "id": "kin_03",
+          "name_en": "Velocity (Constant Acceleration)",
+          "name_mn": "Хурд (тогтмол хурдатгалтай)",
+          "latex": "v = v_0 + a t",
+          "variables": "v: final velocity, v_0: initial velocity, a: acceleration, t: time"
+        },
+        {
+          "id": "kin_04",
+          "name_en": "Displacement (Constant Acceleration)",
+          "name_mn": "Шилжилт / Зам",
+          "latex": "s = v_0 t + \\frac{1}{2} a t^2",
+          "variables": "s: displacement (m), v_0: initial velocity (m/s), a: acceleration (m/s²), t: time (s)"
+        },
+        {
+          "id": "kin_05",
+          "name_en": "Time-Independent Velocity",
+          "name_mn": "Хугацаанаас хамаарахгүй хурд",
+          "latex": "v^2 - v_0^2 = 2 a s",
+          "variables": "v: final velocity, v_0: initial velocity, a: acceleration, s: displacement"
+        },
+        {
+          "id": "kin_06",
+          "name_en": "Free Fall Height",
+          "name_mn": "Чөлөөт уналтын өндөр",
+          "latex": "h = \\frac{1}{2} g t^2",
+          "variables": "h: height (m), g: gravitational acceleration (9.81 m/s²), t: time (s)"
+        },
+        {
+          "id": "kin_07",
+          "name_en": "Projectile Maximum Height",
+          "name_mn": "Өнцгөөр шидэгдсэн биеийн хөөрөх өндөр",
+          "latex": "H = \\frac{v_0^2 \\sin^2\\alpha}{2g}",
+          "variables": "H: max height (m), v_0: launch speed (m/s), \\alpha: launch angle, g: gravity"
+        },
+        {
+          "id": "kin_08",
+          "name_en": "Projectile Range",
+          "name_mn": "Тусгалын зай",
+          "latex": "L = \\frac{v_0^2 \\sin(2\\alpha)}{g}",
+          "variables": "L: horizontal range (m), v_0: launch speed (m/s), \\alpha: launch angle, g: gravity"
+        },
+        {
+          "id": "kin_09",
+          "name_en": "Linear and Angular Velocity",
+          "name_mn": "Шугаман ба өнцөг хурд",
+          "latex": "v = \\omega R = \\frac{2\\pi R}{T}",
+          "variables": "v: linear speed (m/s), \\omega: angular velocity (rad/s), R: radius (m), T: period (s)"
+        },
+        {
+          "id": "kin_10",
+          "name_en": "Centripetal Acceleration",
+          "name_mn": "Төвд тэмүүлэх хурдатгал",
+          "latex": "a_n = \\frac{v^2}{R} = \\omega^2 R",
+          "variables": "a_n: centripetal acceleration (m/s²), v: speed (m/s), R: radius (m), \\omega: angular velocity (rad/s)"
+        }
+      ]
+    },
+    {
+      "id": "mechanics_dynamics",
+      "name_en": "2. Mechanics: Dynamics & Gravitation",
+      "name_mn": "2. Механик: Динамик ба Таталцал",
+      "formulas": [
+        {
+          "id": "dyn_01",
+          "name_en": "Newton's Second Law",
+          "name_mn": "Ньютоны II хууль",
+          "latex": "\\vec{F} = m \\vec{a}",
+          "variables": "F: net force (N), m: mass (kg), a: acceleration (m/s²)"
+        },
+        {
+          "id": "dyn_02",
+          "name_en": "Gravitational Force (Weight)",
+          "name_mn": "Хүндийн хүч",
+          "latex": "F_g = m g",
+          "variables": "F_g: weight (N), m: mass (kg), g: gravitational field strength (m/s²)"
+        },
+        {
+          "id": "dyn_03",
+          "name_en": "Kinetic Friction Force",
+          "name_mn": "Үрэлтийн хүч",
+          "latex": "F_f = \\mu N",
+          "variables": "F_f: friction force (N), \\mu: coefficient of friction, N: normal force (N)"
+        },
+        {
+          "id": "dyn_04",
+          "name_en": "Hooke's Law (Elastic Force)",
+          "name_mn": "Гукийн хууль (Уян харимхайн хүч)",
+          "latex": "F_e = -k x",
+          "variables": "F_e: restoring force (N), k: spring constant (N/m), x: displacement (m)"
+        },
+        {
+          "id": "dyn_05",
+          "name_en": "Universal Law of Gravitation",
+          "name_mn": "Бүх ертөнцийн таталцлын хууль",
+          "latex": "F = G \\frac{m_1 m_2}{r^2}",
+          "variables": "F: gravitational force (N), G: 6.674e-11 N·m²/kg², m_1, m_2: masses (kg), r: distance (m)"
+        },
+        {
+          "id": "dyn_06",
+          "name_en": "First Cosmic Velocity (Orbital Speed)",
+          "name_mn": "Сансрын I хурд",
+          "latex": "v_1 = \\sqrt{\\frac{G M}{R}} = \\sqrt{g R}",
+          "variables": "v_1: orbital speed (m/s), G: gravitational constant, M: planet mass (kg), R: radius (m)"
+        },
+        {
+          "id": "dyn_07",
+          "name_en": "Second Cosmic Velocity (Escape Speed)",
+          "name_mn": "Сансрын II хурд",
+          "latex": "v_2 = \\sqrt{\\frac{2 G M}{R}} = \\sqrt{2} v_1",
+          "variables": "v_2: escape speed (m/s)"
+        },
+        {
+          "id": "dyn_08",
+          "name_en": "Kepler's Third Law",
+          "name_mn": "Кеплерийн III хууль",
+          "latex": "\\frac{T_1^2}{T_2^2} = \\frac{a_1^3}{a_2^3}",
+          "variables": "T: orbital period (s), a: semi-major axis (m)"
+        }
+      ]
+    },
+    {
+      "id": "mechanics_statics_rotation",
+      "name_en": "3. Statics & Rotational Mechanics",
+      "name_mn": "3. Статик ба Эргэлдэх хөдөлгөөн",
+      "formulas": [
+        {
+          "id": "rot_01",
+          "name_en": "Torque (Moment of Force)",
+          "name_mn": "Хүчний момент",
+          "latex": "\\tau = F r \\sin\\theta = F d",
+          "variables": "\\tau: torque (N·m), F: force (N), r: position vector (m), d: lever arm (m)"
+        },
+        {
+          "id": "rot_02",
+          "name_en": "Lever Equilibrium Condition",
+          "name_mn": "Хөшүүргийн тэнцвэрийн дүрэм",
+          "latex": "F_1 d_1 = F_2 d_2",
+          "variables": "F_1, F_2: forces (N), d_1, d_2: lever arms (m)"
+        },
+        {
+          "id": "rot_03",
+          "name_en": "Moment of Inertia (Point Mass)",
+          "name_mn": "Инерцийн момент",
+          "latex": "I = \\sum m_i r_i^2",
+          "variables": "I: moment of inertia (kg·m²), m_i: mass (kg), r_i: distance from axis (m)"
+        },
+        {
+          "id": "rot_04",
+          "name_en": "Newton's Second Law for Rotation",
+          "name_mn": "Эргэлдэх хөдөлгөөний динамикийн хууль",
+          "latex": "\\tau = I \\alpha",
+          "variables": "\\tau: net torque (N·m), I: moment of inertia (kg·m²), \\alpha: angular acceleration (rad/s²)"
+        },
+        {
+          "id": "rot_05",
+          "name_en": "Angular Momentum",
+          "name_mn": "Импульсийн момент",
+          "latex": "L = I \\omega = r p \\sin\\theta",
+          "variables": "L: angular momentum (kg·m²/s), I: moment of inertia, \\omega: angular velocity (rad/s)"
+        },
+        {
+          "id": "rot_06",
+          "name_en": "Rotational Kinetic Energy",
+          "name_mn": "Эргэлдэх хөдөлгөөний кинетик энерги",
+          "latex": "E_{k,\\text{rot}} = \\frac{1}{2} I \\omega^2",
+          "variables": "E_k: kinetic energy (J), I: moment of inertia (kg·m²), \\omega: angular velocity (rad/s)"
+        }
+      ]
+    },
+    {
+      "id": "work_energy_momentum",
+      "name_en": "4. Work, Energy & Momentum",
+      "name_mn": "4. Ажил, Энерги ба Импульс",
+      "formulas": [
+        {
+          "id": "wem_01",
+          "name_en": "Mechanical Work",
+          "name_mn": "Механик ажил",
+          "latex": "A = F s \\cos\\alpha",
+          "variables": "A: work (J), F: force (N), s: displacement (m), \\alpha: angle"
+        },
+        {
+          "id": "wem_02",
+          "name_en": "Mechanical Power",
+          "name_mn": "Механик чадал",
+          "latex": "P = \\frac{A}{t} = F v \\cos\\alpha",
+          "variables": "P: power (W), A: work (J), t: time (s), v: velocity (m/s)"
+        },
+        {
+          "id": "wem_03",
+          "name_en": "Kinetic Energy",
+          "name_mn": "Кинетик энерги",
+          "latex": "E_k = \\frac{1}{2} m v^2",
+          "variables": "E_k: kinetic energy (J), m: mass (kg), v: speed (m/s)"
+        },
+        {
+          "id": "wem_04",
+          "name_en": "Gravitational Potential Energy",
+          "name_mn": "Хүндийн хүчний потенциал энерги",
+          "latex": "E_p = m g h",
+          "variables": "E_p: potential energy (J), m: mass (kg), g: gravity (m/s²), h: height (m)"
+        },
+        {
+          "id": "wem_05",
+          "name_en": "Elastic Potential Energy",
+          "name_mn": "Пүршний потенциал энерги",
+          "latex": "E_p = \\frac{1}{2} k x^2",
+          "variables": "E_p: elastic energy (J), k: spring constant (N/m), x: deformation (m)"
+        },
+        {
+          "id": "wem_06",
+          "name_en": "Linear Momentum",
+          "name_mn": "Биеийн импульс",
+          "latex": "\\vec{p} = m \\vec{v}",
+          "variables": "p: momentum (kg·m/s), m: mass (kg), v: velocity (m/s)"
+        },
+        {
+          "id": "wem_07",
+          "name_en": "Impulse-Momentum Theorem",
+          "name_mn": "Хүчний импульс",
+          "latex": "\\vec{F} \\Delta t = \\Delta \\vec{p}",
+          "variables": "F: force (N), \\Delta t: time interval (s), \\Delta p: change in momentum"
+        },
+        {
+          "id": "wem_08",
+          "name_en": "Efficiency",
+          "name_mn": "Ашигт үйлийн коэффициент (АҮК)",
+          "latex": "\\eta = \\frac{A_{\\text{аш}}}{A_{\\text{бүр}}} \\cdot 100\\%",
+          "variables": "\\eta: efficiency (%), A_useful: useful work (J), A_total: total work (J)"
+        }
+      ]
+    },
+    {
+      "id": "fluid_mechanics",
+      "name_en": "5. Hydrostatics & Fluid Dynamics",
+      "name_mn": "5. Гидростатик ба Шингэний динамик",
+      "formulas": [
+        {
+          "id": "fld_01",
+          "name_en": "Density",
+          "name_mn": "Нягт",
+          "latex": "\\rho = \\frac{m}{V}",
+          "variables": "\\rho: density (kg/m³), m: mass (kg), V: volume (m³)"
+        },
+        {
+          "id": "fld_02",
+          "name_en": "Pressure",
+          "name_mn": "Даралт",
+          "latex": "p = \\frac{F}{S}",
+          "variables": "p: pressure (Pa), F: normal force (N), S: area (m²)"
+        },
+        {
+          "id": "fld_03",
+          "name_en": "Hydrostatic Pressure",
+          "name_mn": "Шингэний даралт",
+          "latex": "p = \\rho g h",
+          "variables": "p: pressure (Pa), \\rho: fluid density (kg/m³), g: gravity, h: depth (m)"
+        },
+        {
+          "id": "fld_04",
+          "name_en": "Pascal's Law (Hydraulic Press)",
+          "name_mn": "Паскалийн хууль (Гидравлик шахуурга)",
+          "latex": "\\frac{F_1}{S_1} = \\frac{F_2}{S_2}",
+          "variables": "F_1, F_2: forces (N), S_1, S_2: piston areas (m²)"
+        },
+        {
+          "id": "fld_05",
+          "name_en": "Archimedes' Principle (Buoyancy)",
+          "name_mn": "Архимедийн хүч",
+          "latex": "F_A = \\rho_f g V_{\\text{sub}}",
+          "variables": "F_A: buoyant force (N), \\rho_f: fluid density (kg/m³), V_sub: submerged volume (m³)"
+        },
+        {
+          "id": "fld_06",
+          "name_en": "Continuity Equation",
+          "name_mn": "Урсгалын тасралтгүйн тэгшитгэл",
+          "latex": "S_1 v_1 = S_2 v_2",
+          "variables": "S: cross-sectional area (m²), v: flow speed (m/s)"
+        },
+        {
+          "id": "fld_07",
+          "name_en": "Bernoulli's Equation",
+          "name_mn": "Бернуллийн тэгшитгэл",
+          "latex": "p + \\frac{1}{2}\\rho v^2 + \\rho g h = \\text{const}",
+          "variables": "p: static pressure (Pa), \\rho: density (kg/m³), v: flow speed (m/s), h: elevation (m)"
+        }
+      ]
+    },
+    {
+      "id": "molecular_thermodynamics",
+      "name_en": "6. Molecular Physics & Thermodynamics",
+      "name_mn": "6. Молекул физик ба Термодинамик",
+      "formulas": [
+        {
+          "id": "thm_01",
+          "name_en": "Amount of Substance (Mole)",
+          "name_mn": "Бодисын хэмжээ (Моль)",
+          "latex": "\\nu = \\frac{N}{N_A} = \\frac{m}{M}",
+          "variables": "\\nu: moles (mol), N: number of particles, N_A: 6.022e23 mol⁻¹, m: mass (kg), M: molar mass (kg/mol)"
+        },
+        {
+          "id": "thm_02",
+          "name_en": "Ideal Gas Law (Mendeleev-Clapeyron)",
+          "name_mn": "Менделеев-Клапейроны тэгшитгэл",
+          "latex": "p V = \\nu R T = \\frac{m}{M} R T",
+          "variables": "p: pressure (Pa), V: volume (m³), \\nu: moles, R: 8.314 J/(mol·K), T: absolute temperature (K)"
+        },
+        {
+          "id": "thm_03",
+          "name_en": "Kinetic Theory Pressure Equation",
+          "name_mn": "МКО-ны үндсэн тэгшитгэл",
+          "latex": "p = \\frac{1}{3} m_0 n \\overline{v^2} = n k_B T",
+          "variables": "m_0: molecular mass (kg), n: number density (m⁻³), k_B: 1.38e-23 J/K, T: temperature (K)"
+        },
+        {
+          "id": "thm_04",
+          "name_en": "Average Translational Kinetic Energy",
+          "name_mn": "Молекулын дундаж кинетик энерги",
+          "latex": "\\overline{E_k} = \\frac{3}{2} k_B T",
+          "variables": "E_k: average kinetic energy (J), k_B: Boltzmann constant, T: temperature (K)"
+        },
+        {
+          "id": "thm_05",
+          "name_en": "Internal Energy of Ideal Gas",
+          "name_mn": "Идеал хийн дотоод энерги",
+          "latex": "U = \\frac{i}{2} \\nu R T",
+          "variables": "U: internal energy (J), i: degrees of freedom (3 monoatomic, 5 diatomic)"
+        },
+        {
+          "id": "thm_06",
+          "name_en": "First Law of Thermodynamics",
+          "name_mn": "Термодинамикийн I хууль",
+          "latex": "Q = \\Delta U + A",
+          "variables": "Q: heat added (J), \\Delta U: change in internal energy (J), A: work done by system (J)"
+        },
+        {
+          "id": "thm_07",
+          "name_en": "Specific Heat Transfer",
+          "name_mn": "Халаах ба хөргөх дулаан",
+          "latex": "Q = c m \\Delta T",
+          "variables": "Q: heat (J), c: specific heat capacity (J/(kg·K)), m: mass (kg), \\Delta T: temperature change (K)"
+        },
+        {
+          "id": "thm_08",
+          "name_en": "Latent Heat (Phase Change)",
+          "name_mn": "Хайлах ба уурших дулаан",
+          "latex": "Q = \\lambda m \\quad (\\text{or } L m)",
+          "variables": "Q: heat (J), \\lambda: latent heat of fusion (J/kg), L: latent heat of vaporization (J/kg)"
+        },
+        {
+          "id": "thm_09",
+          "name_en": "Carnot Engine Maximum Efficiency",
+          "name_mn": "Карногийн циклийн АҮК",
+          "latex": "\\eta_{\\max} = 1 - \\frac{T_C}{T_H}",
+          "variables": "\\eta: efficiency, T_C: cold reservoir temp (K), T_H: hot reservoir temp (K)"
+        },
+        {
+          "id": "thm_10",
+          "name_en": "Entropy Change",
+          "name_mn": "Энтропийн өөрчлөлт",
+          "latex": "\\Delta S = \\frac{Q_{\\text{rev}}}{T}",
+          "variables": "\\Delta S: entropy change (J/K), Q_rev: reversible heat transfer (J), T: temperature (K)"
+        }
+      ]
+    },
+    {
+      "id": "oscillations_waves",
+      "name_en": "7. Oscillations, Waves & Acoustics",
+      "name_mn": "7. Хэлбэлзэл, Долгион ба Дуу",
+      "formulas": [
+        {
+          "id": "wav_01",
+          "name_en": "Period and Frequency",
+          "name_mn": "Үе ба Давтамж",
+          "latex": "T = \\frac{1}{f} = \\frac{2\\pi}{\\omega}",
+          "variables": "T: period (s), f: frequency (Hz), \\omega: angular frequency (rad/s)"
+        },
+        {
+          "id": "wav_02",
+          "name_en": "Simple Harmonic Motion",
+          "name_mn": "Гармоник хэлбэлзлийн тэгшитгэл",
+          "latex": "x(t) = A \\cos(\\omega t + \\varphi_0)",
+          "variables": "x: displacement (m), A: amplitude (m), \\omega: angular frequency, \\varphi_0: initial phase (rad)"
+        },
+        {
+          "id": "wav_03",
+          "name_en": "Simple Pendulum Period",
+          "name_mn": "Математик дүүжингийн үе",
+          "latex": "T = 2\\pi \\sqrt{\\frac{l}{g}}",
+          "variables": "T: period (s), l: length (m), g: gravity (m/s²)"
+        },
+        {
+          "id": "wav_04",
+          "name_en": "Spring-Mass Pendulum Period",
+          "name_mn": "Пүршин дүүжингийн үе",
+          "latex": "T = 2\\pi \\sqrt{\\frac{m}{k}}",
+          "variables": "T: period (s), m: mass (kg), k: spring constant (N/m)"
+        },
+        {
+          "id": "wav_05",
+          "name_en": "Wave Speed & Wavelength",
+          "name_mn": "Долгионы хурд ба урт",
+          "latex": "v = \\lambda f",
+          "variables": "v: wave speed (m/s), \\lambda: wavelength (m), f: frequency (Hz)"
+        },
+        {
+          "id": "wav_06",
+          "name_en": "Doppler Effect (Sound)",
+          "name_mn": "Доплерийн эффект",
+          "latex": "f' = f \\left(\\frac{v \\pm v_o}{v \\mp v_s}\\right)",
+          "variables": "f': observed frequency (Hz), f: source frequency, v: speed of sound, v_o: observer speed, v_s: source speed"
+        },
+        {
+          "id": "wav_07",
+          "name_en": "Sound Intensity Level (Decibels)",
+          "name_mn": "Дууны чангарал (Децибел)",
+          "latex": "\\beta = 10 \\log_{10}\\left(\\frac{I}{I_0}\\right)",
+          "variables": "\\beta: sound level (dB), I: intensity (W/m²), I_0: 1e-12 W/m²"
+        }
+      ]
+    },
+    {
+      "id": "electricity_magnetism",
+      "name_en": "8. Electricity & Magnetism",
+      "name_mn": "8. Цахилгаан ба Соронзон",
+      "formulas": [
+        {
+          "id": "em_01",
+          "name_en": "Coulomb's Law",
+          "name_mn": "Кулоны хууль",
+          "latex": "F = k \\frac{|q_1 q_2|}{r^2}",
+          "variables": "F: electric force (N), k: 8.99e9 N·m²/C², q_1, q_2: charges (C), r: distance (m)"
+        },
+        {
+          "id": "em_02",
+          "name_en": "Electric Field Strength",
+          "name_mn": "Цахилгаан орны хүчлэг",
+          "latex": "\\vec{E} = \\frac{\\vec{F}}{q}",
+          "variables": "E: electric field (N/C or V/m), F: force (N), q: test charge (C)"
+        },
+        {
+          "id": "em_03",
+          "name_en": "Capacitance",
+          "name_mn": "Цахилгаан багтаамж",
+          "latex": "C = \\frac{q}{U} = \\frac{\\varepsilon \\varepsilon_0 S}{d}",
+          "variables": "C: capacitance (F), q: charge (C), U: voltage (V), \\varepsilon_0: 8.85e-12 F/m"
+        },
+        {
+          "id": "em_04",
+          "name_en": "Ohm's Law",
+          "name_mn": "Омын хууль",
+          "latex": "I = \\frac{U}{R}",
+          "variables": "I: current (A), U: voltage (V), R: resistance (Ω)"
+        },
+        {
+          "id": "em_05",
+          "name_en": "Electrical Resistance",
+          "name_mn": "Дамжуулагчийн эсэргүүцэл",
+          "latex": "R = \\rho \\frac{l}{S}",
+          "variables": "R: resistance (Ω), \\rho: resistivity (Ω·m), l: length (m), S: area (m²)"
+        },
+        {
+          "id": "em_06",
+          "name_en": "Joule-Lenz Law (Electric Heat)",
+          "name_mn": "Жоуль-Ленцийн хууль",
+          "latex": "Q = I^2 R t = U I t = \\frac{U^2}{R} t",
+          "variables": "Q: heat energy (J), I: current (A), R: resistance (Ω), t: time (s)"
+        },
+        {
+          "id": "em_07",
+          "name_en": "Lorentz Force",
+          "name_mn": "Лоренцын хүч",
+          "latex": "\\vec{F}_L = q(\\vec{E} + \\vec{v} \\times \\vec{B})",
+          "variables": "F_L: force (N), q: charge (C), E: electric field, v: velocity (m/s), B: magnetic field (T)"
+        },
+        {
+          "id": "em_08",
+          "name_en": "Ampere Force",
+          "name_mn": "Амперийн хүч",
+          "latex": "F_A = B I l \\sin\\alpha",
+          "variables": "F_A: magnetic force (N), B: magnetic flux density (T), I: current (A), l: wire length (m)"
+        },
+        {
+          "id": "em_09",
+          "name_en": "Faraday's Law of Electromagnetic Induction",
+          "name_mn": "Цахилгаан соронзон индукцийн хууль",
+          "latex": "\\mathcal{E}_i = -\\frac{\\Delta \\Phi_B}{\\Delta t}",
+          "variables": "\\mathcal{E}_i: induced EMF (V), \\Phi_B: magnetic flux (Wb), t: time (s)"
+        },
+        {
+          "id": "em_10",
+          "name_en": "Maxwell's Equations (Differential Form)",
+          "name_mn": "Максвеллийн тэгшитгэлүүд",
+          "latex": "\\nabla\\cdot\\vec{E}=\\frac{\\rho}{\\varepsilon_0},\\; \\nabla\\cdot\\vec{B}=0,\\; \\nabla\\times\\vec{E}=-\\frac{\\partial\\vec{B}}{\\partial t},\\; \\nabla\\times\\vec{B}=\\mu_0\\vec{J}+\\mu_0\\varepsilon_0\\frac{\\partial\\vec{E}}{\\partial t}",
+          "variables": "Fundamental equations of classical electromagnetism"
+        }
+      ]
+    },
+    {
+      "id": "optics",
+      "name_en": "9. Optics (Geometric & Wave)",
+      "name_mn": "9. Оптик (Геометр ба Долгион)",
+      "formulas": [
+        {
+          "id": "opt_01",
+          "name_en": "Refractive Index",
+          "name_mn": "Хугарлын илтгэгч",
+          "latex": "n = \\frac{c}{v}",
+          "variables": "n: refractive index, c: speed of light in vacuum (m/s), v: speed in medium (m/s)"
+        },
+        {
+          "id": "opt_02",
+          "name_en": "Snell's Law (Refraction)",
+          "name_mn": "Гэрэл хугарах хууль (Снеллиус)",
+          "latex": "n_1 \\sin\\theta_1 = n_2 \\sin\\theta_2",
+          "variables": "n_1, n_2: refractive indices, \\theta_1: incidence angle, \\theta_2: refraction angle"
+        },
+        {
+          "id": "opt_03",
+          "name_en": "Thin Lens & Mirror Equation",
+          "name_mn": "Нимгэн линз ба толины томьёо",
+          "latex": "\\frac{1}{F} = \\frac{1}{d} + \\frac{1}{f}",
+          "variables": "F: focal length (m), d: object distance (m), f: image distance (m)"
+        },
+        {
+          "id": "opt_04",
+          "name_en": "Optical Power",
+          "name_mn": "Линзийн оптик хүч",
+          "latex": "D = \\frac{1}{F}",
+          "variables": "D: optical power (diopters, D), F: focal length (m)"
+        },
+        {
+          "id": "opt_05",
+          "name_en": "Diffraction Grating Equation",
+          "name_mn": "Дифракцын торын томьёо",
+          "latex": "d \\sin\\varphi = k \\lambda",
+          "variables": "d: grating spacing (m), \\varphi: diffraction angle, k: order (integer), \\lambda: wavelength (m)"
+        },
+        {
+          "id": "opt_06",
+          "name_en": "Malus's Law (Polarization)",
+          "name_mn": "Малюсын хууль",
+          "latex": "I = I_0 \\cos^2\\theta",
+          "variables": "I: transmitted intensity, I_0: initial polarized intensity, \\theta: polarizer angle"
+        }
+      ]
+    },
+    {
+      "id": "relativity",
+      "name_en": "10. Special & General Relativity",
+      "name_mn": "10. Харьцангуй онол",
+      "formulas": [
+        {
+          "id": "rel_01",
+          "name_en": "Lorentz Factor",
+          "name_mn": "Лоренцын фактор",
+          "latex": "\\gamma = \\frac{1}{\\sqrt{1 - \\frac{v^2}{c^2}}}",
+          "variables": "\\gamma: Lorentz factor, v: relative velocity (m/s), c: speed of light (m/s)"
+        },
+        {
+          "id": "rel_02",
+          "name_en": "Time Dilation",
+          "name_mn": "Хугацааны удаашрал",
+          "latex": "\\Delta t = \\gamma \\Delta t_0",
+          "variables": "\\Delta t: dilated time (s), \\Delta t_0: proper time (s)"
+        },
+        {
+          "id": "rel_03",
+          "name_en": "Length Contraction",
+          "name_mn": "Уртын агшилт",
+          "latex": "L = \\frac{L_0}{\\gamma}",
+          "variables": "L: contracted length (m), L_0: proper length (m)"
+        },
+        {
+          "id": "rel_04",
+          "name_en": "Mass-Energy Equivalence",
+          "name_mn": "Масс-энергийн эквивалент",
+          "latex": "E = m c^2 = \\gamma m_0 c^2",
+          "variables": "E: total energy (J), m_0: rest mass (kg), c: speed of light (m/s)"
+        },
+        {
+          "id": "rel_05",
+          "name_en": "Relativistic Energy-Momentum Relation",
+          "name_mn": "Энерги-импульсийн харьцаа",
+          "latex": "E^2 = (p c)^2 + (m_0 c^2)^2",
+          "variables": "E: total energy (J), p: relativistic momentum, m_0: rest mass"
+        },
+        {
+          "id": "rel_06",
+          "name_en": "Einstein Field Equations (General Relativity)",
+          "name_mn": "Эйнштейний талбайн тэгшитгэл",
+          "latex": "G_{\\mu\\nu} + \\Lambda g_{\\mu\\nu} = \\frac{8\\pi G}{c^4} T_{\\mu\\nu}",
+          "variables": "G_{\\mu\\nu}: Einstein tensor, \\Lambda: cosmological constant, T_{\\mu\\nu}: stress-energy tensor"
+        }
+      ]
+    },
+    {
+      "id": "quantum_atomic_nuclear",
+      "name_en": "11. Quantum, Atomic & Nuclear Physics",
+      "name_mn": "11. Квант, Атом ба Цөмийн физик",
+      "formulas": [
+        {
+          "id": "qm_01",
+          "name_en": "Photon Energy (Planck-Einstein)",
+          "name_mn": "Фотоны энерги",
+          "latex": "E = h f = \\frac{h c}{\\lambda}",
+          "variables": "E: energy (J), h: 6.626e-34 J·s, f: frequency (Hz), \\lambda: wavelength (m)"
+        },
+        {
+          "id": "qm_02",
+          "name_en": "Photoelectric Effect Equation",
+          "name_mn": "Фотоэффектийн Эйнштейний тэгшитгэл",
+          "latex": "h f = A_{\\text{work}} + \\frac{1}{2} m_e v_{\\max}^2",
+          "variables": "hf: photon energy (J), A_work: work function (J), m_e: electron mass (kg)"
+        },
+        {
+          "id": "qm_03",
+          "name_en": "De Broglie Wavelength",
+          "name_mn": "Де Бройлийн долгионы урт",
+          "latex": "\\lambda = \\frac{h}{p} = \\frac{h}{m v}",
+          "variables": "\\lambda: wavelength (m), h: Planck constant, p: momentum (kg·m/s)"
+        },
+        {
+          "id": "qm_04",
+          "name_en": "Heisenberg Uncertainty Principle",
+          "name_mn": "Гейзенбергийн тодорхойгүйн зарчим",
+          "latex": "\\Delta x \\cdot \\Delta p \\ge \\frac{\\hbar}{2}",
+          "variables": "\\Delta x: position uncertainty (m), \\Delta p: momentum uncertainty (kg·m/s), \\hbar: reduced Planck constant"
+        },
+        {
+          "id": "qm_05",
+          "name_en": "Time-Dependent Schrödinger Equation",
+          "name_mn": "Шрёдингерийн тэгшитгэл",
+          "latex": "i\\hbar \\frac{\\partial}{\\partial t}\\Psi(\\vec{r},t) = \\hat{H}\\Psi(\\vec{r},t)",
+          "variables": "\\Psi: wave function, \\hat{H}: Hamiltonian operator"
+        },
+        {
+          "id": "qm_06",
+          "name_en": "Hydrogen Atom Energy Levels",
+          "name_mn": "Устөрөгчийн атомын энергийн түвшин",
+          "latex": "E_n = -\\frac{13.6}{n^2} \\text{ eV}",
+          "variables": "E_n: energy of n-th orbit (eV), n: principal quantum number"
+        },
+        {
+          "id": "qm_07",
+          "name_en": "Radioactive Decay Law",
+          "name_mn": "Цацраг идэвхт задралын хууль",
+          "latex": "N(t) = N_0 \\cdot 2^{-t/T_{1/2}} = N_0 e^{-\\lambda t}",
+          "variables": "N: remaining nuclei, N_0: initial nuclei, T_1/2: half-life (s), \\lambda: decay constant (s⁻¹)"
+        },
+        {
+          "id": "qm_08",
+          "name_en": "Nuclear Binding Energy",
+          "name_mn": "Цөмийн холбоосын энерги",
+          "latex": "E_b = \\Delta m \\cdot c^2 = [Z m_p + (A - Z) m_n - M_{\\text{nuc}}] c^2",
+          "variables": "E_b: binding energy (J or MeV), Z: protons, A: mass number"
+        }
+      ]
+    },
+    {
+      "id": "astrophysics_cosmology",
+      "name_en": "12. Astrophysics & Cosmology",
+      "name_mn": "12. Астрофизик ба Космологи",
+      "formulas": [
+        {
+          "id": "ast_01",
+          "name_en": "Hubble's Law",
+          "name_mn": "Хабблын хууль",
+          "latex": "v = H_0 d",
+          "variables": "v: recession velocity (km/s), H_0: Hubble constant (~70 km/s/Mpc), d: distance (Mpc)"
+        },
+        {
+          "id": "ast_02",
+          "name_en": "Schwarzschild Radius (Black Hole)",
+          "name_mn": "Шварцшильдын радиус (Хар нүх)",
+          "latex": "r_s = \\frac{2 G M}{c^2}",
+          "variables": "r_s: event horizon radius (m), G: gravitational constant, M: mass (kg), c: speed of light"
+        },
+        {
+          "id": "ast_03",
+          "name_en": "Stefan-Boltzmann Law (Luminosity)",
+          "name_mn": "Стефан-Больцманы хууль",
+          "latex": "L = 4\\pi R^2 \\sigma T^4",
+          "variables": "L: luminosity (W), R: star radius (m), \\sigma: 5.67e-8 W/(m²·K⁴), T: surface temp (K)"
+        },
+        {
+          "id": "ast_04",
+          "name_en": "Wien's Displacement Law",
+          "name_mn": "Виний шилжилтийн хууль",
+          "latex": "\\lambda_{\\max} = \\frac{b}{T}",
+          "variables": "\\lambda_max: peak wavelength (m), b: 2.898e-3 m·K, T: temperature (K)"
+        }
+      ]
+    }
+  ]
+}

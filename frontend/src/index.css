@@ -2,14 +2,33 @@
 @import 'tailwindcss';
 
 /* MonPhy design tokens: calm, clean, white, one red accent */
+/* Dark mode follows <html data-theme="dark">, set by src/lib/theme.ts */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 @theme {
-  --color-accent: #e11d2e;
+  --color-accent: #e11d2e; /* text, outlines, tints */
+  --color-accent-fill: #e11d2e; /* solid buttons with white text */
   --color-accent-dark: #b91524;
   --color-ink: #111111;
   --color-muted: #5f5f5f;
   --color-card: #f5f5f5;
   --color-line: #e6e6e6;
+  --color-surface: #ffffff;
   --font-sans: 'Inter Variable', 'Noto Sans', system-ui, sans-serif;
+}
+
+/* Dark theme: same calm layout, dark surfaces; contrast checked (text ≥ 4.5:1) */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-accent: #ff5c66;
+  --color-accent-fill: #d01b2b;
+  --color-accent-dark: #a8141f;
+  --color-ink: #ececec;
+  --color-muted: #a3a3a3;
+  --color-card: #1c1c1c;
+  --color-line: #2e2e2e;
+  --color-surface: #121212;
+  --color-neutral-300: #4a4a4a;
 }
 
 html {
@@ -22,7 +41,7 @@ html,
 body,
 #root {
   min-height: 100svh;
-  background: #ffffff;
+  background: var(--color-surface);
   color: var(--color-ink);
   font-family: var(--font-sans);
 }

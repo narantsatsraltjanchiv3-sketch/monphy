@@ -2,6 +2,8 @@ import type { TFunction } from 'i18next'
 import { useEffect, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../components/Button'
+import { ParentNote } from '../components/ParentNote'
+import { setAiSource } from '../ai/useAi'
 import { useGemini } from '../gemini/useGemini'
 import { GeminiError, type GeminiModel } from '../lib/gemini'
 import { KeyStoreError } from '../lib/keyStore'
@@ -67,6 +69,7 @@ export function ConnectGeminiScreen() {
     setWarning(null)
     try {
       const result = await connect(key)
+      setAiSource('own') // they set up their own key: use it
       setModels(result.models)
       setWarning(result.warning ? errorMessage(result.warning, t) : null)
       setKey('')
@@ -103,17 +106,19 @@ export function ConnectGeminiScreen() {
 
       {connected && (
         <section
-          className="rounded-3xl border border-green-600/30 bg-green-50 p-5"
+          className="rounded-3xl border border-green-600/30 bg-green-50 dark:bg-green-950/40 p-5"
           aria-live="polite"
         >
-          <p className="flex items-center gap-2 text-lg font-semibold text-green-800">
+          <p className="flex items-center gap-2 text-lg font-semibold text-green-800 dark:text-green-300">
             <span aria-hidden>✓</span> {t('gemini.connected')}
           </p>
-          <p className="mt-1 text-green-900/80">{t('gemini.connectedHint')}</p>
+          <p className="mt-1 text-green-900/80 dark:text-green-200/80">
+            {t('gemini.connectedHint')}
+          </p>
           {warning && (
             <p
               role="status"
-              className="mt-3 rounded-2xl border border-amber-500/40 bg-amber-50 p-3 text-amber-900"
+              className="mt-3 rounded-2xl border border-amber-500/40 bg-amber-50 dark:bg-amber-950/40 p-3 text-amber-900 dark:text-amber-200"
             >
               {t('gemini.savedButBusy')} {warning}
             </p>
@@ -126,7 +131,7 @@ export function ConnectGeminiScreen() {
             id="gemini-model"
             value={model}
             onChange={(e) => setModel(e.target.value)}
-            className="mt-2 min-h-12 w-full rounded-2xl border border-line bg-white px-4 focus-visible:outline-2 focus-visible:outline-accent"
+            className="mt-2 min-h-12 w-full rounded-2xl border border-line bg-surface px-4 focus-visible:outline-2 focus-visible:outline-accent"
           >
             {modelOptions.map((m) => (
               <option key={m.id} value={m.id}>
@@ -145,6 +150,7 @@ export function ConnectGeminiScreen() {
               className="text-accent"
               onClick={() => {
                 setWarning(null)
+                setAiSource('monphy')
                 void disconnect()
               }}
             >
@@ -156,11 +162,12 @@ export function ConnectGeminiScreen() {
 
       {status !== 'loading' && !connected && (
         <>
+          <ParentNote context="gemini" />
           <ol className="flex flex-col gap-3">
             {(['1', '2', '3'] as const).map((n) => (
               <li key={n} className="rounded-3xl border border-line bg-card p-5">
                 <div className="flex gap-4">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent font-bold text-white">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-fill font-bold text-white">
                     {n}
                   </span>
                   <div className="min-w-0">
@@ -169,7 +176,7 @@ export function ConnectGeminiScreen() {
                   </div>
                 </div>
                 {/* Screenshot placeholder: replace with /src/assets/gemini-step-{n}.webp */}
-                <div className="mt-4 flex aspect-[16/9] items-center justify-center rounded-2xl border border-dashed border-line bg-white text-sm text-muted">
+                <div className="mt-4 flex aspect-[16/9] items-center justify-center rounded-2xl border border-dashed border-line bg-surface text-sm text-muted">
                   {t('gemini.screenshotSoon')}
                 </div>
                 {n === '1' && (
@@ -177,7 +184,7 @@ export function ConnectGeminiScreen() {
                     href={AI_STUDIO_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-ink px-5 font-semibold text-white hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl bg-ink px-5 font-semibold text-surface hover:bg-ink/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     {t('gemini.openStudio')} <span aria-hidden>↗</span>
                   </a>
@@ -206,7 +213,7 @@ export function ConnectGeminiScreen() {
                 data-lpignore="true"
                 aria-invalid={!!error}
                 aria-describedby={error ? 'gemini-error' : undefined}
-                className="min-h-12 min-w-0 flex-1 rounded-2xl border border-line bg-white px-4 font-mono focus-visible:outline-2 focus-visible:outline-accent"
+                className="min-h-12 min-w-0 flex-1 rounded-2xl border border-line bg-surface px-4 font-mono focus-visible:outline-2 focus-visible:outline-accent"
               />
               <Button
                 variant="secondary"

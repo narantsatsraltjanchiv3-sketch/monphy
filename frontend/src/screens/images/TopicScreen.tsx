@@ -43,8 +43,8 @@ function TopicGallery({ grade, topicId }: { grade: Grade; topicId: string }) {
   const chip = (active: boolean) =>
     `inline-flex min-h-10 shrink-0 items-center rounded-full border px-4 text-sm font-medium whitespace-nowrap transition focus-visible:outline-2 focus-visible:outline-accent ${
       active
-        ? 'border-ink bg-ink text-white'
-        : 'border-line bg-white text-ink hover:border-neutral-400'
+        ? 'border-ink bg-ink text-surface'
+        : 'border-line bg-surface text-ink hover:border-neutral-400'
     }`
 
   return (

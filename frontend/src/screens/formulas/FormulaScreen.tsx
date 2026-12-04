@@ -7,7 +7,9 @@ import { FavoriteButton } from '../../components/FavoriteButton'
 import { TeacherIcon } from '../../components/icons'
 import { MathText, Tex } from '../../components/Tex'
 import { getFormula, getFormulaTopic } from '../../content/formulaRepo'
+import { displayTex, formulaTex, symbolTex } from '../../content/formulaText'
 import { copyText } from '../../lib/clipboard'
+import { recordLastOpened } from '../../lib/progressSync'
 import { teacherState } from '../../teacher/launch'
 import { pickSample } from '../../visuals/samples'
 import { VisualsPanel } from '../../visuals/VisualsPanel'
@@ -16,7 +18,7 @@ import { useLocalized } from '../../lib/useLocalized'
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-3xl border border-line bg-white p-5">
+    <section className="rounded-3xl border border-line bg-surface p-5">
       <h2 className="font-semibold">{title}</h2>
       <div className="mt-2 leading-relaxed text-ink/90">{children}</div>
     </section>
@@ -24,7 +26,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 }
 
 export function FormulaScreen() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const lang = i18n.resolvedLanguage === 'en' ? 'en' : 'mn'
   const l = useLocalized()
   const { topicId = '', formulaId = '' } = useParams()
   const data = useAsync(`formula:${formulaId}`, async () => ({
@@ -41,6 +44,11 @@ export function FormulaScreen() {
     const id = setTimeout(() => setCopied('idle'), 2000)
     return () => clearTimeout(id)
   }, [copied])
+
+  const openedId = data.data?.formula?.id
+  useEffect(() => {
+    if (openedId) recordLastOpened('formula', openedId)
+  }, [openedId])
 
   if (data.loading) return null
   const formula = data.data?.formula
@@ -64,7 +72,7 @@ export function FormulaScreen() {
       <div
         role="tablist"
         aria-label={l(formula.name)}
-        className="inline-flex self-start rounded-full border border-line bg-white p-1"
+        className="inline-flex self-start rounded-full border border-line bg-surface p-1"
       >
         {(['formula', 'visuals'] as const).map((k) => (
           <button
@@ -73,7 +81,7 @@ export function FormulaScreen() {
             type="button"
             aria-selected={tab === k}
             onClick={() => setSearch(k === 'visuals' ? { tab: 'visuals' } : {}, { replace: true })}
-            className={`min-h-10 rounded-full px-4 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-accent ${tab === k ? 'bg-ink text-white' : 'text-muted hover:text-ink'}`}
+            className={`min-h-10 rounded-full px-4 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-accent ${tab === k ? 'bg-ink text-surface' : 'text-muted hover:text-ink'}`}
           >
             {t(k === 'visuals' ? 'formulas.tabVisuals' : 'formulas.tabFormula')}
           </button>
@@ -83,8 +91,8 @@ export function FormulaScreen() {
       {tab === 'visuals' ? (
         <VisualsPanel
           key={formula.id}
-          topic={`${l(formula.name)}: ${formula.latex}. ${l(formula.usage)}`}
-          suggestedSample={pickSample(`${formula.name.en} ${formula.usage.en}`)}
+          topic={`${l(formula.name)}: ${formulaTex(formula, lang)}.${formula.usage ? ` ${l(formula.usage)}` : ''}`}
+          suggestedSample={pickSample(`${formula.name.en} ${formula.usage?.en ?? ''}`)}
         />
       ) : (
         <>
@@ -92,13 +100,15 @@ export function FormulaScreen() {
             className="overflow-x-auto rounded-3xl border border-line bg-card px-4 py-8 text-center text-2xl sm:text-3xl"
             data-testid="formula-display"
           >
-            <Tex latex={formula.latex} display />
+            <Tex latex={displayTex(formulaTex(formula, lang))} display />
           </div>
 
           <div className="grid gap-2 sm:grid-cols-2">
             <Button
               variant="secondary"
-              onClick={async () => setCopied((await copyText(formula.latex)) ? 'ok' : 'fail')}
+              onClick={async () =>
+                setCopied((await copyText(formulaTex(formula, lang))) ? 'ok' : 'fail')
+              }
               aria-live="polite"
             >
               {copied === 'ok'
@@ -137,7 +147,7 @@ export function FormulaScreen() {
                 {formula.variables.map((v) => (
                   <tr key={v.symbol} className="border-t border-line first:border-0">
                     <td className="py-2 pr-3 align-top text-lg whitespace-nowrap">
-                      <Tex latex={v.symbol} />
+                      <Tex latex={symbolTex(v, lang)} />
                     </td>
                     <td className="py-2 pr-3 align-top">
                       <MathText text={l(v.meaning)} />
@@ -151,25 +161,31 @@ export function FormulaScreen() {
             </table>
           </Section>
 
-          <Section title={t('formulas.usage')}>
-            <MathText text={l(formula.usage)} />
-          </Section>
+          {formula.usage && (
+            <Section title={t('formulas.usage')}>
+              <MathText text={l(formula.usage)} />
+            </Section>
+          )}
 
-          <Section title={t('formulas.example')}>
-            <MathText text={l(formula.example)} />
-          </Section>
+          {formula.example && (
+            <Section title={t('formulas.example')}>
+              <MathText text={l(formula.example)} />
+            </Section>
+          )}
 
-          <section className="flex flex-wrap items-center gap-2">
-            <span className="text-sm text-muted">{t('formulas.grades')}:</span>
-            {formula.grades.map((g) => (
-              <span
-                key={g}
-                className="rounded-full border border-line bg-card px-3 py-1 text-sm font-medium"
-              >
-                {g === 13 ? t('formulas.college') : t('formulas.grade', { grade: g })}
-              </span>
-            ))}
-          </section>
+          {formula.grades?.length ? (
+            <section className="flex flex-wrap items-center gap-2">
+              <span className="text-sm text-muted">{t('formulas.grades')}:</span>
+              {formula.grades.map((g) => (
+                <span
+                  key={g}
+                  className="rounded-full border border-line bg-card px-3 py-1 text-sm font-medium"
+                >
+                  {g === 13 ? t('formulas.college') : t('formulas.grade', { grade: g })}
+                </span>
+              ))}
+            </section>
+          ) : null}
         </>
       )}
     </div>

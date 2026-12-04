@@ -1,0 +1,314 @@
+{
+  "_note": "Hand-written \"when to use\", worked examples and grades, merged into the generated library by formula id.",
+  "formulas": {
+    "kinematics-01": {
+      "usage": {
+        "mn": "Жигд хөдөлгөөнд биеийн хурдыг олоход хэрэглэнэ.",
+        "en": "Use for uniform motion to find how fast an object moves."
+      },
+      "example": {
+        "mn": "Машин 100 м замыг 20 с-д туулсан бол $v = 100 / 20 = 5$ м/с.",
+        "en": "A car covers 100 m in 20 s, so $v = 100 / 20 = 5$ m/s."
+      },
+      "grades": [
+        7
+      ]
+    },
+    "kinematics-02": {
+      "usage": {
+        "mn": "Жигд хувьсах хөдөлгөөнд хурд хэр хурдан өөрчлөгдөхийг олоход хэрэглэнэ.",
+        "en": "Use for uniformly accelerated motion to find how quickly velocity changes."
+      },
+      "example": {
+        "mn": "Дугуй 4 с-д 2 м/с-ээс 10 м/с хүртэл хурдсав: $a = (10 - 2) / 4 = 2$ м/с².",
+        "en": "A bike speeds up from 2 m/s to 10 m/s in 4 s: $a = (10 - 2) / 4 = 2$ m/s²."
+      },
+      "grades": [
+        9,
+        10
+      ]
+    },
+    "kinematics-04": {
+      "usage": {
+        "mn": "Хурдатгал тогтмол үед тодорхой хугацаанд хэр хол явсныг олно.",
+        "en": "Use when acceleration is constant to find how far an object goes in a given time."
+      },
+      "example": {
+        "mn": "Тайван байдлаас 2 м/с² хурдатгалтай 4 с хөдөлбөл $s = 0 + 2 \\cdot 4^2 / 2 = 16$ м.",
+        "en": "Starting from rest with 2 m/s² for 4 s: $s = 0 + 2 \\cdot 4^2 / 2 = 16$ m."
+      },
+      "grades": [
+        10
+      ]
+    },
+    "dynamics-05": {
+      "usage": {
+        "mn": "Масстай хоёр бие бие биеэ ямар хүчээр татахыг олно.",
+        "en": "Use to find the attraction between any two masses."
+      },
+      "example": {
+        "mn": "Тус бүр 1000 кг, 10 м зайтай хоёр биеийн хооронд $F = 6{,}67 \\cdot 10^{-11} \\cdot 10^6 / 10^2 \\approx 6{,}7 \\cdot 10^{-7}$ Н.",
+        "en": "Two 1000 kg bodies 10 m apart: $F = 6.67 \\times 10^{-11} \\cdot 10^6 / 10^2 \\approx 6.7 \\times 10^{-7}$ N."
+      },
+      "grades": [
+        10
+      ]
+    },
+    "statics-rotation-04": {
+      "usage": {
+        "mn": "$F = ma$-ийн эргэлтийн хувилбар.",
+        "en": "The rotational version of $F = ma$."
+      },
+      "example": {
+        "mn": "$I = 0{,}5$ кг·м², $\\varepsilon = 4$ рад/с² бол $M = 2$ Н·м.",
+        "en": "$I = 0.5$ kg·m², $\\varepsilon = 4$ rad/s²: $M = 2$ N·m."
+      },
+      "grades": [
+        13
+      ]
+    },
+    "statics-rotation-05": {
+      "usage": {
+        "mn": "Гадаад момент байхгүй үед хадгалагдана (уран гулгагч гараа татахад хурдан эргэнэ).",
+        "en": "Conserved when no outside torque acts (a skater spins faster when pulling in their arms)."
+      },
+      "example": {
+        "mn": "$I = 0{,}18$ кг·м², $\\omega = 10$ рад/с: $L = 1{,}8$ кг·м²/с.",
+        "en": "$I = 0.18$ kg·m², $\\omega = 10$ rad/s: $L = 1.8$ kg·m²/s."
+      },
+      "grades": [
+        13
+      ]
+    },
+    "statics-rotation-06": {
+      "usage": {
+        "mn": "Эргэлдэж буй биеийн энергийг олно (дугуй, маховик).",
+        "en": "Use for the energy of a spinning object (wheel, flywheel)."
+      },
+      "example": {
+        "mn": "$I = 0{,}5$ кг·м², $\\omega = 4$ рад/с: $E_k = 0{,}5 \\cdot 16 / 2 = 4$ Дж.",
+        "en": "$I = 0.5$ kg·m², $\\omega = 4$ rad/s: $E_k = 0.5 \\cdot 16 / 2 = 4$ J."
+      },
+      "grades": [
+        13
+      ]
+    },
+    "work-energy-01": {
+      "usage": {
+        "mn": "Хүч биеийг шилжүүлэхэд хийсэн ажлыг олно.",
+        "en": "Use to find the work a force does when it moves an object."
+      },
+      "example": {
+        "mn": "20 Н хүчээр хайрцгийг хүчний чиглэлд 5 м түлхэхэд $A = 20 \\cdot 5 \\cdot \\cos 0^\\circ = 100$ Дж.",
+        "en": "Pushing a box 5 m with 20 N in the direction of motion: $A = 20 \\cdot 5 \\cdot \\cos 0^\\circ = 100$ J."
+      },
+      "grades": [
+        8,
+        10
+      ]
+    },
+    "work-energy-03": {
+      "usage": {
+        "mn": "Хөдөлж буй биеийн энергийг олно.",
+        "en": "Use to find the energy of a moving object."
+      },
+      "example": {
+        "mn": "2 кг бөмбөг 3 м/с хурдтай бол $E_k = 2 \\cdot 3^2 / 2 = 9$ Дж.",
+        "en": "A 2 kg ball at 3 m/s has $E_k = 2 \\cdot 3^2 / 2 = 9$ J."
+      },
+      "grades": [
+        8,
+        10
+      ]
+    },
+    "work-energy-04": {
+      "usage": {
+        "mn": "Газраас дээш өргөгдсөн биеийн энергийг олно.",
+        "en": "Use for the energy of an object raised above the ground."
+      },
+      "example": {
+        "mn": "3 кг номыг 2 м өндөрт өргөхөд $E_p = 3 \\cdot 10 \\cdot 2 = 60$ Дж.",
+        "en": "Lifting a 3 kg book 2 m: $E_p = 3 \\cdot 10 \\cdot 2 = 60$ J."
+      },
+      "grades": [
+        8,
+        10
+      ]
+    },
+    "fluids-01": {
+      "usage": {
+        "mn": "Хүч хэр том талбайд тархаж байгааг харгалзан даралтыг олно.",
+        "en": "Use to find pressure when a force is spread over an area."
+      },
+      "example": {
+        "mn": "600 Н жинтэй хүн 0,03 м² уллаар зогсвол $p = 600 / 0{,}03 = 20\\,000$ Па.",
+        "en": "A 600 N person standing on 0.03 m² of shoe sole: $p = 600 / 0.03 = 20\\,000$ Pa."
+      },
+      "grades": [
+        7
+      ]
+    },
+    "fluids-02": {
+      "usage": {
+        "mn": "Бодисыг танихад болон масс, эзлэхүүнийг олоход хэрэглэнэ.",
+        "en": "Use to identify a material or to find mass or volume."
+      },
+      "example": {
+        "mn": "0,001 м³ эзлэхүүнтэй 2,7 кг биеийн нягт $\\rho = 2700$ кг/м³ (хөнгөнцагаан).",
+        "en": "A 2.7 kg block of 0.001 m³: $\\rho = 2700$ kg/m³ (aluminium)."
+      },
+      "grades": [
+        7
+      ]
+    },
+    "fluids-03": {
+      "usage": {
+        "mn": "Шингэний тодорхой гүн дэх даралтыг олно. Савны хэлбэрээс хамаарахгүй.",
+        "en": "Use for pressure at a depth in a liquid. The shape of the container does not matter."
+      },
+      "example": {
+        "mn": "Усны 5 м гүнд $p = 1000 \\cdot 10 \\cdot 5 = 50\\,000$ Па.",
+        "en": "At 5 m under water: $p = 1000 \\cdot 10 \\cdot 5 = 50\\,000$ Pa."
+      },
+      "grades": [
+        7,
+        10
+      ]
+    },
+    "fluids-04": {
+      "usage": {
+        "mn": "Паскалийн хуулиар бага хүчийг их хүч болгох (машин өргөгч, тоормос).",
+        "en": "Pascal's law: turns a small force into a large one (car lifts, brakes)."
+      },
+      "example": {
+        "mn": "$F_1 = 100$ Н, $S_1 = 0{,}01$ м², $S_2 = 0{,}5$ м² бол $F_2 = 100 \\cdot 0{,}5 / 0{,}01 = 5000$ Н.",
+        "en": "$F_1 = 100$ N, $S_1 = 0.01$ m², $S_2 = 0.5$ m²: $F_2 = 100 \\cdot 0.5 / 0.01 = 5000$ N."
+      },
+      "grades": [
+        7
+      ]
+    },
+    "fluids-06": {
+      "usage": {
+        "mn": "Хоолой нарийсахад урсгал хурдсахыг тайлбарлана.",
+        "en": "Explains why fluid speeds up where a pipe gets narrower."
+      },
+      "example": {
+        "mn": "$S_1 = 4 \\cdot 10^{-4}$ м², $v_1 = 1$ м/с, $S_2 = 10^{-4}$ м² бол $v_2 = 4$ м/с.",
+        "en": "$S_1 = 4 \\times 10^{-4}$ m², $v_1 = 1$ m/s, $S_2 = 10^{-4}$ m²: $v_2 = 4$ m/s."
+      },
+      "grades": [
+        10,
+        13
+      ]
+    },
+    "thermodynamics-07": {
+      "usage": {
+        "mn": "Бодисыг халаах эсвэл хөргөхөд шингээх/ялгаруулах дулааныг олно.",
+        "en": "Use to find the heat needed to warm (or released when cooling) a substance."
+      },
+      "example": {
+        "mn": "2 кг усыг ($c = 4200$) 20 °C-аар халаахад $Q = 4200 \\cdot 2 \\cdot 20 = 168\\,000$ Дж.",
+        "en": "Warming 2 kg of water ($c = 4200$) by 20 °C: $Q = 4200 \\cdot 2 \\cdot 20 = 168\\,000$ J."
+      },
+      "grades": [
+        8
+      ]
+    },
+    "waves-04": {
+      "usage": {
+        "mn": "Жижиг хазайлттай дүүжингийн үеийг олно. Үе нь массаас хамаардаггүй.",
+        "en": "Use for a pendulum swinging through small angles. The period does not depend on the mass."
+      },
+      "example": {
+        "mn": "$l = 2{,}5$ м, $g = 10$ м/с²: $T = 2\\pi\\sqrt{0{,}25} = \\pi \\approx 3{,}14$ с.",
+        "en": "$l = 2.5$ m, $g = 10$ m/s²: $T = 2\\pi\\sqrt{0.25} = \\pi \\approx 3.14$ s."
+      },
+      "grades": [
+        10,
+        11
+      ]
+    },
+    "waves-05": {
+      "usage": {
+        "mn": "Пүршинд өлгөсөн ачааны хэлбэлзлийн үеийг олно.",
+        "en": "Use for a mass bouncing on a spring."
+      },
+      "example": {
+        "mn": "$m = 0{,}1$ кг, $k = 40$ Н/м: $T = 2\\pi\\sqrt{0{,}0025} = 0{,}1\\pi \\approx 0{,}31$ с.",
+        "en": "$m = 0.1$ kg, $k = 40$ N/m: $T = 2\\pi\\sqrt{0.0025} = 0.1\\pi \\approx 0.31$ s."
+      },
+      "grades": [
+        10,
+        11
+      ]
+    },
+    "electromagnetism-06": {
+      "usage": {
+        "mn": "Утасны материал, урт, зузаанаас эсэргүүцлийг олно.",
+        "en": "Use to find a wire's resistance from its material, length and thickness."
+      },
+      "example": {
+        "mn": "100 м урт, 1 мм² ($10^{-6}$ м²) огтлолтой зэс утас ($\\rho = 1{,}7 \\cdot 10^{-8}$): $R = 1{,}7 \\cdot 10^{-8} \\cdot 100 / 10^{-6} = 1{,}7$ Ом.",
+        "en": "A 100 m copper wire ($\\rho = 1.7 \\times 10^{-8}$) with 1 mm² ($10^{-6}$ m²) cross-section: $R = 1.7 \\times 10^{-8} \\cdot 100 / 10^{-6} = 1.7$ Ω."
+      },
+      "grades": [
+        9,
+        11
+      ]
+    },
+    "optics-01": {
+      "usage": {
+        "mn": "Орчинд гэрэл хэдэн дахин удааширдгийг харуулна.",
+        "en": "Shows how many times slower light travels in a material."
+      },
+      "example": {
+        "mn": "Шилэнд гэрэл $2 \\cdot 10^8$ м/с хурдтай бол $n = 3 \\cdot 10^8 / (2 \\cdot 10^8) = 1{,}5$.",
+        "en": "In glass light moves at $2 \\times 10^8$ m/s: $n = 3 \\times 10^8 / (2 \\times 10^8) = 1.5$."
+      },
+      "grades": [
+        12
+      ]
+    },
+    "optics-02": {
+      "usage": {
+        "mn": "Гэрэл нэг орчноос нөгөөд ороход хэр хугарахыг олно.",
+        "en": "Use to find how much light bends when it enters another material."
+      },
+      "example": {
+        "mn": "Агаараас ус руу ($n = 1{,}33$) $30^\\circ$-аар тусвал $\\sin\\gamma = 0{,}5 / 1{,}33 \\approx 0{,}38$, $\\gamma \\approx 22^\\circ$.",
+        "en": "From air into water ($n = 1.33$) at $30^\\circ$: $\\sin\\gamma = 0.5 / 1.33 \\approx 0.38$, so $\\gamma \\approx 22^\\circ$."
+      },
+      "grades": [
+        8,
+        12
+      ]
+    },
+    "optics-03": {
+      "usage": {
+        "mn": "Гэрэл нягт орчноос сийрэг рүү гарахад бүрэн ойж эхлэх өнцгийг олно (оптик шилэн кабель).",
+        "en": "Use for light going from a denser to a less dense medium; beyond this angle it all reflects (optical fibres)."
+      },
+      "example": {
+        "mn": "Уснаас ($n_1 = 1{,}33$) агаар руу: $\\sin\\alpha_0 = 1 / 1{,}33 \\approx 0{,}75$, $\\alpha_0 \\approx 49^\\circ$.",
+        "en": "From water ($n_1 = 1.33$) to air: $\\sin\\alpha_0 = 1 / 1.33 \\approx 0.75$, so $\\alpha_0 \\approx 49^\\circ$."
+      },
+      "grades": [
+        12
+      ]
+    },
+    "optics-07": {
+      "usage": {
+        "mn": "Тор гэрлийг ямар өнцгөөр гэрэлтэй зураас болгон задлахыг олно.",
+        "en": "Use to find the angles of the bright lines made by a grating."
+      },
+      "example": {
+        "mn": "$d = 2 \\cdot 10^{-6}$ м, $\\lambda = 5 \\cdot 10^{-7}$ м, $k = 1$: $\\sin\\varphi = 0{,}25$, $\\varphi \\approx 14{,}5^\\circ$.",
+        "en": "$d = 2 \\times 10^{-6}$ m, $\\lambda = 5 \\times 10^{-7}$ m, $k = 1$: $\\sin\\varphi = 0.25$, $\\varphi \\approx 14.5^\\circ$."
+      },
+      "grades": [
+        12
+      ]
+    }
+  }
+}

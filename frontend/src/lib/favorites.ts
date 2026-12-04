@@ -55,3 +55,19 @@ export function useFavorites() {
   const isFavorite = useCallback((id: string) => ids.includes(id), [ids])
   return { ids, toggle, isFavorite }
 }
+
+/** Current favorites (outside React). */
+export const getFavorites = () => read()
+
+/** Replace favorites (used when merging with the student's account). */
+export function setFavorites(ids: string[]) {
+  write([...new Set(ids)])
+}
+
+/** Listen for changes (used by the progress sync). */
+export function onFavoritesChange(fn: () => void) {
+  listeners.add(fn)
+  return () => {
+    listeners.delete(fn)
+  }
+}

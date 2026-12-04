@@ -11,6 +11,26 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg'],
+      workbox: {
+        // App shell, fonts (Inter, KaTeX) and the built-in formulas/dictionary are saved on install,
+        // so the app opens offline. Poster images are saved when viewed or via Settings → Offline mode.
+        globPatterns: ['**/*.{js,css,html,svg,woff2}'],
+        globIgnores: ['images/**'],
+        navigateFallbackDenylist: [/^\/api\//],
+        runtimeCaching: [
+          {
+            urlPattern: ({ request, url }) =>
+              request.destination === 'image' && url.pathname.includes('/images/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'monphy-images', // same name as src/lib/offline.ts
+              cacheableResponse: { statuses: [0, 200] },
+              expiration: { maxEntries: 500 },
+              matchOptions: { ignoreVary: true },
+            },
+          },
+        ],
+      },
       manifest: {
         name: 'MonPhy',
         short_name: 'MonPhy',
@@ -33,5 +53,7 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: './src/test/setup.ts',
+    // Tests use built-in data unless a test turns the API on itself
+    env: { VITE_API_BASE_URL: '' },
   },
 })

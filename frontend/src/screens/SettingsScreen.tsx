@@ -2,8 +2,12 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
+import { AiSourceSection } from '../components/AiSourceSection'
 import { Button } from '../components/Button'
 import { LanguageSwitch } from '../components/LanguageSwitch'
+import { OfflineSection } from '../components/OfflineSection'
+import { ParentNote } from '../components/ParentNote'
+import { ThemeSwitch } from '../components/ThemeSwitch'
 import { useGemini } from '../gemini/useGemini'
 
 export function SettingsScreen() {
@@ -33,7 +37,7 @@ export function SettingsScreen() {
         ) : (
           <span
             aria-hidden
-            className="flex h-14 w-14 items-center justify-center rounded-full bg-accent text-xl font-bold text-white"
+            className="flex h-14 w-14 items-center justify-center rounded-full bg-accent-fill text-xl font-bold text-white"
           >
             {user.name.charAt(0).toUpperCase()}
           </span>
@@ -50,6 +54,15 @@ export function SettingsScreen() {
         <LanguageSwitch />
       </section>
 
+      <section className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-line bg-card p-5">
+        <span className="font-semibold">{t('theme.label')}</span>
+        <ThemeSwitch />
+      </section>
+
+      <OfflineSection />
+
+      <AiSourceSection />
+
       <Link
         to="/connect-gemini"
         className="mt-4 flex items-center justify-between gap-4 rounded-3xl border border-line bg-card p-5 hover:border-neutral-300 focus-visible:outline-2 focus-visible:outline-accent"
@@ -57,7 +70,7 @@ export function SettingsScreen() {
         <span>
           <span className="block font-semibold">{t('gemini.settingsRow')}</span>
           <span
-            className={`block text-sm ${geminiStatus === 'connected' ? 'text-green-700' : 'text-muted'}`}
+            className={`block text-sm ${geminiStatus === 'connected' ? 'text-green-700 dark:text-green-400' : 'text-muted'}`}
           >
             {t(
               geminiStatus === 'connected' ? 'gemini.statusConnected' : 'gemini.statusNotConnected',
@@ -68,6 +81,10 @@ export function SettingsScreen() {
           {t(geminiStatus === 'connected' ? 'gemini.manage' : 'gemini.connect')}
         </span>
       </Link>
+
+      <div className="mt-4">
+        <ParentNote context="gemini" />
+      </div>
 
       <p className="mt-6 text-sm text-muted">{t('gemini.signOutNote')}</p>
       <Button

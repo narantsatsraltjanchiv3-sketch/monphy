@@ -71,3 +71,33 @@ export const GoogleIcon = (p: IconProps) => (
     />
   </svg>
 )
+export const ToolsIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <rect x="4" y="3" width="16" height="18" rx="2.5" />
+    <path d="M8 7h8M8 11.5h.01M12 11.5h.01M16 11.5h.01M8 15.5h.01M12 15.5h.01M16 15.5h.01" />
+  </svg>
+)
+export const ConvertIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5" />
+  </svg>
+)
+export const BookIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z" />
+    <path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" />
+    <path d="M9 8h7M9 11.5h5" />
+  </svg>
+)
+export const SparkIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M9 18h6M10 21h4" />
+    <path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z" />
+  </svg>
+)
+export const ShieldIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.4 7.5 9.5 4.4-1.1 7.5-4.9 7.5-9.5V6L12 3Z" />
+    <path d="M12 8v4.5M12 16h.01" />
+  </svg>
+)

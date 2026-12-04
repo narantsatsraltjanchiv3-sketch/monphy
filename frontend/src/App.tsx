@@ -1,6 +1,8 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { RequireAuth } from './auth/RequireAuth'
+import { useAuth } from './auth/useAuth'
+import { startProgressSync } from './lib/progressSync'
 import { AppShell } from './components/AppShell'
 import { ConnectGeminiScreen } from './screens/ConnectGeminiScreen'
 import { FavoritesScreen } from './screens/formulas/FavoritesScreen'
@@ -11,14 +13,25 @@ import { HomeScreen } from './screens/HomeScreen'
 import { GradeScreen } from './screens/images/GradeScreen'
 import { ImagesScreen } from './screens/images/ImagesScreen'
 import { TopicScreen } from './screens/images/TopicScreen'
+import { PlansScreen } from './screens/PlansScreen'
+import { SafetyScreen } from './screens/SafetyScreen'
 import { SettingsScreen } from './screens/SettingsScreen'
 import { SplashScreen } from './screens/SplashScreen'
 import { TeacherScreen } from './screens/TeacherScreen'
+import { CalculatorScreen } from './screens/tools/CalculatorScreen'
+import { ConverterScreen } from './screens/tools/ConverterScreen'
+import { DictionaryScreen } from './screens/tools/DictionaryScreen'
+import { ToolsScreen } from './screens/tools/ToolsScreen'
 import { WelcomeScreen } from './screens/WelcomeScreen'
 
 export default function App() {
   const [splashDone, setSplashDone] = useState(false)
   const finishSplash = useCallback(() => setSplashDone(true), [])
+  const { user } = useAuth()
+  const userId = user?.id
+
+  // Sync favorites/progress with the student's account while signed in
+  useEffect(() => (userId ? startProgressSync() : undefined), [userId])
 
   return (
     <>
@@ -27,6 +40,7 @@ export default function App() {
         {/* Public */}
         <Route path="/" element={<Navigate to="/welcome" replace />} />
         <Route path="/welcome" element={<WelcomeScreen />} />
+        <Route path="/safety" element={<SafetyScreen />} />
 
         {/* Signed-in only */}
         <Route element={<RequireAuth />}>
@@ -39,9 +53,14 @@ export default function App() {
             <Route path="/formulas/favorites" element={<FavoritesScreen />} />
             <Route path="/formulas/:topicId" element={<FormulaTopicScreen />} />
             <Route path="/formulas/:topicId/:formulaId" element={<FormulaScreen />} />
+            <Route path="/tools" element={<ToolsScreen />} />
+            <Route path="/tools/converter" element={<ConverterScreen />} />
+            <Route path="/tools/calculator" element={<CalculatorScreen />} />
+            <Route path="/tools/dictionary" element={<DictionaryScreen />} />
             <Route path="/teacher" element={<TeacherScreen />} />
             <Route path="/settings" element={<SettingsScreen />} />
             <Route path="/connect-gemini" element={<ConnectGeminiScreen />} />
+            <Route path="/plans" element={<PlansScreen />} />
           </Route>
         </Route>
 

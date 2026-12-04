@@ -30,7 +30,7 @@ export function SearchBox({ value, onChange, label, placeholder }: Props) {
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         enterKeyHint="search"
-        className="min-h-12 w-full rounded-2xl border border-line bg-white pr-24 pl-11 focus-visible:outline-2 focus-visible:outline-accent [&::-webkit-search-cancel-button]:hidden"
+        className="min-h-12 w-full rounded-2xl border border-line bg-surface pr-24 pl-11 focus-visible:outline-2 focus-visible:outline-accent [&::-webkit-search-cancel-button]:hidden"
       />
       {value && (
         <button

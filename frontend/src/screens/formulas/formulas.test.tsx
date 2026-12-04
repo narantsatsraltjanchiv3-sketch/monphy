@@ -10,54 +10,72 @@ beforeEach(async () => {
   signInStored()
 })
 
-test('formulas home lists 9 topics with counts and a favorites entry', async () => {
+test('formulas home lists the 12 topics, favorites and the physical constants', async () => {
   renderApp('/formulas')
-  expect(await screen.findByRole('link', { name: /^Механик\d/ })).toHaveAttribute(
+  expect(await screen.findByRole('link', { name: /^Механик: Кинематик\d/ })).toHaveAttribute(
     'href',
-    '/formulas/mechanics',
+    '/formulas/kinematics',
   )
-  expect(screen.getByRole('link', { name: /Харьцангуйн тусгай онол/ })).toBeInTheDocument()
-  expect(screen.getAllByRole('link', { name: /томьёо$/ }).length).toBeGreaterThanOrEqual(9)
+  expect(screen.getByRole('link', { name: /Астрофизик ба Космологи/ })).toHaveAttribute(
+    'href',
+    '/formulas/astrophysics',
+  )
+  expect(screen.getAllByRole('link', { name: /томьёо$/ }).length).toBeGreaterThanOrEqual(12)
   expect(screen.getByRole('link', { name: /Дуртай томьёо/ })).toHaveAttribute(
     'href',
     '/formulas/favorites',
   )
+  const constants = await screen.findByRole('region', { name: 'Физикийн тогтмолууд' })
+  expect(within(constants).getByText('Гравитацийн тогтмол')).toBeInTheDocument()
+  expect(within(constants).getAllByRole('listitem')).toHaveLength(12)
 })
 
-test('topic → formula detail with KaTeX, variables, usage, example and grades', async () => {
-  renderApp('/formulas/mechanics')
-  fireEvent.click(await screen.findByRole('link', { name: /Ньютоны II хууль/ }))
+test('topic shows its description; formula detail with KaTeX, variables, usage, example and grades', async () => {
+  renderApp('/formulas/kinematics')
+  expect(await screen.findByText(/Хүчний үйлчлэлийг тооцохгүйгээр/)).toBeInTheDocument()
+  fireEvent.click(await screen.findByRole('link', { name: /Жигд хөдөлгөөний хурд/ }))
 
-  expect(await screen.findByRole('heading', { name: 'Ньютоны II хууль' })).toBeInTheDocument()
-  const display = screen.getByTestId('formula-display')
-  expect(display.querySelector('.katex-display')).not.toBeNull()
-  expect(screen.getByText('биед үйлчлэх тэнцүү үйлчлэгч хүч')).toBeInTheDocument()
-  expect(screen.getByText('м/с²')).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { name: 'Жигд хөдөлгөөний хурд' })).toBeInTheDocument()
+  expect(screen.getByTestId('formula-display').querySelector('.katex-display')).not.toBeNull()
+  expect(screen.getByText('туулах зам')).toBeInTheDocument()
+  expect(screen.getAllByText('м/с').length).toBeGreaterThan(0)
   expect(screen.getByRole('heading', { name: 'Хэзээ хэрэглэх вэ?' })).toBeInTheDocument()
   expect(screen.getByRole('heading', { name: 'Жишээ' })).toBeInTheDocument()
-  expect(screen.getByText('9-р анги')).toBeInTheDocument()
+  expect(screen.getByText('7-р анги')).toBeInTheDocument()
   expect(screen.getByRole('button', { name: /AI багшаар тайлбарлуулах/ })).toBeEnabled()
 })
 
-test('copy puts the LaTeX on the clipboard', async () => {
+test('formulas without a worked example simply hide those sections', async () => {
+  renderApp('/formulas/dynamics/dynamics-06')
+  expect(await screen.findByRole('heading', { name: 'Нэгдүгээр сансрын хурд' })).toBeInTheDocument()
+  expect(screen.getByText('тойрог замын хурд')).toBeInTheDocument()
+  expect(screen.queryByRole('heading', { name: 'Жишээ' })).not.toBeInTheDocument()
+  expect(screen.queryByText(/Ихэвчлэн судалдаг/)).not.toBeInTheDocument()
+})
+
+test('copy puts the LaTeX on the clipboard; English view uses English subscripts', async () => {
   const writeText = vi.fn(async () => {})
   Object.assign(navigator, { clipboard: { writeText } })
-  renderApp('/formulas/mechanics/mechanics-newton-2')
+  renderApp('/formulas/dynamics/dynamics-03')
   fireEvent.click(await screen.findByRole('button', { name: 'Томьёо хуулах' }))
   expect(await screen.findByRole('button', { name: /Хуулагдлаа/ })).toBeInTheDocument()
-  expect(writeText).toHaveBeenCalledWith('F = m a')
+  expect(writeText).toHaveBeenLastCalledWith('F_{\\text{үр}} = \\mu N')
+
+  await i18n.changeLanguage('en')
+  // the button shows "Copied" for 2 s first
+  fireEvent.click(await screen.findByRole('button', { name: 'Copy formula' }, { timeout: 3000 }))
+  await waitFor(() => expect(writeText).toHaveBeenLastCalledWith('F_{\\text{f}} = \\mu N'))
+  expect(screen.getByRole('heading', { name: 'Kinetic Friction Force' })).toBeInTheDocument()
 })
 
 test('favorites: star a formula, it appears in Favorites and is saved', async () => {
-  renderApp('/formulas/optics/optics-thin-lens')
+  renderApp('/formulas/optics/optics-04')
   fireEvent.click(await screen.findByRole('button', { name: 'Дуртайд нэмэх' }))
   expect(screen.getByRole('button', { name: 'Дуртайгаас хасах' })).toHaveAttribute(
     'aria-pressed',
     'true',
   )
-  expect(JSON.parse(localStorage.getItem('monphy.favorites.formulas')!)).toEqual([
-    'optics-thin-lens',
-  ])
+  expect(JSON.parse(localStorage.getItem('monphy.favorites.formulas')!)).toEqual(['optics-04'])
 
   fireEvent.click(screen.getAllByRole('link', { name: 'Томьёо' })[0])
   fireEvent.click(await screen.findByRole('link', { name: /Дуртай томьёо/ }))
@@ -67,10 +85,10 @@ test('favorites: star a formula, it appears in Favorites and is saved', async ()
 })
 
 test('search inside a topic and across all topics; English UI', async () => {
-  renderApp('/formulas/electricity')
-  fireEvent.change(await screen.findByLabelText('Томьёо хайх'), { target: { value: 'Ом' } })
+  renderApp('/formulas/electromagnetism')
+  fireEvent.change(await screen.findByLabelText('Томьёо хайх'), { target: { value: 'Омын' } })
   expect(
-    await screen.findByRole('link', { name: /^Хэлхээний хэсгийн Омын хууль/ }),
+    await screen.findByRole('link', { name: /^Гүйдлийн хүч ба Омын хууль/ }),
   ).toBeInTheDocument()
   await waitFor(() =>
     expect(screen.queryByRole('link', { name: /Кулоны хууль/ })).not.toBeInTheDocument(),

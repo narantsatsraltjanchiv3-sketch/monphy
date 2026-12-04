@@ -66,7 +66,7 @@ export function AnimationFrame({ doc, title, onError }: Props) {
     frame.current?.contentWindow?.postMessage({ source: 'monphy-host', cmd, ...extra }, '*')
 
   const btn =
-    'min-h-11 flex-1 rounded-2xl border border-line bg-white px-3 font-semibold hover:border-neutral-400 focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-40'
+    'min-h-11 flex-1 rounded-2xl border border-line bg-surface px-3 font-semibold hover:border-neutral-400 focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-40'
 
   return (
     <div className="flex flex-col gap-3">

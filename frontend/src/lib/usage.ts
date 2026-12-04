@@ -1,0 +1,101 @@
+/**
+ * The student's MonPhy AI plan and how much of it is used (from the server).
+ * Updated after every answer (the server sends the new numbers) and loaded on demand.
+ */
+import { useEffect, useSyncExternalStore } from 'react'
+import { apiEnabled, apiRequest, onTokenProviderChange } from './api'
+
+export type PlanId = 'free' | 'pro' | 'max'
+export type Usage = {
+  plan: PlanId
+  until: string | null
+  questions: { used: number; limit: number; resetsAt: string }
+  animations: { used: number; limit: number; resetsAt: string }
+  /** Pro/Max: questions this month on the newest model (then the standard model). */
+  best?: { used: number; limit: number; resetsAt: string }
+  /** Pro/Max monthly AI money limit (micro-USD); null/absent = none. */
+  budget?: { used: number; limit: number; resetsAt: string } | null
+}
+
+/** Same numbers as backend/src/ai/plans.ts (shown on the Plans screen). */
+export const PLANS: {
+  id: PlanId
+  priceUsd: number
+  questionsPerDay: number
+  animationsPerMonth: number
+  bestPerMonth: number
+}[] = [
+  { id: 'free', priceUsd: 0, questionsPerDay: 10, animationsPerMonth: 0, bestPerMonth: 0 },
+  { id: 'pro', priceUsd: 5, questionsPerDay: 30, animationsPerMonth: 30, bestPerMonth: 150 },
+  { id: 'max', priceUsd: 15, questionsPerDay: 80, animationsPerMonth: 100, bestPerMonth: 500 },
+]
+
+const isMeter = (x: unknown): x is Usage['questions'] =>
+  !!x &&
+  typeof (x as Usage['questions']).used === 'number' &&
+  typeof (x as Usage['questions']).limit === 'number' &&
+  typeof (x as Usage['questions']).resetsAt === 'string'
+
+export const isUsage = (x: unknown): x is Usage => {
+  const u = x as Usage
+  return (
+    !!u &&
+    (u.plan === 'free' || u.plan === 'pro' || u.plan === 'max') &&
+    isMeter(u.questions) &&
+    isMeter(u.animations)
+  )
+}
+
+let current: Usage | null = null
+let loading: Promise<void> | null = null
+const listeners = new Set<() => void>()
+
+export function setUsage(u: Usage | null) {
+  current = u
+  listeners.forEach((l) => l())
+}
+
+/** Ask the server for fresh numbers (quietly does nothing if it can't). */
+export function refreshUsage(): Promise<void> {
+  if (!apiEnabled()) return Promise.resolve()
+  loading ??= apiRequest<unknown>('/usage')
+    .then((u) => {
+      if (isUsage(u)) setUsage(u)
+    })
+    .catch(() => undefined)
+    .finally(() => {
+      loading = null
+    })
+  return loading
+}
+
+const subscribe = (l: () => void) => {
+  listeners.add(l)
+  return () => listeners.delete(l)
+}
+
+// A screen may ask before sign-in is ready (right after a page reload): try again when it is
+onTokenProviderChange(() => {
+  if (listeners.size === 0 || current) return
+  // wait for an attempt that started without a token, then ask again
+  void (loading ?? Promise.resolve()).then(() => (current ? undefined : refreshUsage()))
+})
+
+/** Current usage (null until known). Loads it once when first used. */
+export function useUsage(enabled = true): Usage | null {
+  const usage = useSyncExternalStore(subscribe, () => current)
+  useEffect(() => {
+    if (enabled && !current) void refreshUsage()
+  }, [enabled])
+  return usage
+}
+
+/** Share of this month's money limit used, 0–100 (null when the plan has none). */
+export const budgetPercent = (u: Usage) =>
+  u.budget && u.budget.limit > 0
+    ? Math.min(100, Math.round((u.budget.used / u.budget.limit) * 100))
+    : null
+export const budgetUsedUp = (u: Usage) => !!u.budget && u.budget.used >= u.budget.limit
+
+export const questionsLeft = (u: Usage) => Math.max(0, u.questions.limit - u.questions.used)
+export const animationsLeft = (u: Usage) => Math.max(0, u.animations.limit - u.animations.used)

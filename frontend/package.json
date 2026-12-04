@@ -13,7 +13,8 @@
     "docker:up": "docker compose -f ../docker-compose.yml up -d --build frontend",
     "docker:down": "docker compose -f ../docker-compose.yml --profile prod --profile backend down",
     "docker:build": "docker compose -f ../docker-compose.yml --profile prod build frontend-prod",
-    "docker:test": "docker compose -f ../docker-compose.yml run --rm --no-deps frontend npm test"
+    "docker:test": "docker compose -f ../docker-compose.yml run --rm --no-deps frontend npm test",
+    "formulas": "python3 -I scripts/build_formulas.py && prettier --write src/content/formulas/library.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",

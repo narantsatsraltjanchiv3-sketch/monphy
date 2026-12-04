@@ -1,5 +1,3 @@
-import type { Formula, FormulaVariable } from '../types'
-
 /** English SI unit symbols → Mongolian school notation. */
 const UNIT_MN: Record<string, string> = {
   m: 'м',
@@ -37,35 +35,3 @@ export function unitMn(en: string): string {
     return mn
   })
 }
-
-/** Variable: LaTeX symbol, meaning (mn, en), SI unit in English notation ('—' = no unit). */
-export const v = (symbol: string, mn: string, en: string, unit = '—'): FormulaVariable => ({
-  symbol,
-  meaning: { mn, en },
-  unit: { mn: unitMn(unit), en: unit },
-})
-
-type Def = {
-  id: string
-  name: [mn: string, en: string]
-  latex: string
-  vars: FormulaVariable[]
-  usage: [mn: string, en: string]
-  example: [mn: string, en: string]
-  grades: number[]
-}
-
-export const formulas = (topicId: string, defs: Def[]): Formula[] =>
-  defs.map((d) => ({
-    id: `${topicId}-${d.id}`,
-    topicId,
-    name: { mn: d.name[0], en: d.name[1] },
-    latex: d.latex,
-    variables: d.vars,
-    usage: { mn: d.usage[0], en: d.usage[1] },
-    example: { mn: d.example[0], en: d.example[1] },
-    grades: d.grades,
-  }))
-
-/** Use for LaTeX so backslashes stay as written. */
-export const tex = String.raw

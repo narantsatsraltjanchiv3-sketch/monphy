@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { GeminiError, type GeminiClient, type GeminiErrorKind } from '../lib/gemini'
+import type { AiEngine } from '../ai/engine'
+import { GeminiError, type GeminiErrorKind } from '../lib/gemini'
 import { deleteChat, loadChat, saveChat } from './chatStore'
 import {
-  buildSystemInstruction,
   normalizeMath,
   toGeminiContents,
   type Attachment,
@@ -16,7 +16,7 @@ export type ChatErrorKind = GeminiErrorKind | 'empty'
 
 type Options = {
   userId: string
-  client: GeminiClient
+  engine: AiEngine
   lang: Lang
   grade: TeacherGrade
   difficulty: Difficulty
@@ -26,7 +26,7 @@ const newId = () =>
   (globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random()}`).toString()
 
 /** Chat state for the AI Teacher: send, stream, stop, retry, persist, clear. Never throws. */
-export function useTeacherChat({ userId, client, lang, grade, difficulty }: Options) {
+export function useTeacherChat({ userId, engine, lang, grade, difficulty }: Options) {
   const [messages, setMessages] = useState<ChatMsg[]>([])
   const [loaded, setLoaded] = useState(false)
   const [streaming, setStreaming] = useState(false)
@@ -77,9 +77,9 @@ export function useTeacherChat({ userId, client, lang, grade, difficulty }: Opti
       let text = ''
       try {
         const contents = toGeminiContents(history, lang)
-        for await (const piece of client.stream(contents, {
-          systemInstruction: buildSystemInstruction(grade, difficulty),
-          temperature: 0.4,
+        for await (const piece of engine.streamChat(contents, {
+          grade,
+          difficulty,
           signal: ctrl.signal,
         })) {
           text += piece
@@ -99,7 +99,7 @@ export function useTeacherChat({ userId, client, lang, grade, difficulty }: Opti
         setStreaming(false)
       }
     },
-    [client, lang, grade, difficulty, update],
+    [engine, lang, grade, difficulty, update],
   )
 
   const send = useCallback(

@@ -41,11 +41,16 @@ export function MathText({ text }: { text: string }) {
     const next = parts[i + 1] ?? ''
     const suffix = /^-?[^\s$,.;:)]+/.exec(next)?.[0] ?? ''
     if (suffix) parts[i + 1] = next.slice(suffix.length)
+    // Keep a Mongolian suffix glued to its math ("$c$-ээс"); otherwise let long math wrap after = or +
     out.push(
-      <span key={i} className="whitespace-nowrap">
-        <Tex latex={part.slice(1, -1)} />
-        {suffix}
-      </span>,
+      suffix ? (
+        <span key={i} className="whitespace-nowrap">
+          <Tex latex={part.slice(1, -1)} />
+          {suffix}
+        </span>
+      ) : (
+        <Tex key={i} latex={part.slice(1, -1)} />
+      ),
     )
   }
   return <>{out}</>

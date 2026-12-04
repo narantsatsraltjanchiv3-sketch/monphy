@@ -65,6 +65,7 @@ export function installFakeGoogle() {
     }),
     disableAutoSelect: vi.fn(),
     cancel: vi.fn(),
+    prompt: vi.fn(),
   }
   window.google = { accounts: { id } }
   return { id, respond: (credential: string) => callback?.({ credential }) }

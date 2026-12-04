@@ -36,6 +36,7 @@ declare global {
           renderButton: (parent: HTMLElement, options: GoogleButtonConfig) => void
           disableAutoSelect: () => void
           cancel: () => void
+          prompt: (listener?: (notification: unknown) => void) => void
         }
       }
     }

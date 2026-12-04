@@ -1,16 +1,18 @@
 import type { TFunction } from 'i18next'
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
 import { Button } from '../components/Button'
 import { Logo } from '../components/Logo'
 import { Markdown } from '../components/Markdown'
 import { Tex } from '../components/Tex'
 import { getFormula } from '../content/formulaRepo'
+import { formulaTex, symbolTex } from '../content/formulaText'
 import { getImage } from '../content/imageRepo'
-import { useGemini } from '../gemini/useGemini'
-import type { GeminiClient } from '../lib/gemini'
+import type { AiEngine } from '../ai/engine'
+import { useAi } from '../ai/useAi'
+import { budgetUsedUp, questionsLeft, useUsage } from '../lib/usage'
 import { useOnline } from '../lib/useOnline'
 import { imageFromFile, imageFromUrl } from '../teacher/imageData'
 import { readTeacherLaunch } from '../teacher/launch'
@@ -33,13 +35,13 @@ const MAX_PHOTOS = 3
 const QUICK_ACTIONS: QuickAction[] = ['solve', 'simple', 'similar', 'check']
 const DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard']
 
-/** AI Teacher. Without a Gemini key it shows the Connect Gemini screen instead. */
+/** AI Teacher: MonPhy AI by default, or the student's own Gemini key. */
 export function TeacherScreen() {
   const { t } = useTranslation()
-  const { status, client } = useGemini()
+  const ai = useAi()
   const { user } = useAuth()
 
-  if (status === 'loading') {
+  if (ai.status === 'loading') {
     return (
       <div role="status" className="flex items-center gap-3 text-muted">
         <span
@@ -50,18 +52,30 @@ export function TeacherScreen() {
       </div>
     )
   }
-  if (status !== 'connected' || !client || !user) {
+  if (ai.status !== 'ready' || !ai.engine || !user) {
     return (
       <div className="flex flex-col gap-4">
+        {ai.monphyAvailable && (
+          <section className="rounded-3xl border border-accent/30 bg-accent/5 p-5">
+            <h2 className="text-lg font-semibold">{t('ai.monphyTitle')}</h2>
+            <p className="mt-1 text-muted">{t('ai.monphyAbout')}</p>
+            <Button className="mt-3" onClick={() => ai.choose('monphy')}>
+              {t('ai.useMonphy')}
+            </Button>
+          </section>
+        )}
         <p className="rounded-2xl border border-accent/30 bg-accent/5 p-4 font-medium">
-          {t('teacher.needKey')}
+          {t(ai.monphyAvailable ? 'ai.orOwnKey' : 'teacher.needKey')}
         </p>
         <ConnectGeminiScreen />
       </div>
     )
   }
-  return <TeacherChat client={client} userId={user.id} />
+  return <TeacherChat engine={ai.engine} userId={user.id} />
 }
+
+/** Errors about the MonPhy AI plan get a link to the plans. */
+const PLAN_ERRORS = new Set(['limit', 'plan-required', 'free-cap', 'budget'])
 
 function errorText(kind: string, t: TFunction) {
   return kind === 'empty'
@@ -72,7 +86,7 @@ function errorText(kind: string, t: TFunction) {
 function AttachmentView({ a, onRemove }: { a: Attachment; onRemove?: () => void }) {
   const { t } = useTranslation()
   return (
-    <div className="relative inline-flex max-w-full items-center gap-2 rounded-2xl border border-line bg-white p-1.5 pr-3 text-ink">
+    <div className="relative inline-flex max-w-full items-center gap-2 rounded-2xl border border-line bg-surface p-1.5 pr-3 text-ink">
       {a.kind === 'image' ? (
         <img
           src={`data:${a.mimeType};base64,${a.data}`}
@@ -120,7 +134,7 @@ function Message({
           <AttachmentView key={i} a={a} />
         ))}
         {m.text && (
-          <div className="max-w-[85%] rounded-3xl rounded-br-md bg-ink px-4 py-3 whitespace-pre-wrap text-white">
+          <div className="max-w-[85%] rounded-3xl rounded-br-md bg-ink px-4 py-3 whitespace-pre-wrap text-white dark:bg-line dark:text-ink">
             {m.text}
           </div>
         )}
@@ -133,7 +147,7 @@ function Message({
       <span className="mt-1 shrink-0">
         <Logo size={28} />
       </span>
-      <div className="min-w-0 flex-1 rounded-3xl rounded-tl-md border border-line bg-white px-4 py-3">
+      <div className="min-w-0 flex-1 rounded-3xl rounded-tl-md border border-line bg-surface px-4 py-3">
         {m.text ? (
           <Markdown text={m.text} />
         ) : (
@@ -142,7 +156,17 @@ function Message({
         {live && m.text && <span className="typing-cursor ml-0.5 text-accent" aria-hidden />}
         {m.error && (
           <div role="alert" className="mt-2 rounded-2xl bg-accent/5 p-3">
-            <p>{errorText(m.error, t)}</p>
+            <p>
+              {errorText(m.error, t)}
+              {PLAN_ERRORS.has(m.error) && (
+                <>
+                  {' '}
+                  <Link to="/plans" className="font-semibold text-accent underline">
+                    {t('plans.link')}
+                  </Link>
+                </>
+              )}
+            </p>
             {last && !streaming && (
               <Button variant="secondary" className="mt-2 min-h-10" onClick={onRetry}>
                 {t('teacher.retry')}
@@ -155,14 +179,18 @@ function Message({
   )
 }
 
-function TeacherChat({ client, userId }: { client: GeminiClient; userId: string }) {
+function TeacherChat({ engine, userId }: { engine: AiEngine; userId: string }) {
   const { t, i18n } = useTranslation()
   const lang: Lang = i18n.resolvedLanguage === 'en' ? 'en' : 'mn'
   const online = useOnline()
   const location = useLocation()
   const navigate = useNavigate()
   const { grade, difficulty, change } = useTeacherSettings()
-  const chat = useTeacherChat({ userId, client, lang, grade, difficulty })
+  const chat = useTeacherChat({ userId, engine, lang, grade, difficulty })
+  const monphy = engine.source === 'monphy'
+  const usage = useUsage(monphy)
+  const monthUsedUp = monphy && !!usage && budgetUsedUp(usage)
+  const outOfQuestions = monphy && !!usage && (questionsLeft(usage) === 0 || monthUsedUp)
 
   const [text, setText] = useState('')
   const [pending, setPending] = useState<Attachment[]>([])
@@ -190,10 +218,10 @@ function TeacherChat({ client, userId }: { client: GeminiClient; userId: string 
                 kind: 'formula',
                 formulaId: f.id,
                 name: l(f.name),
-                latex: f.latex,
+                latex: formulaTex(f, lang),
                 symbols: f.variables.map(
                   (v) =>
-                    `$${v.symbol}$ — ${l(v.meaning)}${v.unit.en !== '—' ? ` (${l(v.unit)})` : ''}`,
+                    `$${symbolTex(v, lang)}$ — ${l(v.meaning)}${v.unit.en !== '—' ? ` (${l(v.unit)})` : ''}`,
                 ),
               },
             ])
@@ -223,7 +251,7 @@ function TeacherChat({ client, userId }: { client: GeminiClient; userId: string 
     bottom.current?.scrollIntoView?.({ block: 'end', behavior: 'smooth' })
   }, [chat.messages])
 
-  const canSend = online && chat.loaded && !chat.streaming && !attaching
+  const canSend = online && chat.loaded && !chat.streaming && !attaching && !outOfQuestions
   const submit = (message: string) => {
     if (!canSend || (!message.trim() && !pending.length)) return
     void chat.send(message, pending)
@@ -266,7 +294,7 @@ function TeacherChat({ client, userId }: { client: GeminiClient; userId: string 
   }
 
   const segBtn = (active: boolean) =>
-    `min-h-9 rounded-full px-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-accent ${active ? 'bg-ink text-white' : 'text-muted hover:text-ink'}`
+    `min-h-9 rounded-full px-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-accent ${active ? 'bg-ink text-surface' : 'text-muted hover:text-ink'}`
 
   return (
     <div className="flex min-h-[calc(100svh-11rem)] flex-col">
@@ -317,7 +345,7 @@ function TeacherChat({ client, userId }: { client: GeminiClient; userId: string 
             id="teacher-grade"
             value={grade}
             onChange={(e) => change({ grade: Number(e.target.value) as typeof grade })}
-            className="min-h-10 rounded-full border border-line bg-white px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent"
+            className="min-h-10 rounded-full border border-line bg-surface px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent"
           >
             {TEACHER_GRADES.map((g) => (
               <option key={g} value={g}>
@@ -328,7 +356,7 @@ function TeacherChat({ client, userId }: { client: GeminiClient; userId: string 
           <div
             role="group"
             aria-label={t('teacher.difficulty')}
-            className="inline-flex rounded-full border border-line bg-white p-0.5"
+            className="inline-flex rounded-full border border-line bg-surface p-0.5"
           >
             {DIFFICULTIES.map((d) => (
               <button
@@ -342,6 +370,21 @@ function TeacherChat({ client, userId }: { client: GeminiClient; userId: string 
               </button>
             ))}
           </div>
+          {monphy && usage && (
+            <Link
+              to="/plans"
+              className="ml-auto min-h-10 content-center rounded-full border border-line bg-surface px-3 text-sm font-semibold hover:border-neutral-400 focus-visible:outline-2 focus-visible:outline-accent"
+              aria-label={t('usage.questionsLeftLong', {
+                left: questionsLeft(usage),
+                limit: usage.questions.limit,
+              })}
+            >
+              {t('usage.questionsLeft', {
+                left: questionsLeft(usage),
+                limit: usage.questions.limit,
+              })}
+            </Link>
+          )}
         </div>
       </div>
 
@@ -383,10 +426,21 @@ function TeacherChat({ client, userId }: { client: GeminiClient; userId: string 
       </div>
 
       {/* Composer, kept above the bottom navigation */}
-      <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] -mx-4 border-t border-line bg-white/95 px-4 pt-2 pb-3 backdrop-blur">
+      <div className="sticky bottom-[calc(4rem+env(safe-area-inset-bottom))] -mx-4 border-t border-line bg-surface/95 px-4 pt-2 pb-3 backdrop-blur">
         {!online && (
-          <p role="status" className="mb-2 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          <p
+            role="status"
+            className="mb-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-sm text-amber-900 dark:text-amber-200"
+          >
             {t('teacher.offline')}
+          </p>
+        )}
+        {outOfQuestions && (
+          <p role="status" className="mb-2 rounded-xl bg-accent/5 px-3 py-2 text-sm">
+            {t(monthUsedUp ? 'usage.outMonth' : 'usage.outToday')}{' '}
+            <Link to="/plans" className="font-semibold text-accent underline">
+              {t('plans.link')}
+            </Link>
           </p>
         )}
         {notice && (
@@ -417,7 +471,7 @@ function TeacherChat({ client, userId }: { client: GeminiClient; userId: string 
               type="button"
               disabled={!canSend}
               onClick={() => submit(quickPrompt(a, lang, text))}
-              className="min-h-9 shrink-0 rounded-full border border-line bg-white px-3 text-sm font-medium whitespace-nowrap hover:border-neutral-400 focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50"
+              className="min-h-9 shrink-0 rounded-full border border-line bg-surface px-3 text-sm font-medium whitespace-nowrap hover:border-neutral-400 focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50"
             >
               {t(`teacher.quick.${a}`)}
             </button>
@@ -482,7 +536,7 @@ function TeacherChat({ client, userId }: { client: GeminiClient; userId: string 
             onKeyDown={onKeyDown}
             rows={1}
             placeholder={t('teacher.placeholder')}
-            className="max-h-40 min-h-12 flex-1 resize-none rounded-2xl border border-line bg-white px-4 py-3 [field-sizing:content] focus-visible:outline-2 focus-visible:outline-accent"
+            className="max-h-40 min-h-12 flex-1 resize-none rounded-2xl border border-line bg-surface px-4 py-3 [field-sizing:content] focus-visible:outline-2 focus-visible:outline-accent"
           />
           {chat.streaming ? (
             <button
@@ -490,7 +544,7 @@ function TeacherChat({ client, userId }: { client: GeminiClient; userId: string 
               onClick={chat.stop}
               aria-label={t('teacher.stop')}
               title={t('teacher.stop')}
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line bg-white text-ink hover:border-neutral-400 focus-visible:outline-2 focus-visible:outline-accent"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink hover:border-neutral-400 focus-visible:outline-2 focus-visible:outline-accent"
             >
               <span aria-hidden className="h-4 w-4 rounded-sm bg-current" />
             </button>
@@ -500,7 +554,7 @@ function TeacherChat({ client, userId }: { client: GeminiClient; userId: string 
               disabled={!canSend || (!text.trim() && !pending.length)}
               aria-label={t('teacher.send')}
               title={t('teacher.send')}
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-white hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:bg-card disabled:text-neutral-400"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent-fill text-white hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:bg-card disabled:text-neutral-400"
             >
               <svg
                 aria-hidden
@@ -526,7 +580,7 @@ function TeacherChat({ client, userId }: { client: GeminiClient; userId: string 
           role="dialog"
           aria-modal="true"
           aria-label={t('visuals.title')}
-          className="fixed inset-0 z-40 overflow-y-auto bg-white"
+          className="fixed inset-0 z-40 overflow-y-auto bg-surface"
         >
           <div className="mx-auto flex max-w-3xl flex-col gap-4 px-4 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(2rem+env(safe-area-inset-bottom))]">
             <div className="flex items-center justify-between">

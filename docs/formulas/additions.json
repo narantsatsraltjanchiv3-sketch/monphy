@@ -1,0 +1,4718 @@
+{
+  "_note": "Standard formulas missing from the two main files (grades 6–12 and first-year university). Each var: [symbol, Mongolian meaning, English meaning, Mongolian unit or \"\"]. Merged by frontend/scripts/build_formulas.py.",
+  "categories": {
+    "vectors": [
+      {
+        "id": "magnitude-2d",
+        "mn": "Векторын модуль (хавтгайд)",
+        "en": "Magnitude of a vector (2D)",
+        "latex": "|\\vec{a}| = \\sqrt{a_x^2 + a_y^2}",
+        "vars": [
+          [
+            "|\\vec{a}|",
+            "векторын модуль (урт)",
+            "magnitude (length) of the vector",
+            ""
+          ],
+          [
+            "a_x, a_y",
+            "векторын проекцууд",
+            "components of the vector",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "magnitude-3d",
+        "mn": "Векторын модуль (огторгуйд)",
+        "en": "Magnitude of a vector (3D)",
+        "latex": "|\\vec{a}| = \\sqrt{a_x^2 + a_y^2 + a_z^2}",
+        "vars": [
+          [
+            "|\\vec{a}|",
+            "векторын модуль",
+            "magnitude of the vector",
+            ""
+          ],
+          [
+            "a_x, a_y, a_z",
+            "векторын проекцууд",
+            "components of the vector",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "components",
+        "mn": "Векторын проекцууд",
+        "en": "Components of a vector",
+        "latex": "a_x = a \\cos\\alpha, \\quad a_y = a \\sin\\alpha",
+        "vars": [
+          [
+            "a_x, a_y",
+            "тэнхлэг дээрх проекцууд",
+            "components along the axes",
+            ""
+          ],
+          [
+            "a",
+            "векторын модуль",
+            "magnitude of the vector",
+            ""
+          ],
+          [
+            "\\alpha",
+            "вектор ба x тэнхлэгийн хоорондох өнцөг",
+            "angle between the vector and the x-axis",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "direction",
+        "mn": "Векторын чиглэл",
+        "en": "Direction of a vector",
+        "latex": "\\tan\\alpha = \\frac{a_y}{a_x}",
+        "vars": [
+          [
+            "\\alpha",
+            "вектор ба x тэнхлэгийн хоорондох өнцөг",
+            "angle between the vector and the x-axis",
+            ""
+          ],
+          [
+            "a_x, a_y",
+            "векторын проекцууд",
+            "components of the vector",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "sum-components",
+        "mn": "Векторуудыг проекцоор нь нэмэх",
+        "en": "Adding vectors by components",
+        "latex": "c_x = a_x + b_x, \\quad c_y = a_y + b_y",
+        "vars": [
+          [
+            "\\vec{c} = \\vec{a} + \\vec{b}",
+            "нийлбэр вектор",
+            "sum vector",
+            ""
+          ],
+          [
+            "a_x, b_x",
+            "x тэнхлэг дээрх проекцууд",
+            "x-components",
+            ""
+          ],
+          [
+            "a_y, b_y",
+            "y тэнхлэг дээрх проекцууд",
+            "y-components",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "resultant",
+        "mn": "Хоёр векторын нийлбэрийн модуль (косинусын теорем)",
+        "en": "Magnitude of the sum of two vectors (law of cosines)",
+        "latex": "|\\vec{a} + \\vec{b}| = \\sqrt{a^2 + b^2 + 2ab\\cos\\theta}",
+        "vars": [
+          [
+            "a, b",
+            "векторуудын модуль",
+            "magnitudes of the vectors",
+            ""
+          ],
+          [
+            "\\theta",
+            "векторуудын хоорондох өнцөг",
+            "angle between the vectors",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "difference",
+        "mn": "Векторуудын ялгавар",
+        "en": "Difference of two vectors",
+        "latex": "\\vec{a} - \\vec{b} = \\vec{a} + (-\\vec{b})",
+        "vars": [
+          [
+            "\\vec{a}, \\vec{b}",
+            "векторууд",
+            "vectors",
+            ""
+          ],
+          [
+            "-\\vec{b}",
+            "$\\vec{b}$-тэй эсрэг чиглэлтэй, ижил урттай вектор",
+            "vector with the same length as $\\vec{b}$, opposite direction",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "scalar-multiple",
+        "mn": "Векторыг тоогоор үржүүлэх",
+        "en": "Multiplying a vector by a number",
+        "latex": "|k\\vec{a}| = |k| \\cdot |\\vec{a}|",
+        "vars": [
+          [
+            "k",
+            "тоо (k < 0 бол чиглэл эсрэгээрээ болно)",
+            "number (if k < 0 the direction reverses)",
+            ""
+          ],
+          [
+            "\\vec{a}",
+            "вектор",
+            "vector",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "unit-vector",
+        "mn": "Нэгж вектор",
+        "en": "Unit vector",
+        "latex": "\\hat{a} = \\frac{\\vec{a}}{|\\vec{a}|}",
+        "vars": [
+          [
+            "\\hat{a}",
+            "$\\vec{a}$-ийн чиглэлтэй, урт нь 1 вектор",
+            "vector of length 1 in the direction of $\\vec{a}$",
+            ""
+          ],
+          [
+            "|\\vec{a}|",
+            "векторын модуль",
+            "magnitude of the vector",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "displacement",
+        "mn": "Шилжилтийн вектор",
+        "en": "Displacement vector",
+        "latex": "\\Delta\\vec{r} = \\vec{r}_2 - \\vec{r}_1",
+        "vars": [
+          [
+            "\\Delta\\vec{r}",
+            "шилжилт",
+            "displacement",
+            "м"
+          ],
+          [
+            "\\vec{r}_1, \\vec{r}_2",
+            "эхний ба эцсийн байрлалын радиус-вектор",
+            "initial and final position vectors",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "dot-product",
+        "mn": "Скаляр үржвэр",
+        "en": "Dot (scalar) product",
+        "latex": "\\vec{a} \\cdot \\vec{b} = ab\\cos\\theta = a_x b_x + a_y b_y + a_z b_z",
+        "vars": [
+          [
+            "a, b",
+            "векторуудын модуль",
+            "magnitudes of the vectors",
+            ""
+          ],
+          [
+            "\\theta",
+            "векторуудын хоорондох өнцөг",
+            "angle between the vectors",
+            ""
+          ],
+          [
+            "a_x, b_x, …",
+            "векторуудын проекцууд",
+            "components of the vectors",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "angle-between",
+        "mn": "Хоёр векторын хоорондох өнцөг",
+        "en": "Angle between two vectors",
+        "latex": "\\cos\\theta = \\frac{\\vec{a} \\cdot \\vec{b}}{ab}",
+        "vars": [
+          [
+            "\\theta",
+            "векторуудын хоорондох өнцөг",
+            "angle between the vectors",
+            ""
+          ],
+          [
+            "\\vec{a} \\cdot \\vec{b}",
+            "скаляр үржвэр",
+            "dot product",
+            ""
+          ],
+          [
+            "a, b",
+            "векторуудын модуль",
+            "magnitudes of the vectors",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "projection",
+        "mn": "Векторын нөгөө вектор дээрх проекц",
+        "en": "Projection of one vector onto another",
+        "latex": "a_b = a\\cos\\theta = \\frac{\\vec{a} \\cdot \\vec{b}}{b}",
+        "vars": [
+          [
+            "a_b",
+            "$\\vec{a}$-ийн $\\vec{b}$ чиглэл дээрх проекц",
+            "component of $\\vec{a}$ along $\\vec{b}$",
+            ""
+          ],
+          [
+            "\\theta",
+            "векторуудын хоорондох өнцөг",
+            "angle between the vectors",
+            ""
+          ],
+          [
+            "a, b",
+            "векторуудын модуль",
+            "magnitudes of the vectors",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "cross-product",
+        "mn": "Вектор үржвэрийн модуль",
+        "en": "Magnitude of the cross (vector) product",
+        "latex": "|\\vec{a} \\times \\vec{b}| = ab\\sin\\theta",
+        "vars": [
+          [
+            "a, b",
+            "векторуудын модуль",
+            "magnitudes of the vectors",
+            ""
+          ],
+          [
+            "\\theta",
+            "векторуудын хоорондох өнцөг",
+            "angle between the vectors",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "work-dot",
+        "mn": "Ажлыг скаляр үржвэрээр илэрхийлэх",
+        "en": "Work as a dot product",
+        "latex": "A = \\vec{F} \\cdot \\Delta\\vec{r} = F s \\cos\\alpha",
+        "vars": [
+          [
+            "A",
+            "ажил",
+            "work",
+            "Ж"
+          ],
+          [
+            "F",
+            "хүч",
+            "force",
+            "Н"
+          ],
+          [
+            "s",
+            "шилжилтийн модуль",
+            "magnitude of displacement",
+            "м"
+          ],
+          [
+            "\\alpha",
+            "хүч ба шилжилтийн хоорондох өнцөг",
+            "angle between force and displacement",
+            ""
+          ]
+        ],
+        "latexEn": "W = \\vec{F} \\cdot \\Delta\\vec{r} = F s \\cos\\alpha"
+      },
+      {
+        "id": "relative-velocity",
+        "mn": "Харьцангуй хурд",
+        "en": "Relative velocity",
+        "latex": "\\vec{v}_{AB} = \\vec{v}_A - \\vec{v}_B",
+        "vars": [
+          [
+            "\\vec{v}_{AB}",
+            "A биеийн B биетэй харьцангуй хурд",
+            "velocity of A relative to B",
+            "м/с"
+          ],
+          [
+            "\\vec{v}_A, \\vec{v}_B",
+            "биеүдийн газартай харьцангуй хурд",
+            "velocities of the bodies relative to the ground",
+            "м/с"
+          ]
+        ]
+      }
+    ],
+    "kinematics": [
+      {
+        "id": "average-speed",
+        "mn": "Дундаж хурд",
+        "en": "Average speed",
+        "latex": "\\bar{v} = \\frac{s_1 + s_2}{t_1 + t_2}",
+        "vars": [
+          [
+            "\\bar{v}",
+            "дундаж хурд",
+            "average speed",
+            "м/с"
+          ],
+          [
+            "s_1, s_2",
+            "хэсэг бүрийн зам",
+            "distance of each part",
+            "м"
+          ],
+          [
+            "t_1, t_2",
+            "хэсэг бүрийн хугацаа",
+            "time of each part",
+            "с"
+          ]
+        ]
+      },
+      {
+        "id": "velocity-addition",
+        "mn": "Хурд нэмэх дүрэм (сонгодог)",
+        "en": "Classical velocity addition",
+        "latex": "\\vec{v} = \\vec{v}_1 + \\vec{v}_2",
+        "vars": [
+          [
+            "v",
+            "үл хөдлөх системтэй харьцангуй хурд",
+            "velocity relative to the fixed frame",
+            "м/с"
+          ],
+          [
+            "v_1",
+            "хөдлөх системтэй харьцангуй хурд",
+            "velocity relative to the moving frame",
+            "м/с"
+          ],
+          [
+            "v_2",
+            "хөдлөх системийн хурд",
+            "velocity of the moving frame",
+            "м/с"
+          ]
+        ]
+      },
+      {
+        "id": "displacement-average",
+        "mn": "Шилжилт (дундаж хурдаар)",
+        "en": "Displacement from average velocity",
+        "latex": "s = \\frac{v_0 + v}{2} t",
+        "vars": [
+          [
+            "s",
+            "шилжилт",
+            "displacement",
+            "м"
+          ],
+          [
+            "v_0",
+            "анхны хурд",
+            "initial velocity",
+            "м/с"
+          ],
+          [
+            "v",
+            "эцсийн хурд",
+            "final velocity",
+            "м/с"
+          ],
+          [
+            "t",
+            "хугацаа",
+            "time",
+            "с"
+          ]
+        ]
+      },
+      {
+        "id": "free-fall-speed",
+        "mn": "Чөлөөт уналтын хурд",
+        "en": "Free-fall speed",
+        "latex": "v = g t = \\sqrt{2 g h}",
+        "vars": [
+          [
+            "v",
+            "хурд",
+            "speed",
+            "м/с"
+          ],
+          [
+            "g",
+            "чөлөөт уналтын хурдатгал",
+            "free-fall acceleration",
+            "м/с²"
+          ],
+          [
+            "t",
+            "унасан хугацаа",
+            "time of fall",
+            "с"
+          ],
+          [
+            "h",
+            "унасан өндөр",
+            "height fallen",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "flight-time",
+        "mn": "Өнцгөөр шидэгдсэн биеийн нислэгийн хугацаа",
+        "en": "Projectile flight time",
+        "latex": "t = \\frac{2 v_0 \\sin\\alpha}{g}",
+        "vars": [
+          [
+            "t",
+            "нислэгийн хугацаа",
+            "time of flight",
+            "с"
+          ],
+          [
+            "v_0",
+            "анхны хурд",
+            "launch speed",
+            "м/с"
+          ],
+          [
+            "\\alpha",
+            "шидэлтийн өнцөг",
+            "launch angle",
+            ""
+          ],
+          [
+            "g",
+            "чөлөөт уналтын хурдатгал",
+            "free-fall acceleration",
+            "м/с²"
+          ]
+        ]
+      },
+      {
+        "id": "horizontal-throw",
+        "mn": "Хэвтээ шидэлтийн тусгалын зай",
+        "en": "Range of a horizontal throw",
+        "latex": "L = v_0 \\sqrt{\\frac{2 h}{g}}",
+        "vars": [
+          [
+            "L",
+            "тусгалын зай",
+            "horizontal range",
+            "м"
+          ],
+          [
+            "v_0",
+            "хэвтээ анхны хурд",
+            "horizontal launch speed",
+            "м/с"
+          ],
+          [
+            "h",
+            "шидсэн өндөр",
+            "launch height",
+            "м"
+          ],
+          [
+            "g",
+            "чөлөөт уналтын хурдатгал",
+            "free-fall acceleration",
+            "м/с²"
+          ]
+        ]
+      },
+      {
+        "id": "trajectory",
+        "mn": "Шидэгдсэн биеийн траекторын тэгшитгэл",
+        "en": "Projectile trajectory equation",
+        "latex": "y = x \\tan\\alpha - \\frac{g x^2}{2 v_0^2 \\cos^2\\alpha}",
+        "vars": [
+          [
+            "x, y",
+            "хэвтээ ба босоо координат",
+            "horizontal and vertical coordinates",
+            "м"
+          ],
+          [
+            "\\alpha",
+            "шидэлтийн өнцөг",
+            "launch angle",
+            ""
+          ],
+          [
+            "v_0",
+            "анхны хурд",
+            "launch speed",
+            "м/с"
+          ],
+          [
+            "g",
+            "чөлөөт уналтын хурдатгал",
+            "free-fall acceleration",
+            "м/с²"
+          ]
+        ]
+      },
+      {
+        "id": "angular-velocity",
+        "mn": "Өнцөг хурд",
+        "en": "Angular velocity",
+        "latex": "\\omega = \\frac{\\Delta\\varphi}{\\Delta t} = 2\\pi n",
+        "vars": [
+          [
+            "\\omega",
+            "өнцөг хурд",
+            "angular velocity",
+            "рад/с"
+          ],
+          [
+            "\\Delta\\varphi",
+            "эргэлтийн өнцөг",
+            "angle turned",
+            "рад"
+          ],
+          [
+            "\\Delta t",
+            "хугацаа",
+            "time",
+            "с"
+          ],
+          [
+            "n",
+            "эргэлтийн давтамж",
+            "rotation frequency",
+            "с⁻¹"
+          ]
+        ]
+      },
+      {
+        "id": "arc-length",
+        "mn": "Нумын урт",
+        "en": "Arc length",
+        "latex": "s = \\varphi R",
+        "vars": [
+          [
+            "s",
+            "нумын урт (туулсан зам)",
+            "arc length (distance travelled)",
+            "м"
+          ],
+          [
+            "\\varphi",
+            "эргэлтийн өнцөг",
+            "angle turned",
+            "рад"
+          ],
+          [
+            "R",
+            "радиус",
+            "radius",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "rotation-period",
+        "mn": "Эргэлтийн үе ба давтамж",
+        "en": "Period and frequency of rotation",
+        "latex": "T = \\frac{t}{N} = \\frac{1}{n}",
+        "vars": [
+          [
+            "T",
+            "эргэлтийн үе",
+            "period of rotation",
+            "с"
+          ],
+          [
+            "t",
+            "нийт хугацаа",
+            "total time",
+            "с"
+          ],
+          [
+            "N",
+            "эргэлтийн тоо",
+            "number of turns",
+            ""
+          ],
+          [
+            "n",
+            "эргэлтийн давтамж",
+            "rotation frequency",
+            "с⁻¹"
+          ]
+        ]
+      }
+    ],
+    "dynamics": [
+      {
+        "id": "newton-3",
+        "mn": "Ньютоны III хууль",
+        "en": "Newton's third law",
+        "latex": "\\vec{F}_{12} = -\\vec{F}_{21}",
+        "vars": [
+          [
+            "\\vec{F}_{12}",
+            "1-р биед 2-р биеийн үйлчлэх хүч",
+            "force of body 2 on body 1",
+            "Н"
+          ],
+          [
+            "\\vec{F}_{21}",
+            "2-р биед 1-р биеийн үйлчлэх хүч",
+            "force of body 1 on body 2",
+            "Н"
+          ]
+        ]
+      },
+      {
+        "id": "newton-1",
+        "mn": "Ньютоны I хууль (инерцийн хууль)",
+        "en": "Newton's first law (law of inertia)",
+        "latex": "\\sum \\vec{F} = 0 \\Rightarrow \\vec{v} = \\text{const}",
+        "vars": [
+          [
+            "\\sum \\vec{F}",
+            "биед үйлчлэх хүчнүүдийн нийлбэр",
+            "sum of the forces on the body",
+            "Н"
+          ],
+          [
+            "v",
+            "хурд",
+            "velocity",
+            "м/с"
+          ]
+        ]
+      },
+      {
+        "id": "resultant",
+        "mn": "Тэнцүү үйлчлэгч хүч",
+        "en": "Net (resultant) force",
+        "latex": "\\vec{F} = \\vec{F}_1 + \\vec{F}_2 + \\dots + \\vec{F}_n",
+        "vars": [
+          [
+            "\\vec{F}",
+            "тэнцүү үйлчлэгч хүч",
+            "net force",
+            "Н"
+          ],
+          [
+            "\\vec{F}_i",
+            "биед үйлчлэх хүчнүүд",
+            "individual forces",
+            "Н"
+          ]
+        ]
+      },
+      {
+        "id": "incline-forces",
+        "mn": "Налуу хавтгай дээрх хүндийн хүчний байгуулагчид",
+        "en": "Components of gravity on an incline",
+        "latex": "F_{\\parallel} = m g \\sin\\alpha, \\quad N = m g \\cos\\alpha",
+        "vars": [
+          [
+            "F_{\\parallel}",
+            "налуугийн дагуух байгуулагч",
+            "component along the slope",
+            "Н"
+          ],
+          [
+            "N",
+            "тулгуурын урвалын хүч",
+            "normal force",
+            "Н"
+          ],
+          [
+            "m",
+            "масс",
+            "mass",
+            "кг"
+          ],
+          [
+            "\\alpha",
+            "налуугийн өнцөг",
+            "angle of the incline",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "incline-acceleration",
+        "mn": "Налуу хавтгайгаар гулсах биеийн хурдатгал",
+        "en": "Acceleration down an incline with friction",
+        "latex": "a = g (\\sin\\alpha - \\mu \\cos\\alpha)",
+        "vars": [
+          [
+            "a",
+            "хурдатгал",
+            "acceleration",
+            "м/с²"
+          ],
+          [
+            "\\alpha",
+            "налуугийн өнцөг",
+            "angle of the incline",
+            ""
+          ],
+          [
+            "\\mu",
+            "үрэлтийн коэффициент",
+            "coefficient of friction",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "apparent-weight",
+        "mn": "Хурдатгалтай хөдлөх биеийн жин",
+        "en": "Apparent weight with acceleration (lift)",
+        "latex": "P = m (g \\pm a)",
+        "vars": [
+          [
+            "P",
+            "биеийн жин",
+            "weight (apparent)",
+            "Н"
+          ],
+          [
+            "m",
+            "масс",
+            "mass",
+            "кг"
+          ],
+          [
+            "a",
+            "хурдатгал (+ дээш, − доош)",
+            "acceleration (+ upward, − downward)",
+            "м/с²"
+          ]
+        ]
+      },
+      {
+        "id": "centripetal-force",
+        "mn": "Төвд тэмүүлэх хүч",
+        "en": "Centripetal force",
+        "latex": "F = \\frac{m v^2}{R} = m \\omega^2 R",
+        "vars": [
+          [
+            "F",
+            "төвд тэмүүлэх хүч",
+            "centripetal force",
+            "Н"
+          ],
+          [
+            "m",
+            "масс",
+            "mass",
+            "кг"
+          ],
+          [
+            "v",
+            "шугаман хурд",
+            "speed",
+            "м/с"
+          ],
+          [
+            "R",
+            "тойргийн радиус",
+            "radius of the circle",
+            "м"
+          ],
+          [
+            "\\omega",
+            "өнцөг хурд",
+            "angular velocity",
+            "рад/с"
+          ]
+        ]
+      },
+      {
+        "id": "surface-gravity",
+        "mn": "Гарагийн гадарга дээрх чөлөөт уналтын хурдатгал",
+        "en": "Free-fall acceleration at a planet's surface",
+        "latex": "g = \\frac{G M}{R^2}",
+        "vars": [
+          [
+            "g",
+            "чөлөөт уналтын хурдатгал",
+            "free-fall acceleration",
+            "м/с²"
+          ],
+          [
+            "G",
+            "гравитацийн тогтмол",
+            "gravitational constant",
+            "Н·м²/кг²"
+          ],
+          [
+            "M",
+            "гарагийн масс",
+            "mass of the planet",
+            "кг"
+          ],
+          [
+            "R",
+            "гарагийн радиус",
+            "radius of the planet",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "gravity-at-height",
+        "mn": "Өндөрт чөлөөт уналтын хурдатгал",
+        "en": "Free-fall acceleration at height h",
+        "latex": "g_h = \\frac{G M}{(R + h)^2}",
+        "vars": [
+          [
+            "g_h",
+            "h өндөр дэх хурдатгал",
+            "acceleration at height h",
+            "м/с²"
+          ],
+          [
+            "M",
+            "гарагийн масс",
+            "mass of the planet",
+            "кг"
+          ],
+          [
+            "R",
+            "гарагийн радиус",
+            "radius of the planet",
+            "м"
+          ],
+          [
+            "h",
+            "гадаргаас дээших өндөр",
+            "height above the surface",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "gravitational-potential-energy",
+        "mn": "Таталцлын потенциал энерги (ерөнхий)",
+        "en": "Gravitational potential energy (general)",
+        "latex": "E_p = -\\frac{G M m}{r}",
+        "vars": [
+          [
+            "E_p",
+            "потенциал энерги",
+            "potential energy",
+            "Ж"
+          ],
+          [
+            "M, m",
+            "биеүдийн масс",
+            "masses of the bodies",
+            "кг"
+          ],
+          [
+            "r",
+            "төвүүдийн хоорондох зай",
+            "distance between centres",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "orbital-period",
+        "mn": "Тойрог замын үе",
+        "en": "Orbital period",
+        "latex": "T = \\frac{2\\pi r}{v} = 2\\pi \\sqrt{\\frac{r^3}{G M}}",
+        "vars": [
+          [
+            "T",
+            "эргэх үе",
+            "orbital period",
+            "с"
+          ],
+          [
+            "r",
+            "тойрог замын радиус",
+            "orbit radius",
+            "м"
+          ],
+          [
+            "v",
+            "тойрог замын хурд",
+            "orbital speed",
+            "м/с"
+          ],
+          [
+            "M",
+            "төв биеийн масс",
+            "mass of the central body",
+            "кг"
+          ]
+        ]
+      },
+      {
+        "id": "springs",
+        "mn": "Пүршнүүдийн цуваа ба зэрэгцээ холболт",
+        "en": "Springs in series and in parallel",
+        "latex": "\\frac{1}{k} = \\frac{1}{k_1} + \\frac{1}{k_2}, \\quad k = k_1 + k_2",
+        "vars": [
+          [
+            "k",
+            "нийт хатуулаг (эхнийх цуваа, хоёр дахь нь зэрэгцээ)",
+            "total stiffness (first series, second parallel)",
+            "Н/м"
+          ],
+          [
+            "k_1, k_2",
+            "пүрш тус бүрийн хатуулаг",
+            "stiffness of each spring",
+            "Н/м"
+          ]
+        ]
+      },
+      {
+        "id": "stress-strain",
+        "mn": "Механик хүчдэл ба харьцангуй суналт",
+        "en": "Stress and strain",
+        "latex": "\\sigma = \\frac{F}{S}, \\quad \\varepsilon = \\frac{\\Delta l}{l_0}",
+        "vars": [
+          [
+            "\\sigma",
+            "механик хүчдэл",
+            "stress",
+            "Па"
+          ],
+          [
+            "F",
+            "хүч",
+            "force",
+            "Н"
+          ],
+          [
+            "S",
+            "хөндлөн огтлолын талбай",
+            "cross-sectional area",
+            "м²"
+          ],
+          [
+            "\\varepsilon",
+            "харьцангуй суналт",
+            "strain",
+            ""
+          ],
+          [
+            "\\Delta l",
+            "суналт",
+            "extension",
+            "м"
+          ],
+          [
+            "l_0",
+            "анхны урт",
+            "original length",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "young-modulus",
+        "mn": "Гукийн хууль (Юнгийн модуль)",
+        "en": "Hooke's law with Young's modulus",
+        "latex": "\\sigma = E \\varepsilon",
+        "vars": [
+          [
+            "\\sigma",
+            "механик хүчдэл",
+            "stress",
+            "Па"
+          ],
+          [
+            "E",
+            "Юнгийн модуль",
+            "Young's modulus",
+            "Па"
+          ],
+          [
+            "\\varepsilon",
+            "харьцангуй суналт",
+            "strain",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "static-friction",
+        "mn": "Тайвны үрэлтийн хүч",
+        "en": "Static friction (maximum)",
+        "latex": "F \\le \\mu_s N",
+        "vars": [
+          [
+            "F",
+            "тайвны үрэлтийн хүч",
+            "static friction force",
+            "Н"
+          ],
+          [
+            "\\mu_s",
+            "тайвны үрэлтийн коэффициент",
+            "coefficient of static friction",
+            ""
+          ],
+          [
+            "N",
+            "тулгуурын урвалын хүч",
+            "normal force",
+            "Н"
+          ]
+        ]
+      }
+    ],
+    "statics_rotation": [
+      {
+        "id": "equilibrium",
+        "mn": "Тэнцвэрийн нөхцөл",
+        "en": "Conditions of equilibrium",
+        "latex": "\\sum \\vec{F}_i = 0, \\quad \\sum M_i = 0",
+        "vars": [
+          [
+            "\\vec{F}_i",
+            "биед үйлчлэх хүчнүүд",
+            "forces on the body",
+            "Н"
+          ],
+          [
+            "M_i",
+            "хүчний моментууд",
+            "moments of the forces",
+            "Н·м"
+          ]
+        ]
+      },
+      {
+        "id": "inertia-disk",
+        "mn": "Цул цилиндр (диск)-ийн инерцийн момент",
+        "en": "Moment of inertia of a solid disk",
+        "latex": "I = \\frac{1}{2} m R^2",
+        "vars": [
+          [
+            "I",
+            "инерцийн момент",
+            "moment of inertia",
+            "кг·м²"
+          ],
+          [
+            "m",
+            "масс",
+            "mass",
+            "кг"
+          ],
+          [
+            "R",
+            "радиус",
+            "radius",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "inertia-sphere",
+        "mn": "Цул бөмбөрцгийн инерцийн момент",
+        "en": "Moment of inertia of a solid sphere",
+        "latex": "I = \\frac{2}{5} m R^2",
+        "vars": [
+          [
+            "I",
+            "инерцийн момент",
+            "moment of inertia",
+            "кг·м²"
+          ],
+          [
+            "m",
+            "масс",
+            "mass",
+            "кг"
+          ],
+          [
+            "R",
+            "радиус",
+            "radius",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "inertia-rod",
+        "mn": "Нимгэн савааны инерцийн момент",
+        "en": "Moment of inertia of a thin rod",
+        "latex": "I_c = \\frac{1}{12} m l^2, \\quad I_e = \\frac{1}{3} m l^2",
+        "vars": [
+          [
+            "I_c",
+            "төвөөр нь дайрсан тэнхлэгийн хувьд",
+            "about an axis through the centre",
+            "кг·м²"
+          ],
+          [
+            "I_e",
+            "үзүүрээр нь дайрсан тэнхлэгийн хувьд",
+            "about an axis through one end",
+            "кг·м²"
+          ],
+          [
+            "m",
+            "масс",
+            "mass",
+            "кг"
+          ],
+          [
+            "l",
+            "савааны урт",
+            "length of the rod",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "parallel-axis",
+        "mn": "Штейнерийн теорем",
+        "en": "Parallel axis theorem (Steiner)",
+        "latex": "I = I_c + m d^2",
+        "vars": [
+          [
+            "I",
+            "шинэ тэнхлэгийн хувьд инерцийн момент",
+            "moment of inertia about the new axis",
+            "кг·м²"
+          ],
+          [
+            "I_c",
+            "массын төвөөр дайрсан тэнхлэгийн хувьд",
+            "about a parallel axis through the centre of mass",
+            "кг·м²"
+          ],
+          [
+            "m",
+            "масс",
+            "mass",
+            "кг"
+          ],
+          [
+            "d",
+            "тэнхлэгүүдийн хоорондох зай",
+            "distance between the axes",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "angular-momentum-conservation",
+        "mn": "Импульсийн момент хадгалагдах хууль",
+        "en": "Conservation of angular momentum",
+        "latex": "I_1 \\omega_1 = I_2 \\omega_2",
+        "vars": [
+          [
+            "I_1, I_2",
+            "өмнөх ба дараах инерцийн момент",
+            "moment of inertia before and after",
+            "кг·м²"
+          ],
+          [
+            "\\omega_1, \\omega_2",
+            "өмнөх ба дараах өнцөг хурд",
+            "angular velocity before and after",
+            "рад/с"
+          ]
+        ]
+      },
+      {
+        "id": "angular-kinematics",
+        "mn": "Жигд хувьсах эргэлт",
+        "en": "Uniformly accelerated rotation",
+        "latex": "\\omega = \\omega_0 + \\varepsilon t, \\quad \\varphi = \\omega_0 t + \\frac{\\varepsilon t^2}{2}",
+        "vars": [
+          [
+            "\\omega",
+            "өнцөг хурд",
+            "angular velocity",
+            "рад/с"
+          ],
+          [
+            "\\omega_0",
+            "анхны өнцөг хурд",
+            "initial angular velocity",
+            "рад/с"
+          ],
+          [
+            "\\varepsilon",
+            "өнцөг хурдатгал",
+            "angular acceleration",
+            "рад/с²"
+          ],
+          [
+            "\\varphi",
+            "эргэлтийн өнцөг",
+            "angle turned",
+            "рад"
+          ],
+          [
+            "t",
+            "хугацаа",
+            "time",
+            "с"
+          ]
+        ]
+      },
+      {
+        "id": "rolling-energy",
+        "mn": "Өнхрөх биеийн кинетик энерги",
+        "en": "Kinetic energy of a rolling body",
+        "latex": "E_k = \\frac{m v^2}{2} + \\frac{I \\omega^2}{2}",
+        "vars": [
+          [
+            "E_k",
+            "бүтэн кинетик энерги",
+            "total kinetic energy",
+            "Ж"
+          ],
+          [
+            "m",
+            "масс",
+            "mass",
+            "кг"
+          ],
+          [
+            "v",
+            "массын төвийн хурд",
+            "speed of the centre of mass",
+            "м/с"
+          ],
+          [
+            "I",
+            "инерцийн момент",
+            "moment of inertia",
+            "кг·м²"
+          ],
+          [
+            "\\omega",
+            "өнцөг хурд",
+            "angular velocity",
+            "рад/с"
+          ]
+        ]
+      },
+      {
+        "id": "rotational-work",
+        "mn": "Эргэлтийн ажил ба чадал",
+        "en": "Work and power in rotation",
+        "latex": "A = M \\varphi, \\quad N = M \\omega",
+        "vars": [
+          [
+            "A",
+            "ажил",
+            "work",
+            "Ж"
+          ],
+          [
+            "N",
+            "чадал",
+            "power",
+            "Вт"
+          ],
+          [
+            "M",
+            "хүчний момент",
+            "torque",
+            "Н·м"
+          ],
+          [
+            "\\varphi",
+            "эргэлтийн өнцөг",
+            "angle turned",
+            "рад"
+          ],
+          [
+            "\\omega",
+            "өнцөг хурд",
+            "angular velocity",
+            "рад/с"
+          ]
+        ]
+      },
+      {
+        "id": "inclined-plane",
+        "mn": "Налуу хавтгайн хүчний хожил",
+        "en": "Mechanical advantage of an inclined plane",
+        "latex": "\\frac{F}{P} = \\frac{h}{l}",
+        "vars": [
+          [
+            "F",
+            "налуугийн дагуу татах хүч",
+            "force along the slope",
+            "Н"
+          ],
+          [
+            "P",
+            "ачааны жин",
+            "weight of the load",
+            "Н"
+          ],
+          [
+            "h",
+            "налуугийн өндөр",
+            "height of the incline",
+            "м"
+          ],
+          [
+            "l",
+            "налуугийн урт",
+            "length of the incline",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "movable-pulley",
+        "mn": "Хөдлөх дамар",
+        "en": "Movable pulley",
+        "latex": "F = \\frac{P}{2}",
+        "vars": [
+          [
+            "F",
+            "татах хүч",
+            "pulling force",
+            "Н"
+          ],
+          [
+            "P",
+            "ачааны жин",
+            "weight of the load",
+            "Н"
+          ]
+        ]
+      },
+      {
+        "id": "golden-rule",
+        "mn": "Механикийн алтан дүрэм",
+        "en": "Golden rule of mechanics",
+        "latex": "F_1 s_1 = F_2 s_2",
+        "vars": [
+          [
+            "F_1, F_2",
+            "энгийн механизмд үйлчлэх хүчнүүд",
+            "forces on the simple machine",
+            "Н"
+          ],
+          [
+            "s_1, s_2",
+            "хүчний үйлчлэлийн цэгүүдийн шилжилт",
+            "distances moved by the forces",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "centre-of-mass",
+        "mn": "Массын төвийн координат",
+        "en": "Centre of mass",
+        "latex": "x_c = \\frac{m_1 x_1 + m_2 x_2 + \\dots}{m_1 + m_2 + \\dots}",
+        "vars": [
+          [
+            "x_c",
+            "массын төвийн координат",
+            "position of the centre of mass",
+            "м"
+          ],
+          [
+            "m_i",
+            "хэсгүүдийн масс",
+            "masses of the parts",
+            "кг"
+          ],
+          [
+            "x_i",
+            "хэсгүүдийн координат",
+            "positions of the parts",
+            "м"
+          ]
+        ]
+      }
+    ],
+    "work_energy_momentum": [
+      {
+        "id": "work-energy-theorem",
+        "mn": "Кинетик энергийн тухай теорем",
+        "en": "Work–energy theorem",
+        "latex": "A = \\Delta E_k = \\frac{m v^2}{2} - \\frac{m v_0^2}{2}",
+        "vars": [
+          [
+            "A",
+            "нийлбэр хүчний ажил",
+            "work done by the net force",
+            "Ж"
+          ],
+          [
+            "\\Delta E_k",
+            "кинетик энергийн өөрчлөлт",
+            "change in kinetic energy",
+            "Ж"
+          ],
+          [
+            "v_0, v",
+            "анхны ба эцсийн хурд",
+            "initial and final speed",
+            "м/с"
+          ]
+        ]
+      },
+      {
+        "id": "energy-conservation",
+        "mn": "Механик энерги хадгалагдах хууль",
+        "en": "Conservation of mechanical energy",
+        "latex": "E_{k1} + E_{p1} = E_{k2} + E_{p2}",
+        "vars": [
+          [
+            "E_k",
+            "кинетик энерги",
+            "kinetic energy",
+            "Ж"
+          ],
+          [
+            "E_p",
+            "потенциал энерги",
+            "potential energy",
+            "Ж"
+          ]
+        ]
+      },
+      {
+        "id": "momentum-conservation",
+        "mn": "Импульс хадгалагдах хууль",
+        "en": "Conservation of momentum",
+        "latex": "m_1 \\vec{v}_1 + m_2 \\vec{v}_2 = m_1 \\vec{v}_1' + m_2 \\vec{v}_2'",
+        "vars": [
+          [
+            "m_1, m_2",
+            "биеүдийн масс",
+            "masses",
+            "кг"
+          ],
+          [
+            "\\vec{v}_1, \\vec{v}_2",
+            "мөргөлдөхөөс өмнөх хурд",
+            "velocities before the collision",
+            "м/с"
+          ],
+          [
+            "\\vec{v}_1', \\vec{v}_2'",
+            "мөргөлдсөний дараах хурд",
+            "velocities after the collision",
+            "м/с"
+          ]
+        ]
+      },
+      {
+        "id": "inelastic-collision",
+        "mn": "Уян бус мөргөлдөөн",
+        "en": "Perfectly inelastic collision",
+        "latex": "v = \\frac{m_1 v_1 + m_2 v_2}{m_1 + m_2}",
+        "vars": [
+          [
+            "v",
+            "наалдсан биеүдийн хурд",
+            "common velocity after sticking together",
+            "м/с"
+          ],
+          [
+            "m_1, m_2",
+            "масс",
+            "masses",
+            "кг"
+          ],
+          [
+            "v_1, v_2",
+            "мөргөлдөхөөс өмнөх хурд",
+            "velocities before",
+            "м/с"
+          ]
+        ]
+      },
+      {
+        "id": "elastic-collision",
+        "mn": "Уян төвийн мөргөлдөөн",
+        "en": "Head-on elastic collision",
+        "latex": "v_1' = \\frac{(m_1 - m_2) v_1 + 2 m_2 v_2}{m_1 + m_2}",
+        "vars": [
+          [
+            "v_1'",
+            "1-р биеийн мөргөлдсөний дараах хурд",
+            "velocity of body 1 after the collision",
+            "м/с"
+          ],
+          [
+            "m_1, m_2",
+            "масс",
+            "masses",
+            "кг"
+          ],
+          [
+            "v_1, v_2",
+            "мөргөлдөхөөс өмнөх хурд",
+            "velocities before",
+            "м/с"
+          ]
+        ]
+      },
+      {
+        "id": "gravity-work",
+        "mn": "Хүндийн хүчний ажил",
+        "en": "Work done by gravity",
+        "latex": "A = m g (h_1 - h_2)",
+        "vars": [
+          [
+            "A",
+            "ажил",
+            "work",
+            "Ж"
+          ],
+          [
+            "m",
+            "масс",
+            "mass",
+            "кг"
+          ],
+          [
+            "h_1, h_2",
+            "анхны ба эцсийн өндөр",
+            "initial and final height",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "friction-work",
+        "mn": "Үрэлтийн хүчний ажил",
+        "en": "Work done by friction",
+        "latex": "A = -\\mu N s",
+        "vars": [
+          [
+            "A",
+            "ажил",
+            "work",
+            "Ж"
+          ],
+          [
+            "\\mu",
+            "үрэлтийн коэффициент",
+            "coefficient of friction",
+            ""
+          ],
+          [
+            "N",
+            "тулгуурын урвалын хүч",
+            "normal force",
+            "Н"
+          ],
+          [
+            "s",
+            "туулсан зам",
+            "distance",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "tsiolkovsky",
+        "mn": "Циолковскийн томьёо (пуужин)",
+        "en": "Tsiolkovsky rocket equation",
+        "latex": "\\Delta v = u \\ln \\frac{m_0}{m}",
+        "vars": [
+          [
+            "\\Delta v",
+            "пуужингийн хурдны өөрчлөлт",
+            "change in rocket speed",
+            "м/с"
+          ],
+          [
+            "u",
+            "хийн гарах хурд",
+            "exhaust speed",
+            "м/с"
+          ],
+          [
+            "m_0",
+            "анхны масс",
+            "initial mass",
+            "кг"
+          ],
+          [
+            "m",
+            "эцсийн масс",
+            "final mass",
+            "кг"
+          ]
+        ]
+      }
+    ],
+    "fluids": [
+      {
+        "id": "total-pressure",
+        "mn": "Шингэний гүн дэх бүтэн даралт",
+        "en": "Total pressure at depth",
+        "latex": "p = p_0 + \\rho g h",
+        "vars": [
+          [
+            "p",
+            "бүтэн даралт",
+            "total pressure",
+            "Па"
+          ],
+          [
+            "p_0",
+            "агаар мандлын даралт (≈ 10⁵ Па)",
+            "atmospheric pressure (≈ 10⁵ Pa)",
+            "Па"
+          ],
+          [
+            "\\rho",
+            "шингэний нягт",
+            "density of the liquid",
+            "кг/м³"
+          ],
+          [
+            "h",
+            "гүн",
+            "depth",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "communicating-vessels",
+        "mn": "Холбоо савны хууль",
+        "en": "Communicating vessels",
+        "latex": "\\rho_1 h_1 = \\rho_2 h_2",
+        "vars": [
+          [
+            "\\rho_1, \\rho_2",
+            "шингэнүүдийн нягт",
+            "densities of the liquids",
+            "кг/м³"
+          ],
+          [
+            "h_1, h_2",
+            "шингэний баганын өндөр",
+            "heights of the columns",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "floating-fraction",
+        "mn": "Хөвж буй биеийн живсэн хэсэг",
+        "en": "Submerged fraction of a floating body",
+        "latex": "\\frac{V_s}{V} = \\frac{\\rho_b}{\\rho_l}",
+        "vars": [
+          [
+            "V_s",
+            "живсэн хэсгийн эзэлхүүн",
+            "submerged volume",
+            "м³"
+          ],
+          [
+            "V",
+            "биеийн эзэлхүүн",
+            "volume of the body",
+            "м³"
+          ],
+          [
+            "\\rho_b",
+            "биеийн нягт",
+            "density of the body",
+            "кг/м³"
+          ],
+          [
+            "\\rho_l",
+            "шингэний нягт",
+            "density of the liquid",
+            "кг/м³"
+          ]
+        ]
+      },
+      {
+        "id": "weight-in-liquid",
+        "mn": "Шингэн дэх биеийн жин",
+        "en": "Apparent weight in a liquid",
+        "latex": "P' = m g - F_A",
+        "vars": [
+          [
+            "P'",
+            "шингэн дэх жин",
+            "apparent weight",
+            "Н"
+          ],
+          [
+            "m",
+            "масс",
+            "mass",
+            "кг"
+          ],
+          [
+            "F_A",
+            "Архимедийн хүч",
+            "buoyant force",
+            "Н"
+          ]
+        ]
+      },
+      {
+        "id": "torricelli",
+        "mn": "Торричеллийн томьёо",
+        "en": "Torricelli's law",
+        "latex": "v = \\sqrt{2 g h}",
+        "vars": [
+          [
+            "v",
+            "нүхнээс гарах урсгалын хурд",
+            "speed of the jet",
+            "м/с"
+          ],
+          [
+            "h",
+            "нүхнээс дээших шингэний өндөр",
+            "height of liquid above the hole",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "flow-rate",
+        "mn": "Эзэлхүүний зарцуулалт",
+        "en": "Volume flow rate",
+        "latex": "Q = S v = \\frac{V}{t}",
+        "vars": [
+          [
+            "Q",
+            "эзэлхүүний зарцуулалт",
+            "volume flow rate",
+            "м³/с"
+          ],
+          [
+            "S",
+            "хоолойн огтлолын талбай",
+            "cross-sectional area",
+            "м²"
+          ],
+          [
+            "v",
+            "урсгалын хурд",
+            "flow speed",
+            "м/с"
+          ],
+          [
+            "V",
+            "эзэлхүүн",
+            "volume",
+            "м³"
+          ],
+          [
+            "t",
+            "хугацаа",
+            "time",
+            "с"
+          ]
+        ]
+      },
+      {
+        "id": "surface-tension",
+        "mn": "Гадаргуугийн таталцлын хүч",
+        "en": "Surface tension force",
+        "latex": "F = \\sigma l",
+        "vars": [
+          [
+            "F",
+            "гадаргуугийн таталцлын хүч",
+            "surface tension force",
+            "Н"
+          ],
+          [
+            "\\sigma",
+            "гадаргуугийн таталцлын коэффициент",
+            "surface tension coefficient",
+            "Н/м"
+          ],
+          [
+            "l",
+            "хүрээний урт",
+            "length of the contact line",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "capillary-rise",
+        "mn": "Хялгасан судсанд шингэн өргөгдөх өндөр",
+        "en": "Capillary rise",
+        "latex": "h = \\frac{2 \\sigma}{\\rho g r}",
+        "vars": [
+          [
+            "h",
+            "өргөгдөх өндөр",
+            "height of rise",
+            "м"
+          ],
+          [
+            "\\sigma",
+            "гадаргуугийн таталцлын коэффициент",
+            "surface tension coefficient",
+            "Н/м"
+          ],
+          [
+            "\\rho",
+            "шингэний нягт",
+            "density of the liquid",
+            "кг/м³"
+          ],
+          [
+            "r",
+            "хялгасан судасны радиус",
+            "radius of the tube",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "stokes",
+        "mn": "Стоксын хууль",
+        "en": "Stokes' law (viscous drag)",
+        "latex": "F = 6 \\pi \\eta r v",
+        "vars": [
+          [
+            "F",
+            "эсэргүүцлийн хүч",
+            "drag force",
+            "Н"
+          ],
+          [
+            "\\eta",
+            "зуурамтгай чанар",
+            "viscosity",
+            "Па·с"
+          ],
+          [
+            "r",
+            "бөмбөлгийн радиус",
+            "radius of the sphere",
+            "м"
+          ],
+          [
+            "v",
+            "хурд",
+            "speed",
+            "м/с"
+          ]
+        ]
+      }
+    ],
+    "thermodynamics": [
+      {
+        "id": "kelvin",
+        "mn": "Абсолют температур",
+        "en": "Absolute temperature",
+        "latex": "T = t + 273",
+        "vars": [
+          [
+            "T",
+            "абсолют температур",
+            "absolute temperature",
+            "К"
+          ],
+          [
+            "t",
+            "Цельсийн хэмээрх температур",
+            "temperature in degrees Celsius",
+            "°С"
+          ]
+        ]
+      },
+      {
+        "id": "combustion",
+        "mn": "Түлш шатахад ялгарах дулаан",
+        "en": "Heat released by burning fuel",
+        "latex": "Q = q m",
+        "vars": [
+          [
+            "Q",
+            "дулааны тоо хэмжээ",
+            "heat",
+            "Ж"
+          ],
+          [
+            "q",
+            "түлшний хувийн шаталтын дулаан",
+            "specific heat of combustion",
+            "Ж/кг"
+          ],
+          [
+            "m",
+            "түлшний масс",
+            "mass of fuel",
+            "кг"
+          ]
+        ]
+      },
+      {
+        "id": "heat-balance",
+        "mn": "Дулааны балансын тэгшитгэл",
+        "en": "Heat balance equation",
+        "latex": "Q_1 = Q_2",
+        "vars": [
+          [
+            "Q_1",
+            "халуун биеийн өгсөн дулаан",
+            "heat given by the hot body",
+            "Ж"
+          ],
+          [
+            "Q_2",
+            "хүйтэн биеийн авсан дулаан",
+            "heat taken by the cold body",
+            "Ж"
+          ]
+        ]
+      },
+      {
+        "id": "heat-capacity",
+        "mn": "Биеийн дулаан багтаамж",
+        "en": "Heat capacity of a body",
+        "latex": "C = \\frac{Q}{\\Delta T} = c m",
+        "vars": [
+          [
+            "C",
+            "дулаан багтаамж",
+            "heat capacity",
+            "Ж/К"
+          ],
+          [
+            "Q",
+            "дулааны тоо хэмжээ",
+            "heat",
+            "Ж"
+          ],
+          [
+            "\\Delta T",
+            "температурын өөрчлөлт",
+            "temperature change",
+            "К"
+          ],
+          [
+            "c",
+            "хувийн дулаан багтаамж",
+            "specific heat capacity",
+            "Ж/(кг·К)"
+          ],
+          [
+            "m",
+            "масс",
+            "mass",
+            "кг"
+          ]
+        ]
+      },
+      {
+        "id": "gas-work",
+        "mn": "Хийн хийх ажил (изобар)",
+        "en": "Work done by a gas (constant pressure)",
+        "latex": "A = p \\Delta V",
+        "vars": [
+          [
+            "A",
+            "хийн ажил",
+            "work done by the gas",
+            "Ж"
+          ],
+          [
+            "p",
+            "даралт",
+            "pressure",
+            "Па"
+          ],
+          [
+            "\\Delta V",
+            "эзэлхүүний өөрчлөлт",
+            "change in volume",
+            "м³"
+          ]
+        ]
+      },
+      {
+        "id": "boyle",
+        "mn": "Бойль–Мариоттын хууль (изотерм)",
+        "en": "Boyle's law (isothermal)",
+        "latex": "p_1 V_1 = p_2 V_2",
+        "vars": [
+          [
+            "p_1, p_2",
+            "даралт",
+            "pressure",
+            "Па"
+          ],
+          [
+            "V_1, V_2",
+            "эзэлхүүн",
+            "volume",
+            "м³"
+          ]
+        ]
+      },
+      {
+        "id": "gay-lussac",
+        "mn": "Гей-Люссакийн хууль (изобар)",
+        "en": "Charles's law (isobaric)",
+        "latex": "\\frac{V_1}{T_1} = \\frac{V_2}{T_2}",
+        "vars": [
+          [
+            "V_1, V_2",
+            "эзэлхүүн",
+            "volume",
+            "м³"
+          ],
+          [
+            "T_1, T_2",
+            "абсолют температур",
+            "absolute temperature",
+            "К"
+          ]
+        ]
+      },
+      {
+        "id": "charles",
+        "mn": "Шарлийн хууль (изохор)",
+        "en": "Gay-Lussac's law (isochoric)",
+        "latex": "\\frac{p_1}{T_1} = \\frac{p_2}{T_2}",
+        "vars": [
+          [
+            "p_1, p_2",
+            "даралт",
+            "pressure",
+            "Па"
+          ],
+          [
+            "T_1, T_2",
+            "абсолют температур",
+            "absolute temperature",
+            "К"
+          ]
+        ]
+      },
+      {
+        "id": "rms-speed",
+        "mn": "Молекулын дундаж квадрат хурд",
+        "en": "Root-mean-square speed of molecules",
+        "latex": "v = \\sqrt{\\frac{3 R T}{M}} = \\sqrt{\\frac{3 k_B T}{m_0}}",
+        "vars": [
+          [
+            "v",
+            "дундаж квадрат хурд",
+            "rms speed",
+            "м/с"
+          ],
+          [
+            "R",
+            "хийн тогтмол",
+            "molar gas constant",
+            "Ж/(моль·К)"
+          ],
+          [
+            "T",
+            "абсолют температур",
+            "absolute temperature",
+            "К"
+          ],
+          [
+            "M",
+            "молийн масс",
+            "molar mass",
+            "кг/моль"
+          ],
+          [
+            "k_B",
+            "Больцманы тогтмол",
+            "Boltzmann constant",
+            "Ж/К"
+          ],
+          [
+            "m_0",
+            "нэг молекулын масс",
+            "mass of one molecule",
+            "кг"
+          ]
+        ]
+      },
+      {
+        "id": "concentration",
+        "mn": "Молекулын концентраци",
+        "en": "Number density",
+        "latex": "n = \\frac{N}{V}",
+        "vars": [
+          [
+            "n",
+            "концентраци",
+            "number density",
+            "м⁻³"
+          ],
+          [
+            "N",
+            "молекулын тоо",
+            "number of molecules",
+            ""
+          ],
+          [
+            "V",
+            "эзэлхүүн",
+            "volume",
+            "м³"
+          ]
+        ]
+      },
+      {
+        "id": "molecule-mass",
+        "mn": "Нэг молекулын масс",
+        "en": "Mass of one molecule",
+        "latex": "m_0 = \\frac{M}{N_A}",
+        "vars": [
+          [
+            "m_0",
+            "нэг молекулын масс",
+            "mass of one molecule",
+            "кг"
+          ],
+          [
+            "M",
+            "молийн масс",
+            "molar mass",
+            "кг/моль"
+          ],
+          [
+            "N_A",
+            "Авогадрогийн тогтмол",
+            "Avogadro constant",
+            "моль⁻¹"
+          ]
+        ]
+      },
+      {
+        "id": "gas-density",
+        "mn": "Хийн нягт",
+        "en": "Density of a gas",
+        "latex": "\\rho = \\frac{p M}{R T}",
+        "vars": [
+          [
+            "\\rho",
+            "нягт",
+            "density",
+            "кг/м³"
+          ],
+          [
+            "p",
+            "даралт",
+            "pressure",
+            "Па"
+          ],
+          [
+            "M",
+            "молийн масс",
+            "molar mass",
+            "кг/моль"
+          ],
+          [
+            "T",
+            "абсолют температур",
+            "absolute temperature",
+            "К"
+          ]
+        ]
+      },
+      {
+        "id": "linear-expansion",
+        "mn": "Шугаман дулааны тэлэлт",
+        "en": "Linear thermal expansion",
+        "latex": "\\Delta l = \\alpha l_0 \\Delta t",
+        "vars": [
+          [
+            "\\Delta l",
+            "уртын өөрчлөлт",
+            "change in length",
+            "м"
+          ],
+          [
+            "\\alpha",
+            "шугаман тэлэлтийн коэффициент",
+            "coefficient of linear expansion",
+            "К⁻¹"
+          ],
+          [
+            "l_0",
+            "анхны урт",
+            "original length",
+            "м"
+          ],
+          [
+            "\\Delta t",
+            "температурын өөрчлөлт",
+            "temperature change",
+            "К"
+          ]
+        ]
+      },
+      {
+        "id": "volume-expansion",
+        "mn": "Эзэлхүүний дулааны тэлэлт",
+        "en": "Volume thermal expansion",
+        "latex": "\\Delta V = \\beta V_0 \\Delta t",
+        "vars": [
+          [
+            "\\Delta V",
+            "эзэлхүүний өөрчлөлт",
+            "change in volume",
+            "м³"
+          ],
+          [
+            "\\beta",
+            "эзэлхүүний тэлэлтийн коэффициент (≈ 3α)",
+            "coefficient of volume expansion (≈ 3α)",
+            "К⁻¹"
+          ],
+          [
+            "V_0",
+            "анхны эзэлхүүн",
+            "original volume",
+            "м³"
+          ],
+          [
+            "\\Delta t",
+            "температурын өөрчлөлт",
+            "temperature change",
+            "К"
+          ]
+        ]
+      },
+      {
+        "id": "dalton",
+        "mn": "Дальтоны хууль",
+        "en": "Dalton's law of partial pressures",
+        "latex": "p = p_1 + p_2 + \\dots + p_n",
+        "vars": [
+          [
+            "p",
+            "хийн хольцын даралт",
+            "pressure of the mixture",
+            "Па"
+          ],
+          [
+            "p_i",
+            "хий тус бүрийн парциал даралт",
+            "partial pressure of each gas",
+            "Па"
+          ]
+        ]
+      },
+      {
+        "id": "heat-conduction",
+        "mn": "Дулаан дамжуулалт (Фурьегийн хууль)",
+        "en": "Heat conduction (Fourier's law)",
+        "latex": "\\frac{Q}{t} = k S \\frac{\\Delta T}{d}",
+        "vars": [
+          [
+            "\\frac{Q}{t}",
+            "дулааны урсгал",
+            "rate of heat flow",
+            "Вт"
+          ],
+          [
+            "k",
+            "дулаан дамжуулалтын коэффициент",
+            "thermal conductivity",
+            "Вт/(м·К)"
+          ],
+          [
+            "S",
+            "талбай",
+            "area",
+            "м²"
+          ],
+          [
+            "\\Delta T",
+            "температурын ялгавар",
+            "temperature difference",
+            "К"
+          ],
+          [
+            "d",
+            "зузаан",
+            "thickness",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "refrigerator",
+        "mn": "Хөргөгчийн хөргөлтийн коэффициент",
+        "en": "Coefficient of performance of a refrigerator",
+        "latex": "K = \\frac{Q_2}{A}",
+        "vars": [
+          [
+            "K",
+            "хөргөлтийн коэффициент",
+            "coefficient of performance",
+            ""
+          ],
+          [
+            "Q_2",
+            "хүйтэн биеэс авсан дулаан",
+            "heat removed from the cold body",
+            "Ж"
+          ],
+          [
+            "A",
+            "зарцуулсан ажил",
+            "work done",
+            "Ж"
+          ]
+        ]
+      },
+      {
+        "id": "internal-energy-general",
+        "mn": "Идеал хийн дотоод энерги (ерөнхий)",
+        "en": "Internal energy of an ideal gas (general)",
+        "latex": "U = \\frac{i}{2} \\nu R T",
+        "vars": [
+          [
+            "U",
+            "дотоод энерги",
+            "internal energy",
+            "Ж"
+          ],
+          [
+            "i",
+            "эрх чөлөөний зэрэг (нэг атомт 3, хоёр атомт 5)",
+            "degrees of freedom (3 monatomic, 5 diatomic)",
+            ""
+          ],
+          [
+            "\\nu",
+            "бодисын хэмжээ",
+            "amount of substance",
+            "моль"
+          ],
+          [
+            "T",
+            "абсолют температур",
+            "absolute temperature",
+            "К"
+          ]
+        ]
+      },
+      {
+        "id": "adiabatic",
+        "mn": "Адиабат процесс (Пуассоны тэгшитгэл)",
+        "en": "Adiabatic process (Poisson's equation)",
+        "latex": "p V^{\\gamma} = \\text{const}",
+        "vars": [
+          [
+            "p",
+            "даралт",
+            "pressure",
+            "Па"
+          ],
+          [
+            "V",
+            "эзэлхүүн",
+            "volume",
+            "м³"
+          ],
+          [
+            "\\gamma",
+            "адиабатын илтгэгч (C_p / C_V)",
+            "adiabatic index (C_p / C_V)",
+            ""
+          ]
+        ]
+      }
+    ],
+    "waves_oscillations": [
+      {
+        "id": "shm-velocity",
+        "mn": "Гармоник хэлбэлзлийн хурд ба хурдатгал",
+        "en": "Velocity and acceleration in SHM",
+        "latex": "v = -A \\omega \\sin(\\omega t + \\varphi_0), \\quad a = -\\omega^2 x",
+        "vars": [
+          [
+            "v",
+            "хурд",
+            "velocity",
+            "м/с"
+          ],
+          [
+            "a",
+            "хурдатгал",
+            "acceleration",
+            "м/с²"
+          ],
+          [
+            "A",
+            "далайц",
+            "amplitude",
+            "м"
+          ],
+          [
+            "\\omega",
+            "тойрох давтамж",
+            "angular frequency",
+            "рад/с"
+          ],
+          [
+            "x",
+            "шилжилт",
+            "displacement",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "oscillator-energy",
+        "mn": "Хэлбэлзлийн бүтэн энерги",
+        "en": "Total energy of an oscillator",
+        "latex": "E = \\frac{k A^2}{2} = \\frac{m v_{\\max}^2}{2}",
+        "vars": [
+          [
+            "E",
+            "бүтэн энерги",
+            "total energy",
+            "Ж"
+          ],
+          [
+            "k",
+            "пүршний хатуулаг",
+            "spring constant",
+            "Н/м"
+          ],
+          [
+            "A",
+            "далайц",
+            "amplitude",
+            "м"
+          ],
+          [
+            "v_{\\max}",
+            "хамгийн их хурд",
+            "maximum speed",
+            "м/с"
+          ]
+        ]
+      },
+      {
+        "id": "wave-equation",
+        "mn": "Гүйх долгионы тэгшитгэл",
+        "en": "Travelling wave equation",
+        "latex": "y(x, t) = A \\cos(\\omega t - k x)",
+        "vars": [
+          [
+            "y",
+            "орчны бөөмийн шилжилт",
+            "displacement of the medium",
+            "м"
+          ],
+          [
+            "A",
+            "далайц",
+            "amplitude",
+            "м"
+          ],
+          [
+            "\\omega",
+            "тойрох давтамж",
+            "angular frequency",
+            "рад/с"
+          ],
+          [
+            "k",
+            "долгионы тоо",
+            "wave number",
+            "рад/м"
+          ],
+          [
+            "x",
+            "координат",
+            "position",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "wave-number",
+        "mn": "Долгионы тоо",
+        "en": "Wave number",
+        "latex": "k = \\frac{2 \\pi}{\\lambda}",
+        "vars": [
+          [
+            "k",
+            "долгионы тоо",
+            "wave number",
+            "рад/м"
+          ],
+          [
+            "\\lambda",
+            "долгионы урт",
+            "wavelength",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "string-wave-speed",
+        "mn": "Татсан утсан дахь долгионы хурд",
+        "en": "Wave speed on a stretched string",
+        "latex": "v = \\sqrt{\\frac{F}{\\mu}}",
+        "vars": [
+          [
+            "v",
+            "долгионы хурд",
+            "wave speed",
+            "м/с"
+          ],
+          [
+            "F",
+            "утасны татах хүч",
+            "tension in the string",
+            "Н"
+          ],
+          [
+            "\\mu",
+            "нэгж уртын масс",
+            "mass per unit length",
+            "кг/м"
+          ]
+        ]
+      },
+      {
+        "id": "standing-wave",
+        "mn": "Хоёр үзүүр бэхэлсэн утасны зогсонги долгион",
+        "en": "Standing waves on a string fixed at both ends",
+        "latex": "\\lambda_n = \\frac{2 L}{n}, \\quad \\nu_n = \\frac{n v}{2 L}",
+        "vars": [
+          [
+            "\\lambda_n",
+            "n-р гармоникийн долгионы урт",
+            "wavelength of the n-th harmonic",
+            "м"
+          ],
+          [
+            "\\nu_n",
+            "n-р гармоникийн давтамж",
+            "frequency of the n-th harmonic",
+            "Гц"
+          ],
+          [
+            "L",
+            "утасны урт",
+            "length of the string",
+            "м"
+          ],
+          [
+            "n",
+            "гармоникийн дугаар (1, 2, 3…)",
+            "harmonic number (1, 2, 3…)",
+            ""
+          ],
+          [
+            "v",
+            "долгионы хурд",
+            "wave speed",
+            "м/с"
+          ]
+        ]
+      },
+      {
+        "id": "sound-speed-temperature",
+        "mn": "Агаар дахь дууны хурд ба температур",
+        "en": "Speed of sound in air and temperature",
+        "latex": "v \\approx 331 + 0{,}6\\, t",
+        "vars": [
+          [
+            "v",
+            "дууны хурд",
+            "speed of sound",
+            "м/с"
+          ],
+          [
+            "t",
+            "агаарын температур",
+            "air temperature",
+            "°С"
+          ]
+        ],
+        "latexEn": "v \\approx 331 + 0.6\\, t"
+      },
+      {
+        "id": "sound-intensity",
+        "mn": "Дууны эрчим",
+        "en": "Sound intensity",
+        "latex": "I = \\frac{P}{S} = \\frac{P}{4 \\pi r^2}",
+        "vars": [
+          [
+            "I",
+            "дууны эрчим",
+            "sound intensity",
+            "Вт/м²"
+          ],
+          [
+            "P",
+            "үүсгүүрийн чадал",
+            "power of the source",
+            "Вт"
+          ],
+          [
+            "r",
+            "үүсгүүр хүртэлх зай",
+            "distance from the source",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "beats",
+        "mn": "Цохилт",
+        "en": "Beat frequency",
+        "latex": "\\nu_b = |\\nu_1 - \\nu_2|",
+        "vars": [
+          [
+            "\\nu_b",
+            "цохилтын давтамж",
+            "beat frequency",
+            "Гц"
+          ],
+          [
+            "\\nu_1, \\nu_2",
+            "хоёр дууны давтамж",
+            "frequencies of the two sounds",
+            "Гц"
+          ]
+        ]
+      },
+      {
+        "id": "physical-pendulum",
+        "mn": "Физик дүүжингийн үе",
+        "en": "Period of a physical pendulum",
+        "latex": "T = 2 \\pi \\sqrt{\\frac{I}{m g d}}",
+        "vars": [
+          [
+            "T",
+            "үе",
+            "period",
+            "с"
+          ],
+          [
+            "I",
+            "эргэлтийн тэнхлэгийн хувьд инерцийн момент",
+            "moment of inertia about the pivot",
+            "кг·м²"
+          ],
+          [
+            "m",
+            "масс",
+            "mass",
+            "кг"
+          ],
+          [
+            "d",
+            "тэнхлэгээс массын төв хүртэлх зай",
+            "distance from pivot to centre of mass",
+            "м"
+          ]
+        ]
+      }
+    ],
+    "electromagnetism": [
+      {
+        "id": "charge-quantisation",
+        "mn": "Цэнэгийн дискрет чанар",
+        "en": "Quantisation of charge",
+        "latex": "q = N e",
+        "vars": [
+          [
+            "q",
+            "цэнэг",
+            "charge",
+            "Кл"
+          ],
+          [
+            "N",
+            "электроны тоо",
+            "number of electrons",
+            ""
+          ],
+          [
+            "e",
+            "эгэл цэнэг (1,6·10⁻¹⁹ Кл)",
+            "elementary charge (1.6×10⁻¹⁹ C)",
+            "Кл"
+          ]
+        ]
+      },
+      {
+        "id": "charge-conservation",
+        "mn": "Цэнэг хадгалагдах хууль",
+        "en": "Conservation of charge",
+        "latex": "q_1 + q_2 + \\dots + q_n = \\text{const}",
+        "vars": [
+          [
+            "q_i",
+            "битүү систем дэх цэнэгүүд",
+            "charges in a closed system",
+            "Кл"
+          ]
+        ]
+      },
+      {
+        "id": "coulomb-medium",
+        "mn": "Орчин дахь Кулоны хууль",
+        "en": "Coulomb's law in a medium",
+        "latex": "F = \\frac{1}{4 \\pi \\varepsilon_0 \\varepsilon} \\frac{|q_1 q_2|}{r^2}",
+        "vars": [
+          [
+            "F",
+            "хүч",
+            "force",
+            "Н"
+          ],
+          [
+            "\\varepsilon_0",
+            "цахилгаан тогтмол (8,85·10⁻¹² Ф/м)",
+            "electric constant (8.85×10⁻¹² F/m)",
+            "Ф/м"
+          ],
+          [
+            "\\varepsilon",
+            "орчны диэлектрик нэвтрүүлэх чанар",
+            "relative permittivity of the medium",
+            ""
+          ],
+          [
+            "q_1, q_2",
+            "цэнэгүүд",
+            "charges",
+            "Кл"
+          ],
+          [
+            "r",
+            "зай",
+            "distance",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "point-potential",
+        "mn": "Цэгэн цэнэгийн орны потенциал",
+        "en": "Potential of a point charge",
+        "latex": "\\varphi = k \\frac{q}{r}",
+        "vars": [
+          [
+            "\\varphi",
+            "потенциал",
+            "potential",
+            "В"
+          ],
+          [
+            "k",
+            "Кулоны тогтмол",
+            "Coulomb constant",
+            "Н·м²/Кл²"
+          ],
+          [
+            "q",
+            "цэнэг",
+            "charge",
+            "Кл"
+          ],
+          [
+            "r",
+            "зай",
+            "distance",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "charges-energy",
+        "mn": "Хоёр цэнэгийн харилцан үйлчлэлийн энерги",
+        "en": "Potential energy of two charges",
+        "latex": "W = k \\frac{q_1 q_2}{r}",
+        "vars": [
+          [
+            "W",
+            "потенциал энерги",
+            "potential energy",
+            "Ж"
+          ],
+          [
+            "q_1, q_2",
+            "цэнэгүүд",
+            "charges",
+            "Кл"
+          ],
+          [
+            "r",
+            "зай",
+            "distance",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "field-work",
+        "mn": "Цахилгаан орны ажил",
+        "en": "Work done by an electric field",
+        "latex": "A = q U = q (\\varphi_1 - \\varphi_2)",
+        "vars": [
+          [
+            "A",
+            "ажил",
+            "work",
+            "Ж"
+          ],
+          [
+            "q",
+            "цэнэг",
+            "charge",
+            "Кл"
+          ],
+          [
+            "U",
+            "хүчдэл",
+            "voltage",
+            "В"
+          ],
+          [
+            "\\varphi_1, \\varphi_2",
+            "эхний ба эцсийн цэгийн потенциал",
+            "potentials at start and end",
+            "В"
+          ]
+        ]
+      },
+      {
+        "id": "resistors-series",
+        "mn": "Дамжуулагчийн цуваа холболт",
+        "en": "Resistors in series",
+        "latex": "R = R_1 + R_2 + \\dots + R_n",
+        "vars": [
+          [
+            "R",
+            "нийт эсэргүүцэл",
+            "total resistance",
+            "Ом"
+          ],
+          [
+            "R_i",
+            "дамжуулагч тус бүрийн эсэргүүцэл",
+            "resistance of each resistor",
+            "Ом"
+          ]
+        ]
+      },
+      {
+        "id": "resistors-parallel",
+        "mn": "Дамжуулагчийн зэрэгцээ холболт",
+        "en": "Resistors in parallel",
+        "latex": "\\frac{1}{R} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\dots + \\frac{1}{R_n}",
+        "vars": [
+          [
+            "R",
+            "нийт эсэргүүцэл",
+            "total resistance",
+            "Ом"
+          ],
+          [
+            "R_i",
+            "салаа тус бүрийн эсэргүүцэл",
+            "resistance of each branch",
+            "Ом"
+          ]
+        ]
+      },
+      {
+        "id": "capacitors",
+        "mn": "Конденсаторын цуваа ба зэрэгцээ холболт",
+        "en": "Capacitors in series and in parallel",
+        "latex": "\\frac{1}{C} = \\frac{1}{C_1} + \\frac{1}{C_2}, \\quad C = C_1 + C_2",
+        "vars": [
+          [
+            "C",
+            "нийт багтаамж (эхнийх цуваа, хоёр дахь нь зэрэгцээ)",
+            "total capacitance (first series, second parallel)",
+            "Ф"
+          ],
+          [
+            "C_1, C_2",
+            "конденсатор тус бүрийн багтаамж",
+            "capacitance of each capacitor",
+            "Ф"
+          ]
+        ]
+      },
+      {
+        "id": "resistance-temperature",
+        "mn": "Эсэргүүцэл температураас хамаарах нь",
+        "en": "Temperature dependence of resistance",
+        "latex": "R = R_0 (1 + \\alpha \\Delta t)",
+        "vars": [
+          [
+            "R",
+            "халсан үеийн эсэргүүцэл",
+            "resistance when heated",
+            "Ом"
+          ],
+          [
+            "R_0",
+            "анхны эсэргүүцэл",
+            "initial resistance",
+            "Ом"
+          ],
+          [
+            "\\alpha",
+            "эсэргүүцлийн температурын коэффициент",
+            "temperature coefficient of resistance",
+            "К⁻¹"
+          ],
+          [
+            "\\Delta t",
+            "температурын өөрчлөлт",
+            "temperature change",
+            "К"
+          ]
+        ]
+      },
+      {
+        "id": "current-density",
+        "mn": "Гүйдлийн нягт",
+        "en": "Current density",
+        "latex": "j = \\frac{I}{S} = n e v",
+        "vars": [
+          [
+            "j",
+            "гүйдлийн нягт",
+            "current density",
+            "А/м²"
+          ],
+          [
+            "I",
+            "гүйдлийн хүч",
+            "current",
+            "А"
+          ],
+          [
+            "S",
+            "хөндлөн огтлолын талбай",
+            "cross-sectional area",
+            "м²"
+          ],
+          [
+            "n",
+            "чөлөөт электроны концентраци",
+            "free-electron density",
+            "м⁻³"
+          ],
+          [
+            "v",
+            "электроны дундаж хурд",
+            "drift speed",
+            "м/с"
+          ]
+        ]
+      },
+      {
+        "id": "kirchhoff",
+        "mn": "Кирхгофын дүрмүүд",
+        "en": "Kirchhoff's rules",
+        "latex": "\\sum I_k = 0, \\quad \\sum \\mathcal{E}_k = \\sum I_k R_k",
+        "vars": [
+          [
+            "I_k",
+            "зангилаанд орох ба гарах гүйдлүүд",
+            "currents into and out of a junction",
+            "А"
+          ],
+          [
+            "\\mathcal{E}_k",
+            "хүрээн дэх ЦХХ-ууд",
+            "emfs around a loop",
+            "В"
+          ],
+          [
+            "R_k",
+            "хүрээн дэх эсэргүүцлүүд",
+            "resistances around a loop",
+            "Ом"
+          ]
+        ]
+      },
+      {
+        "id": "electrolysis",
+        "mn": "Фарадейн электролизын хууль",
+        "en": "Faraday's law of electrolysis",
+        "latex": "m = k I t = \\frac{M}{F z} I t",
+        "vars": [
+          [
+            "m",
+            "ялгарсан бодисын масс",
+            "mass deposited",
+            "кг"
+          ],
+          [
+            "k",
+            "электрохимийн эквивалент",
+            "electrochemical equivalent",
+            "кг/Кл"
+          ],
+          [
+            "I",
+            "гүйдлийн хүч",
+            "current",
+            "А"
+          ],
+          [
+            "t",
+            "хугацаа",
+            "time",
+            "с"
+          ],
+          [
+            "M",
+            "молийн масс",
+            "molar mass",
+            "кг/моль"
+          ],
+          [
+            "F",
+            "Фарадейн тогтмол (96 485 Кл/моль)",
+            "Faraday constant (96 485 C/mol)",
+            "Кл/моль"
+          ],
+          [
+            "z",
+            "ионы валент",
+            "valence of the ion",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "wire-field",
+        "mn": "Шулуун гүйдлийн соронзон индукц",
+        "en": "Magnetic field of a straight wire",
+        "latex": "B = \\frac{\\mu_0 I}{2 \\pi r}",
+        "vars": [
+          [
+            "B",
+            "соронзон индукц",
+            "magnetic field",
+            "Тл"
+          ],
+          [
+            "\\mu_0",
+            "соронзон тогтмол (4π·10⁻⁷ Гн/м)",
+            "magnetic constant (4π×10⁻⁷ H/m)",
+            "Гн/м"
+          ],
+          [
+            "I",
+            "гүйдлийн хүч",
+            "current",
+            "А"
+          ],
+          [
+            "r",
+            "утаснаас хүртэлх зай",
+            "distance from the wire",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "loop-field",
+        "mn": "Дугуй гүйдлийн төв дэх соронзон индукц",
+        "en": "Magnetic field at the centre of a loop",
+        "latex": "B = \\frac{\\mu_0 I}{2 R}",
+        "vars": [
+          [
+            "B",
+            "соронзон индукц",
+            "magnetic field",
+            "Тл"
+          ],
+          [
+            "I",
+            "гүйдлийн хүч",
+            "current",
+            "А"
+          ],
+          [
+            "R",
+            "цагирагийн радиус",
+            "radius of the loop",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "solenoid",
+        "mn": "Соленоидын соронзон индукц",
+        "en": "Magnetic field inside a solenoid",
+        "latex": "B = \\mu_0 \\frac{N}{l} I",
+        "vars": [
+          [
+            "B",
+            "соронзон индукц",
+            "magnetic field",
+            "Тл"
+          ],
+          [
+            "N",
+            "ороодсын тоо",
+            "number of turns",
+            ""
+          ],
+          [
+            "l",
+            "соленоидын урт",
+            "length of the solenoid",
+            "м"
+          ],
+          [
+            "I",
+            "гүйдлийн хүч",
+            "current",
+            "А"
+          ]
+        ]
+      },
+      {
+        "id": "charge-in-field",
+        "mn": "Соронзон орон дахь цэнэгт бөөмийн радиус ба үе",
+        "en": "Radius and period of a charge in a magnetic field",
+        "latex": "r = \\frac{m v}{|q| B}, \\quad T = \\frac{2 \\pi m}{|q| B}",
+        "vars": [
+          [
+            "r",
+            "тойргийн радиус",
+            "radius of the circle",
+            "м"
+          ],
+          [
+            "T",
+            "эргэх үе",
+            "period",
+            "с"
+          ],
+          [
+            "m",
+            "бөөмийн масс",
+            "mass of the particle",
+            "кг"
+          ],
+          [
+            "v",
+            "хурд",
+            "speed",
+            "м/с"
+          ],
+          [
+            "q",
+            "цэнэг",
+            "charge",
+            "Кл"
+          ],
+          [
+            "B",
+            "соронзон индукц",
+            "magnetic field",
+            "Тл"
+          ]
+        ]
+      },
+      {
+        "id": "self-induction",
+        "mn": "Өөрийн индукцийн ЦХХ",
+        "en": "Self-induced emf",
+        "latex": "\\mathcal{E}_s = -L \\frac{\\Delta I}{\\Delta t}",
+        "vars": [
+          [
+            "\\mathcal{E}_s",
+            "өөрийн индукцийн ЦХХ",
+            "self-induced emf",
+            "В"
+          ],
+          [
+            "L",
+            "индукцлэл",
+            "inductance",
+            "Гн"
+          ],
+          [
+            "\\Delta I",
+            "гүйдлийн өөрчлөлт",
+            "change in current",
+            "А"
+          ],
+          [
+            "\\Delta t",
+            "хугацаа",
+            "time",
+            "с"
+          ]
+        ]
+      },
+      {
+        "id": "inductance",
+        "mn": "Индукцлэл ба соронзон урсгал",
+        "en": "Inductance and magnetic flux",
+        "latex": "\\Phi = L I",
+        "vars": [
+          [
+            "\\Phi",
+            "соронзон урсгал",
+            "magnetic flux",
+            "Вб"
+          ],
+          [
+            "L",
+            "индукцлэл",
+            "inductance",
+            "Гн"
+          ],
+          [
+            "I",
+            "гүйдлийн хүч",
+            "current",
+            "А"
+          ]
+        ]
+      },
+      {
+        "id": "inductor-energy",
+        "mn": "Соронзон орны энерги",
+        "en": "Energy stored in an inductor",
+        "latex": "W = \\frac{L I^2}{2}",
+        "vars": [
+          [
+            "W",
+            "энерги",
+            "energy",
+            "Ж"
+          ],
+          [
+            "L",
+            "индукцлэл",
+            "inductance",
+            "Гн"
+          ],
+          [
+            "I",
+            "гүйдлийн хүч",
+            "current",
+            "А"
+          ]
+        ]
+      },
+      {
+        "id": "motional-emf",
+        "mn": "Хөдөлж буй дамжуулагч дахь индукцийн ЦХХ",
+        "en": "Motional emf",
+        "latex": "\\mathcal{E} = B l v \\sin\\alpha",
+        "vars": [
+          [
+            "\\mathcal{E}",
+            "индукцийн ЦХХ",
+            "induced emf",
+            "В"
+          ],
+          [
+            "B",
+            "соронзон индукц",
+            "magnetic field",
+            "Тл"
+          ],
+          [
+            "l",
+            "дамжуулагчийн урт",
+            "length of the conductor",
+            "м"
+          ],
+          [
+            "v",
+            "хурд",
+            "speed",
+            "м/с"
+          ],
+          [
+            "\\alpha",
+            "v ба B хоорондох өнцөг",
+            "angle between v and B",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "coil-emf",
+        "mn": "Ороомгийн индукцийн ЦХХ",
+        "en": "Induced emf in a coil",
+        "latex": "\\mathcal{E} = -N \\frac{\\Delta \\Phi}{\\Delta t}",
+        "vars": [
+          [
+            "\\mathcal{E}",
+            "индукцийн ЦХХ",
+            "induced emf",
+            "В"
+          ],
+          [
+            "N",
+            "ороодсын тоо",
+            "number of turns",
+            ""
+          ],
+          [
+            "\\Delta\\Phi",
+            "соронзон урсгалын өөрчлөлт",
+            "change in magnetic flux",
+            "Вб"
+          ],
+          [
+            "\\Delta t",
+            "хугацаа",
+            "time",
+            "с"
+          ]
+        ]
+      },
+      {
+        "id": "alternating-current",
+        "mn": "Хувьсах гүйдэл",
+        "en": "Alternating current",
+        "latex": "i = I_m \\sin(\\omega t), \\quad u = U_m \\sin(\\omega t + \\varphi)",
+        "vars": [
+          [
+            "i, u",
+            "агшин зуурын гүйдэл ба хүчдэл",
+            "instantaneous current and voltage",
+            "А, В"
+          ],
+          [
+            "I_m, U_m",
+            "далайц утга",
+            "amplitude (peak) values",
+            "А, В"
+          ],
+          [
+            "\\omega",
+            "цикл давтамж",
+            "angular frequency",
+            "рад/с"
+          ],
+          [
+            "\\varphi",
+            "фазын шилжилт",
+            "phase shift",
+            "рад"
+          ]
+        ]
+      },
+      {
+        "id": "rms-values",
+        "mn": "Хувьсах гүйдлийн үйлчлэх утга",
+        "en": "RMS (effective) values",
+        "latex": "I = \\frac{I_m}{\\sqrt{2}}, \\quad U = \\frac{U_m}{\\sqrt{2}}",
+        "vars": [
+          [
+            "I, U",
+            "үйлчлэх утга",
+            "rms values",
+            "А, В"
+          ],
+          [
+            "I_m, U_m",
+            "далайц утга",
+            "peak values",
+            "А, В"
+          ]
+        ]
+      },
+      {
+        "id": "reactance",
+        "mn": "Индукцийн ба багтаамжийн эсэргүүцэл",
+        "en": "Inductive and capacitive reactance",
+        "latex": "X_L = \\omega L, \\quad X_C = \\frac{1}{\\omega C}",
+        "vars": [
+          [
+            "X_L",
+            "индукцийн эсэргүүцэл",
+            "inductive reactance",
+            "Ом"
+          ],
+          [
+            "X_C",
+            "багтаамжийн эсэргүүцэл",
+            "capacitive reactance",
+            "Ом"
+          ],
+          [
+            "\\omega",
+            "цикл давтамж",
+            "angular frequency",
+            "рад/с"
+          ],
+          [
+            "L",
+            "индукцлэл",
+            "inductance",
+            "Гн"
+          ],
+          [
+            "C",
+            "багтаамж",
+            "capacitance",
+            "Ф"
+          ]
+        ]
+      },
+      {
+        "id": "transformer",
+        "mn": "Трансформаторын хувиргалтын коэффициент",
+        "en": "Transformer ratio",
+        "latex": "\\frac{U_1}{U_2} = \\frac{N_1}{N_2} = \\frac{I_2}{I_1}",
+        "vars": [
+          [
+            "U_1, U_2",
+            "анхдагч ба хоёрдогч хүчдэл",
+            "primary and secondary voltage",
+            "В"
+          ],
+          [
+            "N_1, N_2",
+            "ороодсын тоо",
+            "number of turns",
+            ""
+          ],
+          [
+            "I_1, I_2",
+            "анхдагч ба хоёрдогч гүйдэл",
+            "primary and secondary current",
+            "А"
+          ]
+        ]
+      },
+      {
+        "id": "ac-power",
+        "mn": "Хувьсах гүйдлийн чадал",
+        "en": "Power in an AC circuit",
+        "latex": "P = U I \\cos\\varphi",
+        "vars": [
+          [
+            "P",
+            "идэвхтэй чадал",
+            "active power",
+            "Вт"
+          ],
+          [
+            "U, I",
+            "үйлчлэх хүчдэл ба гүйдэл",
+            "rms voltage and current",
+            "В, А"
+          ],
+          [
+            "\\cos\\varphi",
+            "чадлын коэффициент",
+            "power factor",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "em-wave-speed",
+        "mn": "Цахилгаан соронзон долгионы хурд",
+        "en": "Speed of electromagnetic waves",
+        "latex": "c = \\frac{1}{\\sqrt{\\varepsilon_0 \\mu_0}}",
+        "vars": [
+          [
+            "c",
+            "гэрлийн хурд",
+            "speed of light",
+            "м/с"
+          ],
+          [
+            "\\varepsilon_0",
+            "цахилгаан тогтмол",
+            "electric constant",
+            "Ф/м"
+          ],
+          [
+            "\\mu_0",
+            "соронзон тогтмол",
+            "magnetic constant",
+            "Гн/м"
+          ]
+        ]
+      },
+      {
+        "id": "gauss",
+        "mn": "Гауссын теорем",
+        "en": "Gauss's law",
+        "latex": "\\oint \\vec{E} \\cdot d\\vec{S} = \\frac{q}{\\varepsilon_0}",
+        "vars": [
+          [
+            "\\vec{E}",
+            "цахилгаан орны хүчлэг",
+            "electric field",
+            "В/м"
+          ],
+          [
+            "d\\vec{S}",
+            "битүү гадаргуугийн элемент",
+            "element of the closed surface",
+            "м²"
+          ],
+          [
+            "q",
+            "гадаргуу доторх цэнэг",
+            "charge enclosed",
+            "Кл"
+          ]
+        ]
+      },
+      {
+        "id": "biot-savart",
+        "mn": "Био–Савар–Лапласын хууль",
+        "en": "Biot–Savart law",
+        "latex": "d\\vec{B} = \\frac{\\mu_0}{4 \\pi} \\frac{I \\, d\\vec{l} \\times \\vec{r}}{r^3}",
+        "vars": [
+          [
+            "d\\vec{B}",
+            "гүйдлийн элементийн үүсгэх соронзон индукц",
+            "field from a current element",
+            "Тл"
+          ],
+          [
+            "I",
+            "гүйдлийн хүч",
+            "current",
+            "А"
+          ],
+          [
+            "d\\vec{l}",
+            "дамжуулагчийн элемент",
+            "element of the wire",
+            "м"
+          ],
+          [
+            "\\vec{r}",
+            "элементээс цэг хүртэлх вектор",
+            "vector from the element to the point",
+            "м"
+          ]
+        ]
+      }
+    ],
+    "optics": [
+      {
+        "id": "reflection",
+        "mn": "Гэрэл ойх хууль",
+        "en": "Law of reflection",
+        "latex": "\\alpha = \\beta",
+        "vars": [
+          [
+            "\\alpha",
+            "тусгалын өнцөг",
+            "angle of incidence",
+            ""
+          ],
+          [
+            "\\beta",
+            "ойлтын өнцөг",
+            "angle of reflection",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "light-wave",
+        "mn": "Гэрлийн хурд, долгионы урт ба давтамж",
+        "en": "Speed, wavelength and frequency of light",
+        "latex": "c = \\lambda \\nu",
+        "vars": [
+          [
+            "c",
+            "гэрлийн хурд",
+            "speed of light",
+            "м/с"
+          ],
+          [
+            "\\lambda",
+            "долгионы урт",
+            "wavelength",
+            "м"
+          ],
+          [
+            "\\nu",
+            "давтамж",
+            "frequency",
+            "Гц"
+          ]
+        ]
+      },
+      {
+        "id": "wavelength-medium",
+        "mn": "Орчин дахь долгионы урт",
+        "en": "Wavelength in a medium",
+        "latex": "\\lambda = \\frac{\\lambda_0}{n}",
+        "vars": [
+          [
+            "\\lambda",
+            "орчин дахь долгионы урт",
+            "wavelength in the medium",
+            "м"
+          ],
+          [
+            "\\lambda_0",
+            "вакуум дахь долгионы урт",
+            "wavelength in vacuum",
+            "м"
+          ],
+          [
+            "n",
+            "хугарлын илтгэгч",
+            "refractive index",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "spherical-mirror",
+        "mn": "Бөмбөлөг толины томьёо",
+        "en": "Spherical mirror equation",
+        "latex": "\\frac{1}{F} = \\frac{1}{d} + \\frac{1}{f}, \\quad F = \\frac{R}{2}",
+        "vars": [
+          [
+            "F",
+            "фокусын зай",
+            "focal length",
+            "м"
+          ],
+          [
+            "d",
+            "биетээс толь хүртэлх зай",
+            "object distance",
+            "м"
+          ],
+          [
+            "f",
+            "толиноос дүрс хүртэлх зай",
+            "image distance",
+            "м"
+          ],
+          [
+            "R",
+            "толины муруйлтын радиус",
+            "radius of curvature",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "lensmaker",
+        "mn": "Линзийн фокусын зай (линз үйлдвэрлэгчийн томьёо)",
+        "en": "Lensmaker's equation",
+        "latex": "\\frac{1}{F} = (n - 1) \\left( \\frac{1}{R_1} + \\frac{1}{R_2} \\right)",
+        "vars": [
+          [
+            "F",
+            "фокусын зай",
+            "focal length",
+            "м"
+          ],
+          [
+            "n",
+            "линзийн материалын хугарлын илтгэгч",
+            "refractive index of the lens",
+            ""
+          ],
+          [
+            "R_1, R_2",
+            "гадаргуунуудын муруйлтын радиус (гүдгэр бол +)",
+            "radii of the surfaces (+ for convex)",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "lenses-in-contact",
+        "mn": "Шүргэлцсэн линзүүдийн оптик хүч",
+        "en": "Optical power of lenses in contact",
+        "latex": "D = D_1 + D_2",
+        "vars": [
+          [
+            "D",
+            "нийт оптик хүч",
+            "total optical power",
+            "дптр"
+          ],
+          [
+            "D_1, D_2",
+            "линз тус бүрийн оптик хүч",
+            "power of each lens",
+            "дптр"
+          ]
+        ]
+      },
+      {
+        "id": "magnifier",
+        "mn": "Томруулдаг шилний өсгөлт",
+        "en": "Magnification of a magnifying glass",
+        "latex": "\\Gamma = \\frac{d_0}{F}",
+        "vars": [
+          [
+            "\\Gamma",
+            "өнцгийн өсгөлт",
+            "angular magnification",
+            ""
+          ],
+          [
+            "d_0",
+            "хамгийн сайн харах зай (≈ 0,25 м)",
+            "near point distance (≈ 0.25 m)",
+            "м"
+          ],
+          [
+            "F",
+            "фокусын зай",
+            "focal length",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "telescope",
+        "mn": "Дурангийн өсгөлт",
+        "en": "Magnification of a telescope",
+        "latex": "\\Gamma = \\frac{F_1}{F_2}",
+        "vars": [
+          [
+            "\\Gamma",
+            "өсгөлт",
+            "magnification",
+            ""
+          ],
+          [
+            "F_1",
+            "объективын фокусын зай",
+            "focal length of the objective",
+            "м"
+          ],
+          [
+            "F_2",
+            "окулярын фокусын зай",
+            "focal length of the eyepiece",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "young",
+        "mn": "Юнгийн туршлага: судлын хоорондох зай",
+        "en": "Young's double slit: fringe spacing",
+        "latex": "\\Delta x = \\frac{L \\lambda}{d}",
+        "vars": [
+          [
+            "\\Delta x",
+            "гэрэлтэй судлын хоорондох зай",
+            "fringe spacing",
+            "м"
+          ],
+          [
+            "L",
+            "ангархайгаас дэлгэц хүртэлх зай",
+            "distance to the screen",
+            "м"
+          ],
+          [
+            "\\lambda",
+            "долгионы урт",
+            "wavelength",
+            "м"
+          ],
+          [
+            "d",
+            "ангархайнуудын хоорондох зай",
+            "slit separation",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "single-slit",
+        "mn": "Нэг ангархайн дифракцын минимум",
+        "en": "Single-slit diffraction minima",
+        "latex": "a \\sin\\varphi = k \\lambda",
+        "vars": [
+          [
+            "a",
+            "ангархайн өргөн",
+            "slit width",
+            "м"
+          ],
+          [
+            "\\varphi",
+            "минимумын чиглэлийн өнцөг",
+            "angle of the dark fringe",
+            ""
+          ],
+          [
+            "k",
+            "эрэмбэ (±1, ±2…)",
+            "order (±1, ±2…)",
+            ""
+          ],
+          [
+            "\\lambda",
+            "долгионы урт",
+            "wavelength",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "brewster",
+        "mn": "Брюстерийн хууль",
+        "en": "Brewster's law",
+        "latex": "\\tan \\alpha_B = \\frac{n_2}{n_1}",
+        "vars": [
+          [
+            "\\alpha_B",
+            "Брюстерийн өнцөг (ойсон гэрэл бүрэн туйлшрах)",
+            "Brewster's angle (reflected light fully polarised)",
+            ""
+          ],
+          [
+            "n_1, n_2",
+            "орчнуудын хугарлын илтгэгч",
+            "refractive indices",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "illuminance",
+        "mn": "Гэрэлтүүлэг",
+        "en": "Illuminance",
+        "latex": "E = \\frac{I \\cos\\alpha}{r^2}",
+        "vars": [
+          [
+            "E",
+            "гэрэлтүүлэг",
+            "illuminance",
+            "лк"
+          ],
+          [
+            "I",
+            "гэрлийн хүч",
+            "luminous intensity",
+            "кд"
+          ],
+          [
+            "\\alpha",
+            "тусгалын өнцөг",
+            "angle of incidence",
+            ""
+          ],
+          [
+            "r",
+            "үүсгүүр хүртэлх зай",
+            "distance from the source",
+            "м"
+          ]
+        ]
+      }
+    ],
+    "relativity": [
+      {
+        "id": "total-energy",
+        "mn": "Харьцангуйн бүтэн энерги",
+        "en": "Relativistic total energy",
+        "latex": "E = \\gamma m c^2",
+        "vars": [
+          [
+            "E",
+            "бүтэн энерги",
+            "total energy",
+            "Ж"
+          ],
+          [
+            "\\gamma",
+            "Лоренцын фактор",
+            "Lorentz factor",
+            ""
+          ],
+          [
+            "m",
+            "масс",
+            "mass",
+            "кг"
+          ],
+          [
+            "c",
+            "гэрлийн хурд",
+            "speed of light",
+            "м/с"
+          ]
+        ]
+      },
+      {
+        "id": "momentum",
+        "mn": "Харьцангуйн импульс",
+        "en": "Relativistic momentum",
+        "latex": "p = \\gamma m v",
+        "vars": [
+          [
+            "p",
+            "импульс",
+            "momentum",
+            "кг·м/с"
+          ],
+          [
+            "\\gamma",
+            "Лоренцын фактор",
+            "Lorentz factor",
+            ""
+          ],
+          [
+            "m",
+            "масс",
+            "mass",
+            "кг"
+          ],
+          [
+            "v",
+            "хурд",
+            "speed",
+            "м/с"
+          ]
+        ]
+      },
+      {
+        "id": "kinetic-energy",
+        "mn": "Харьцангуйн кинетик энерги",
+        "en": "Relativistic kinetic energy",
+        "latex": "E_k = (\\gamma - 1) m c^2",
+        "vars": [
+          [
+            "E_k",
+            "кинетик энерги",
+            "kinetic energy",
+            "Ж"
+          ],
+          [
+            "\\gamma",
+            "Лоренцын фактор",
+            "Lorentz factor",
+            ""
+          ],
+          [
+            "m",
+            "масс",
+            "mass",
+            "кг"
+          ]
+        ]
+      },
+      {
+        "id": "velocity-addition",
+        "mn": "Харьцангуйн хурд нэмэх дүрэм",
+        "en": "Relativistic velocity addition",
+        "latex": "u = \\frac{u' + v}{1 + \\frac{u' v}{c^2}}",
+        "vars": [
+          [
+            "u",
+            "үл хөдлөх системд хэмжсэн хурд",
+            "speed in the fixed frame",
+            "м/с"
+          ],
+          [
+            "u'",
+            "хөдлөх системд хэмжсэн хурд",
+            "speed in the moving frame",
+            "м/с"
+          ],
+          [
+            "v",
+            "системийн хурд",
+            "speed of the moving frame",
+            "м/с"
+          ]
+        ]
+      },
+      {
+        "id": "mass-energy-change",
+        "mn": "Энерги ба массын өөрчлөлт",
+        "en": "Energy and change of mass",
+        "latex": "\\Delta E = \\Delta m \\, c^2",
+        "vars": [
+          [
+            "\\Delta E",
+            "энергийн өөрчлөлт",
+            "change in energy",
+            "Ж"
+          ],
+          [
+            "\\Delta m",
+            "массын өөрчлөлт",
+            "change in mass",
+            "кг"
+          ],
+          [
+            "c",
+            "гэрлийн хурд",
+            "speed of light",
+            "м/с"
+          ]
+        ]
+      },
+      {
+        "id": "doppler",
+        "mn": "Гэрлийн Доплерийн эффект (холдох үед)",
+        "en": "Relativistic Doppler effect (receding source)",
+        "latex": "\\nu = \\nu_0 \\sqrt{\\frac{1 - \\beta}{1 + \\beta}}, \\quad \\beta = \\frac{v}{c}",
+        "vars": [
+          [
+            "\\nu",
+            "ажиглагдах давтамж",
+            "observed frequency",
+            "Гц"
+          ],
+          [
+            "\\nu_0",
+            "үүсгүүрийн давтамж",
+            "emitted frequency",
+            "Гц"
+          ],
+          [
+            "v",
+            "холдох хурд",
+            "speed of recession",
+            "м/с"
+          ]
+        ]
+      }
+    ],
+    "quantum_nuclear": [
+      {
+        "id": "threshold",
+        "mn": "Фотоэффектийн улаан хил",
+        "en": "Threshold of the photoelectric effect",
+        "latex": "\\nu_{\\min} = \\frac{A}{h}, \\quad \\lambda_{\\max} = \\frac{h c}{A}",
+        "vars": [
+          [
+            "\\nu_{\\min}",
+            "хамгийн бага давтамж",
+            "threshold frequency",
+            "Гц"
+          ],
+          [
+            "\\lambda_{\\max}",
+            "хамгийн их долгионы урт",
+            "threshold wavelength",
+            "м"
+          ],
+          [
+            "A",
+            "гаралтын ажил",
+            "work function",
+            "Ж"
+          ],
+          [
+            "h",
+            "Планкийн тогтмол",
+            "Planck constant",
+            "Ж·с"
+          ]
+        ]
+      },
+      {
+        "id": "stopping-voltage",
+        "mn": "Зогсоох хүчдэл",
+        "en": "Stopping voltage",
+        "latex": "e U_s = \\frac{m v_{\\max}^2}{2}",
+        "vars": [
+          [
+            "e",
+            "электроны цэнэг",
+            "electron charge",
+            "Кл"
+          ],
+          [
+            "U_s",
+            "зогсоох хүчдэл",
+            "stopping voltage",
+            "В"
+          ],
+          [
+            "m",
+            "электроны масс",
+            "electron mass",
+            "кг"
+          ],
+          [
+            "v_{\\max}",
+            "фотоэлектроны хамгийн их хурд",
+            "maximum speed of photoelectrons",
+            "м/с"
+          ]
+        ]
+      },
+      {
+        "id": "bohr-radius",
+        "mn": "Устөрөгчийн атомын тойргийн радиус",
+        "en": "Radius of hydrogen orbits (Bohr)",
+        "latex": "r_n = n^2 r_1",
+        "vars": [
+          [
+            "r_n",
+            "n-р тойргийн радиус",
+            "radius of the n-th orbit",
+            "м"
+          ],
+          [
+            "r_1",
+            "Борын радиус (≈ 0,53·10⁻¹⁰ м)",
+            "Bohr radius (≈ 0.53×10⁻¹⁰ m)",
+            "м"
+          ],
+          [
+            "n",
+            "үндсэн квант тоо",
+            "principal quantum number",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "rydberg",
+        "mn": "Ридбергийн томьёо",
+        "en": "Rydberg formula",
+        "latex": "\\frac{1}{\\lambda} = R \\left( \\frac{1}{m^2} - \\frac{1}{n^2} \\right)",
+        "vars": [
+          [
+            "\\lambda",
+            "цацаргалтын долгионы урт",
+            "emitted wavelength",
+            "м"
+          ],
+          [
+            "R",
+            "Ридбергийн тогтмол (≈ 1,097·10⁷ м⁻¹)",
+            "Rydberg constant (≈ 1.097×10⁷ m⁻¹)",
+            "м⁻¹"
+          ],
+          [
+            "m, n",
+            "түвшнүүдийн дугаар (n > m)",
+            "level numbers (n > m)",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "mass-number",
+        "mn": "Цөмийн массын тоо",
+        "en": "Mass number",
+        "latex": "A = Z + N",
+        "vars": [
+          [
+            "A",
+            "массын тоо",
+            "mass number",
+            ""
+          ],
+          [
+            "Z",
+            "протоны тоо",
+            "number of protons",
+            ""
+          ],
+          [
+            "N",
+            "нейтроны тоо",
+            "number of neutrons",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "activity",
+        "mn": "Цацраг идэвхт байдал (идэвх)",
+        "en": "Activity",
+        "latex": "A = \\lambda N, \\quad \\lambda = \\frac{\\ln 2}{T}",
+        "vars": [
+          [
+            "A",
+            "идэвх",
+            "activity",
+            "Бк"
+          ],
+          [
+            "\\lambda",
+            "задралын тогтмол",
+            "decay constant",
+            "с⁻¹"
+          ],
+          [
+            "N",
+            "задраагүй цөмийн тоо",
+            "number of undecayed nuclei",
+            ""
+          ],
+          [
+            "T",
+            "хагас задралын үе",
+            "half-life",
+            "с"
+          ]
+        ]
+      },
+      {
+        "id": "decay-exponential",
+        "mn": "Задралын хууль (экспонент хэлбэр)",
+        "en": "Decay law (exponential form)",
+        "latex": "N = N_0 e^{-\\lambda t}",
+        "vars": [
+          [
+            "N",
+            "үлдсэн цөмийн тоо",
+            "remaining nuclei",
+            ""
+          ],
+          [
+            "N_0",
+            "анхны цөмийн тоо",
+            "initial nuclei",
+            ""
+          ],
+          [
+            "\\lambda",
+            "задралын тогтмол",
+            "decay constant",
+            "с⁻¹"
+          ],
+          [
+            "t",
+            "хугацаа",
+            "time",
+            "с"
+          ]
+        ]
+      },
+      {
+        "id": "compton",
+        "mn": "Комптоны эффект",
+        "en": "Compton scattering",
+        "latex": "\\Delta \\lambda = \\frac{h}{m_e c} (1 - \\cos\\theta)",
+        "vars": [
+          [
+            "\\Delta\\lambda",
+            "долгионы уртын өөрчлөлт",
+            "change in wavelength",
+            "м"
+          ],
+          [
+            "m_e",
+            "электроны масс",
+            "electron mass",
+            "кг"
+          ],
+          [
+            "\\theta",
+            "сарнилын өнцөг",
+            "scattering angle",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "energy-time-uncertainty",
+        "mn": "Энерги–хугацааны тодорхойгүйн хамаарал",
+        "en": "Energy–time uncertainty",
+        "latex": "\\Delta E \\cdot \\Delta t \\ge \\frac{\\hbar}{2}",
+        "vars": [
+          [
+            "\\Delta E",
+            "энергийн тодорхойгүй байдал",
+            "uncertainty in energy",
+            "Ж"
+          ],
+          [
+            "\\Delta t",
+            "хугацааны тодорхойгүй байдал",
+            "uncertainty in time",
+            "с"
+          ],
+          [
+            "\\hbar",
+            "Планкийн багасгасан тогтмол (h / 2π)",
+            "reduced Planck constant (h / 2π)",
+            "Ж·с"
+          ]
+        ]
+      },
+      {
+        "id": "reaction-energy",
+        "mn": "Цөмийн урвалын энергийн гарц",
+        "en": "Energy released in a nuclear reaction",
+        "latex": "Q = (m_1 - m_2) c^2",
+        "vars": [
+          [
+            "Q",
+            "урвалын энерги",
+            "reaction energy",
+            "Ж"
+          ],
+          [
+            "m_1",
+            "урвалын өмнөх бөөмсийн нийт масс",
+            "total mass before the reaction",
+            "кг"
+          ],
+          [
+            "m_2",
+            "урвалын дараах бөөмсийн нийт масс",
+            "total mass after the reaction",
+            "кг"
+          ]
+        ]
+      },
+      {
+        "id": "absorbed-dose",
+        "mn": "Шингээсэн цацрагийн тун",
+        "en": "Absorbed dose",
+        "latex": "D = \\frac{E}{m}",
+        "vars": [
+          [
+            "D",
+            "шингээсэн тун",
+            "absorbed dose",
+            "Гр"
+          ],
+          [
+            "E",
+            "шингэсэн энерги",
+            "energy absorbed",
+            "Ж"
+          ],
+          [
+            "m",
+            "биеийн масс",
+            "mass",
+            "кг"
+          ]
+        ]
+      },
+      {
+        "id": "equivalent-dose",
+        "mn": "Эквивалент тун",
+        "en": "Equivalent dose",
+        "latex": "H = w_R D",
+        "vars": [
+          [
+            "H",
+            "эквивалент тун",
+            "equivalent dose",
+            "Зв"
+          ],
+          [
+            "w_R",
+            "цацрагийн жингийн коэффициент",
+            "radiation weighting factor",
+            ""
+          ],
+          [
+            "D",
+            "шингээсэн тун",
+            "absorbed dose",
+            "Гр"
+          ]
+        ]
+      },
+      {
+        "id": "particle-in-box",
+        "mn": "Хайрцаг дахь бөөмийн энергийн түвшин",
+        "en": "Energy levels of a particle in a box",
+        "latex": "E_n = \\frac{n^2 h^2}{8 m L^2}",
+        "vars": [
+          [
+            "E_n",
+            "n-р түвшний энерги",
+            "energy of level n",
+            "Ж"
+          ],
+          [
+            "n",
+            "квант тоо (1, 2, 3…)",
+            "quantum number (1, 2, 3…)",
+            ""
+          ],
+          [
+            "m",
+            "бөөмийн масс",
+            "mass of the particle",
+            "кг"
+          ],
+          [
+            "L",
+            "хайрцгийн урт",
+            "width of the box",
+            "м"
+          ]
+        ]
+      }
+    ],
+    "astrophysics": [
+      {
+        "id": "hubble-time",
+        "mn": "Орчлон ертөнцийн нас (ойролцоо)",
+        "en": "Age of the universe (estimate)",
+        "latex": "t \\approx \\frac{1}{H_0}",
+        "vars": [
+          [
+            "t",
+            "орчлон ертөнцийн нас",
+            "age of the universe",
+            "с"
+          ],
+          [
+            "H_0",
+            "Хабблийн тогтмол",
+            "Hubble constant",
+            "с⁻¹"
+          ]
+        ]
+      },
+      {
+        "id": "flux",
+        "mn": "Одноос ирэх гэрлийн урсгалын нягт",
+        "en": "Flux received from a star",
+        "latex": "F = \\frac{L}{4 \\pi d^2}",
+        "vars": [
+          [
+            "F",
+            "урсгалын нягт",
+            "flux",
+            "Вт/м²"
+          ],
+          [
+            "L",
+            "одны гэрэлтэлт",
+            "luminosity",
+            "Вт"
+          ],
+          [
+            "d",
+            "од хүртэлх зай",
+            "distance to the star",
+            "м"
+          ]
+        ]
+      },
+      {
+        "id": "parallax",
+        "mn": "Параллаксаар зай тодорхойлох",
+        "en": "Distance from parallax",
+        "latex": "d = \\frac{1}{p}",
+        "vars": [
+          [
+            "d",
+            "од хүртэлх зай",
+            "distance to the star",
+            "пк"
+          ],
+          [
+            "p",
+            "жилийн параллакс (нумын секундээр)",
+            "annual parallax (in arcseconds)",
+            ""
+          ]
+        ]
+      },
+      {
+        "id": "magnitude",
+        "mn": "Одны оддын хэмжигдэхүүн (Погсоны томьёо)",
+        "en": "Apparent magnitude (Pogson's formula)",
+        "latex": "m_1 - m_2 = -2{,}5 \\lg \\frac{F_1}{F_2}",
+        "vars": [
+          [
+            "m_1, m_2",
+            "харагдах оддын хэмжигдэхүүн",
+            "apparent magnitudes",
+            ""
+          ],
+          [
+            "F_1, F_2",
+            "гэрлийн урсгал",
+            "fluxes",
+            "Вт/м²"
+          ]
+        ],
+        "latexEn": "m_1 - m_2 = -2.5 \\log_{10} \\frac{F_1}{F_2}"
+      },
+      {
+        "id": "distance-modulus",
+        "mn": "Зайн модуль",
+        "en": "Distance modulus",
+        "latex": "m - M = 5 \\lg \\frac{d}{10\\ \\text{пк}}",
+        "vars": [
+          [
+            "m",
+            "харагдах оддын хэмжигдэхүүн",
+            "apparent magnitude",
+            ""
+          ],
+          [
+            "M",
+            "үнэмлэхүй оддын хэмжигдэхүүн",
+            "absolute magnitude",
+            ""
+          ],
+          [
+            "d",
+            "од хүртэлх зай",
+            "distance",
+            "пк"
+          ]
+        ],
+        "latexEn": "m - M = 5 \\log_{10} \\frac{d}{10\\ \\text{pc}}"
+      },
+      {
+        "id": "redshift",
+        "mn": "Улаан шилжилт",
+        "en": "Redshift",
+        "latex": "z = \\frac{\\Delta \\lambda}{\\lambda_0} \\approx \\frac{v}{c}",
+        "vars": [
+          [
+            "z",
+            "улаан шилжилт",
+            "redshift",
+            ""
+          ],
+          [
+            "\\Delta\\lambda",
+            "долгионы уртын өөрчлөлт",
+            "change in wavelength",
+            "м"
+          ],
+          [
+            "\\lambda_0",
+            "цацруулсан долгионы урт",
+            "emitted wavelength",
+            "м"
+          ],
+          [
+            "v",
+            "холдох хурд (v ≪ c)",
+            "recession speed (v ≪ c)",
+            "м/с"
+          ]
+        ]
+      },
+      {
+        "id": "mass-luminosity",
+        "mn": "Масс–гэрэлтэлтийн хамаарал",
+        "en": "Mass–luminosity relation",
+        "latex": "\\frac{L}{L_\\odot} \\approx \\left( \\frac{M}{M_\\odot} \\right)^{3{,}5}",
+        "vars": [
+          [
+            "L",
+            "одны гэрэлтэлт",
+            "luminosity of the star",
+            "Вт"
+          ],
+          [
+            "L_\\odot",
+            "Нарны гэрэлтэлт",
+            "luminosity of the Sun",
+            "Вт"
+          ],
+          [
+            "M",
+            "одны масс",
+            "mass of the star",
+            "кг"
+          ],
+          [
+            "M_\\odot",
+            "Нарны масс",
+            "mass of the Sun",
+            "кг"
+          ]
+        ],
+        "latexEn": "\\frac{L}{L_\\odot} \\approx \\left( \\frac{M}{M_\\odot} \\right)^{3.5}"
+      },
+      {
+        "id": "critical-density",
+        "mn": "Орчлон ертөнцийн кризисийн нягт",
+        "en": "Critical density of the universe",
+        "latex": "\\rho_c = \\frac{3 H_0^2}{8 \\pi G}",
+        "vars": [
+          [
+            "\\rho_c",
+            "кризисийн нягт",
+            "critical density",
+            "кг/м³"
+          ],
+          [
+            "H_0",
+            "Хабблийн тогтмол",
+            "Hubble constant",
+            "с⁻¹"
+          ],
+          [
+            "G",
+            "гравитацийн тогтмол",
+            "gravitational constant",
+            "Н·м²/кг²"
+          ]
+        ]
+      }
+    ]
+  }
+}

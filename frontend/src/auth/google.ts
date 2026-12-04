@@ -76,3 +76,39 @@ export function profileFromCredential(
   }
   return { profile, expiresAt: c.exp * 1000 }
 }
+
+/**
+ * Get a fresh ID token for an already signed-in student without the sign-in screen
+ * (Google auto-select / One Tap). Resolves null if Google can't do it silently in time.
+ */
+export async function silentIdToken(clientId: string, timeoutMs = 6000): Promise<string | null> {
+  try {
+    await loadGoogleIdentity()
+  } catch {
+    return null
+  }
+  const id = window.google?.accounts.id
+  if (!id) return null
+  return new Promise((resolve) => {
+    let done = false
+    const finish = (v: string | null) => {
+      if (done) return
+      done = true
+      clearTimeout(timer)
+      resolve(v)
+    }
+    const timer = setTimeout(() => finish(null), timeoutMs)
+    id.initialize({
+      client_id: clientId,
+      auto_select: true,
+      use_fedcm_for_prompt: true,
+      cancel_on_tap_outside: true,
+      callback: ({ credential }) => finish(credential),
+    })
+    try {
+      id.prompt()
+    } catch {
+      finish(null)
+    }
+  })
+}

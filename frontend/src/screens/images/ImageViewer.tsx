@@ -6,6 +6,7 @@ import { ChevronIcon, TeacherIcon } from '../../components/icons'
 import { ZoomableImage, type ZoomHandle } from '../../components/ZoomableImage'
 import type { ImageItem } from '../../content/types'
 import { downloadImage } from '../../lib/download'
+import { recordLastOpened } from '../../lib/progressSync'
 import { teacherState } from '../../teacher/launch'
 import { useLocalized } from '../../lib/useLocalized'
 
@@ -57,12 +58,17 @@ export function ImageViewer({ items, basePath }: Props) {
     return () => window.removeEventListener('keydown', onKey)
   })
 
+  const itemId = item?.id
+  useEffect(() => {
+    if (itemId) recordLastOpened('image', itemId)
+  }, [itemId])
+
   if (!item) {
     return (
       <div
         role="dialog"
         aria-modal="true"
-        className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-4 bg-white p-6"
+        className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-4 bg-surface p-6"
       >
         <p className="text-lg">{t('images.notFound')}</p>
         <Button variant="secondary" onClick={close}>
@@ -160,7 +166,7 @@ export function ImageViewer({ items, basePath }: Props) {
       </div>
 
       {/* Info panel */}
-      <div className="max-h-[45svh] overflow-y-auto rounded-t-3xl bg-white px-5 pt-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-ink">
+      <div className="max-h-[45svh] overflow-y-auto rounded-t-3xl bg-surface px-5 pt-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] text-ink">
         <div className="mx-auto max-w-2xl">
           <h2 id="viewer-title" className="text-xl font-bold">
             {l(item.title)}

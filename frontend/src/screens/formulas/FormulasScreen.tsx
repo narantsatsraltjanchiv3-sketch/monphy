@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import { ConstantsList } from '../../components/ConstantsList'
 import { FormulaList } from '../../components/FormulaList'
+import { UnitsTable } from '../../components/UnitsTable'
 import { ChevronIcon } from '../../components/icons'
 import { SearchBox } from '../../components/SearchBox'
 import { getFormulaTopics, searchFormulas } from '../../content/formulaRepo'
@@ -51,7 +53,7 @@ export function FormulasScreen() {
         <>
           <Link
             to="/formulas/favorites"
-            className="flex items-center gap-4 rounded-3xl border border-line bg-white p-4 hover:border-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="flex items-center gap-4 rounded-3xl border border-line bg-surface p-4 hover:border-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <span
               aria-hidden
@@ -77,7 +79,7 @@ export function FormulasScreen() {
                 >
                   <span
                     aria-hidden
-                    className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white font-serif text-xl font-bold text-accent italic shadow-[0_0_0_1px_var(--color-line)]"
+                    className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-surface font-serif text-xl font-bold text-accent italic shadow-[0_0_0_1px_var(--color-line)]"
                   >
                     {topic.icon}
                   </span>
@@ -92,6 +94,9 @@ export function FormulasScreen() {
               </li>
             ))}
           </ul>
+
+          <ConstantsList />
+          <UnitsTable />
         </>
       )}
     </div>

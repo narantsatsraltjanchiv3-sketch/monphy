@@ -21,36 +21,42 @@ test('images home shows 7 grade cards', async () => {
 test('grade → topic → gallery → full-screen viewer', async () => {
   renderApp('/images/7')
   expect(await screen.findByRole('heading', { name: '7-р анги' })).toBeInTheDocument()
-  fireEvent.click(await screen.findByRole('link', { name: /Механик хөдөлгөөн/ }))
+  fireEvent.click(await screen.findByRole('link', { name: /Дуу авиа/ }))
 
-  expect(await screen.findByRole('heading', { name: 'Механик хөдөлгөөн' })).toBeInTheDocument()
-  fireEvent.click(await screen.findByRole('link', { name: 'Хурд' }))
+  expect(await screen.findByRole('heading', { name: 'Дуу авиа' })).toBeInTheDocument()
+  fireEvent.click(await screen.findByRole('link', { name: '3.1 Дуу авиа үүсэх' }))
 
   const dialog = await screen.findByRole('dialog')
-  expect(within(dialog).getByRole('heading', { name: 'Хурд' })).toBeInTheDocument()
-  expect(within(dialog).getByText(/v = s \/ t/)).toBeInTheDocument()
-  expect(within(dialog).getByText('1 / 2')).toBeInTheDocument()
+  expect(within(dialog).getByRole('heading', { name: '3.1 Дуу авиа үүсэх' })).toBeInTheDocument()
+  expect(within(dialog).getByText(/хэлбэлзлээс үүснэ/)).toBeInTheDocument()
+  expect(within(dialog).getByText('1 / 5')).toBeInTheDocument()
+  expect(within(dialog).getByRole('img', { name: '3.1 Дуу авиа үүсэх' })).toHaveAttribute(
+    'src',
+    '/images/7-sound-01.webp',
+  )
   expect(within(dialog).getByRole('button', { name: 'Татаж авах' })).toBeEnabled()
   expect(within(dialog).getByRole('button', { name: /AI багшаас асуух/ })).toBeEnabled()
 })
 
 test('viewer: next/previous, Escape closes', async () => {
-  renderApp('/images/7/motion/7-motion-01')
+  renderApp('/images/7/magnetism/7-magnetism-01')
   const dialog = await screen.findByRole('dialog')
   expect(within(dialog).getByRole('button', { name: 'Өмнөх зураг' })).toBeDisabled()
   fireEvent.click(within(dialog).getByRole('button', { name: 'Дараах зураг' }))
   expect(
-    await within(dialog).findByRole('heading', { name: 'Зам–хугацааны график' }),
+    await within(dialog).findByRole('heading', { name: '2.2 Гүйдлийн соронзон шинж' }),
   ).toBeInTheDocument()
   fireEvent.keyDown(window, { key: 'ArrowLeft' })
-  expect(await within(dialog).findByRole('heading', { name: 'Хурд' })).toBeInTheDocument()
+  expect(
+    await within(dialog).findByRole('heading', { name: '2.1 Соронзны шинж чанар' }),
+  ).toBeInTheDocument()
   fireEvent.keyDown(window, { key: 'Escape' })
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
-  expect(screen.getByRole('heading', { name: 'Механик хөдөлгөөн' })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: 'Соронзон' })).toBeInTheDocument()
 })
 
 test('viewer: zoom buttons change the zoom level', async () => {
-  renderApp('/images/7/motion/7-motion-01')
+  renderApp('/images/7/magnetism/7-magnetism-01')
   const dialog = await screen.findByRole('dialog')
   const area = within(dialog).getByTestId('zoom-area')
   expect(area).toHaveAttribute('data-scale', '1')
@@ -61,16 +67,17 @@ test('viewer: zoom buttons change the zoom level', async () => {
 })
 
 test('topic filter chips switch topics; "all" shows every topic of the grade', async () => {
-  renderApp('/images/9/magnetism')
+  renderApp('/images/9/fields')
   const filter = await screen.findByRole('navigation', { name: 'Сэдвээр шүүх' })
-  expect(within(filter).getByRole('link', { name: 'Соронзон' })).toHaveAttribute(
+  expect(within(filter).getByRole('link', { name: 'Соронзон ба цахилгаан орон' })).toHaveAttribute(
     'aria-current',
     'page',
   )
   fireEvent.click(within(filter).getByRole('link', { name: 'Бүгд' }))
   expect(await screen.findByRole('heading', { name: 'Бүх зураг' })).toBeInTheDocument()
-  expect(await screen.findByRole('link', { name: 'Омын хууль' })).toBeInTheDocument()
-  expect(screen.getByRole('link', { name: 'Соронзон орон' })).toBeInTheDocument()
+  expect(await screen.findByRole('link', { name: '3.1 Цахилгаан хүчдэл' })).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: '2.1 Соронзон орон' })).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: '4.4 Линз' })).toBeInTheDocument()
 })
 
 test('search across all grades, in English too', async () => {
