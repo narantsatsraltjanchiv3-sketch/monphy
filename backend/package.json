@@ -11,7 +11,8 @@
     "tables:local": "tsx scripts/create-local-tables.ts",
     "seed:local": "tsx scripts/seed.ts --target local",
     "seed:aws": "tsx scripts/seed.ts --target aws",
-    "plan": "tsx scripts/set-plan.ts"
+    "plan": "tsx scripts/set-plan.ts",
+    "test:api": "tsx scripts/api-test.ts"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1181.0",
@@ -22,9 +23,11 @@
   },
   "devDependencies": {
     "@types/aws-lambda": "^8.10.164",
+    "@types/newman": "^5.3.6",
     "@types/node": "^26.6.11",
     "aws-sdk-client-mock": "^4.1.0",
     "esbuild": "^0.28.2",
+    "newman": "^6.2.3",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"

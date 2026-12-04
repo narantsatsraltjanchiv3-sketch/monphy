@@ -54,7 +54,7 @@ function firstWithin<T>(p: Promise<T>, ms: number, ctrl: AbortController): Promi
 const shouldFallBack = (e: unknown) =>
   e instanceof FirstTextTimeout || (e instanceof AiError && (e.kind === 'server' || e.kind === 'quota' || e.kind === 'model-unavailable' || e.kind === 'network'))
 
-const defaultDeps: Deps = {
+export const defaultDeps: Deps = {
   verify: (token) => verifyGoogleIdToken(token, env.googleClientId),
   stream: (req, signal) => streamGemini(req, signal),
   now: () => new Date(),

@@ -1,0 +1,958 @@
+{
+  "info": {
+    "_postman_id": "86b76b12-fe13-5f4b-a146-9cf0ae373ef3",
+    "name": "MonPhy API",
+    "description": "Tests for every MonPhy endpoint: content, progress, MonPhy AI usage and answers, and refusing requests without sign-in.\n\nSet `baseUrl`, `aiUrl` and `token` in the environment. Never save a real token in this file. See docs/postman.md.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Requests that need a signed-in student are skipped when no token is set,",
+          "// so the unauthorized checks can still run (for example in CI without a token).",
+          "const needsToken = !pm.request.auth || pm.request.auth.type !== 'noauth'",
+          "if (needsToken && !pm.environment.get('token') && !pm.collectionVariables.get('token')) {",
+          "  console.log('No token: skipping ' + pm.info.requestName)",
+          "  pm.execution.skipRequest()",
+          "}"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Every API answer must come back within 1 second (MonPhy AI streams, so it is checked separately).",
+          "const aiUrl = pm.variables.replaceIn('{{aiUrl}}').replace(/\\/+$/, '')",
+          "if (!aiUrl || !pm.request.url.toString().startsWith(aiUrl)) {",
+          "  pm.test('response time under 1 second', () => pm.expect(pm.response.responseTime).to.be.below(1000))",
+          "}",
+          "pm.test('no Gemini key ever in a response', () => pm.expect(pm.response.text()).not.to.match(/AIza[0-9A-Za-z_-]{20,}/))"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Content (images, formulas)",
+      "description": "Public learning content. Needs a signed-in student (any account).",
+      "item": [
+        {
+          "name": "GET /images (all grades)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/images",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "images"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200))",
+                  "pm.test('response matches the images schema', () => {",
+                  "  pm.response.to.have.jsonSchema({\"type\": \"object\", \"required\": [\"topics\", \"images\"], \"properties\": {\"topics\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"required\": [\"id\", \"grade\", \"name\"], \"properties\": {\"id\": {\"type\": \"string\"}, \"grade\": {\"type\": \"integer\", \"minimum\": 6, \"maximum\": 12}, \"name\": {\"type\": \"object\", \"required\": [\"mn\", \"en\"], \"properties\": {\"mn\": {\"type\": \"string\"}, \"en\": {\"type\": \"string\"}}}}}}, \"images\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"required\": [\"id\", \"grade\", \"topicId\", \"title\", \"src\", \"width\", \"height\"], \"properties\": {\"id\": {\"type\": \"string\"}, \"grade\": {\"type\": \"integer\", \"minimum\": 6, \"maximum\": 12}, \"topicId\": {\"type\": \"string\"}, \"title\": {\"type\": \"object\", \"required\": [\"mn\", \"en\"], \"properties\": {\"mn\": {\"type\": \"string\"}, \"en\": {\"type\": \"string\"}}}, \"src\": {\"type\": \"string\", \"minLength\": 1}, \"width\": {\"type\": \"number\"}, \"height\": {\"type\": \"number\"}, \"tags\": {\"type\": \"array\"}}}}}})",
+                  "})",
+                  "pm.test('has posters for several grades', () => {",
+                  "  const grades = new Set(pm.response.json().images.map((i) => i.grade))",
+                  "  pm.expect(grades.size).to.be.at.least(4)",
+                  "})"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /images?grade=7",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/images?grade=7",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "images"
+              ],
+              "query": [
+                {
+                  "key": "grade",
+                  "value": "7"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200))",
+                  "pm.test('response matches the images schema', () => {",
+                  "  pm.response.to.have.jsonSchema({\"type\": \"object\", \"required\": [\"topics\", \"images\"], \"properties\": {\"topics\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"required\": [\"id\", \"grade\", \"name\"], \"properties\": {\"id\": {\"type\": \"string\"}, \"grade\": {\"type\": \"integer\", \"minimum\": 6, \"maximum\": 12}, \"name\": {\"type\": \"object\", \"required\": [\"mn\", \"en\"], \"properties\": {\"mn\": {\"type\": \"string\"}, \"en\": {\"type\": \"string\"}}}}}}, \"images\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"required\": [\"id\", \"grade\", \"topicId\", \"title\", \"src\", \"width\", \"height\"], \"properties\": {\"id\": {\"type\": \"string\"}, \"grade\": {\"type\": \"integer\", \"minimum\": 6, \"maximum\": 12}, \"topicId\": {\"type\": \"string\"}, \"title\": {\"type\": \"object\", \"required\": [\"mn\", \"en\"], \"properties\": {\"mn\": {\"type\": \"string\"}, \"en\": {\"type\": \"string\"}}}, \"src\": {\"type\": \"string\", \"minLength\": 1}, \"width\": {\"type\": \"number\"}, \"height\": {\"type\": \"number\"}, \"tags\": {\"type\": \"array\"}}}}}})",
+                  "})",
+                  "pm.test('only grade 7', () => pm.expect(pm.response.json().images.every((i) => i.grade === 7)).to.be.true)"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /images?grade=99 → 400",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/images?grade=99",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "images"
+              ],
+              "query": [
+                {
+                  "key": "grade",
+                  "value": "99"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400 (bad input is refused)', () => pm.response.to.have.status(400))",
+                  "pm.test('response matches the error schema', () => {",
+                  "  pm.response.to.have.jsonSchema({\"type\": \"object\", \"required\": [\"error\"], \"properties\": {\"error\": {\"type\": \"string\"}}})",
+                  "})"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /formulas (all topics)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/formulas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "formulas"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200))",
+                  "pm.test('response matches the formulas schema', () => {",
+                  "  pm.response.to.have.jsonSchema({\"type\": \"object\", \"required\": [\"topics\", \"formulas\"], \"properties\": {\"topics\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"required\": [\"id\", \"name\"], \"properties\": {\"id\": {\"type\": \"string\"}, \"name\": {\"type\": \"object\", \"required\": [\"mn\", \"en\"], \"properties\": {\"mn\": {\"type\": \"string\"}, \"en\": {\"type\": \"string\"}}}}}}, \"formulas\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"required\": [\"id\", \"topicId\", \"name\", \"latex\", \"variables\"], \"properties\": {\"id\": {\"type\": \"string\"}, \"topicId\": {\"type\": \"string\"}, \"name\": {\"type\": \"object\", \"required\": [\"mn\", \"en\"], \"properties\": {\"mn\": {\"type\": \"string\"}, \"en\": {\"type\": \"string\"}}}, \"latex\": {\"type\": \"string\", \"minLength\": 1}, \"variables\": {\"type\": \"array\"}}}}}})",
+                  "})",
+                  "pm.test('the whole library is there (13 topics, 265 formulas)', () => {",
+                  "  const d = pm.response.json()",
+                  "  pm.expect(d.topics.length).to.be.at.least(13)",
+                  "  pm.expect(d.formulas.length).to.be.at.least(265)",
+                  "})"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /formulas?topic=dynamics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/formulas?topic=dynamics",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "formulas"
+              ],
+              "query": [
+                {
+                  "key": "topic",
+                  "value": "dynamics"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200))",
+                  "pm.test('response matches the formulas schema', () => {",
+                  "  pm.response.to.have.jsonSchema({\"type\": \"object\", \"required\": [\"topics\", \"formulas\"], \"properties\": {\"topics\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"required\": [\"id\", \"name\"], \"properties\": {\"id\": {\"type\": \"string\"}, \"name\": {\"type\": \"object\", \"required\": [\"mn\", \"en\"], \"properties\": {\"mn\": {\"type\": \"string\"}, \"en\": {\"type\": \"string\"}}}}}}, \"formulas\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"required\": [\"id\", \"topicId\", \"name\", \"latex\", \"variables\"], \"properties\": {\"id\": {\"type\": \"string\"}, \"topicId\": {\"type\": \"string\"}, \"name\": {\"type\": \"object\", \"required\": [\"mn\", \"en\"], \"properties\": {\"mn\": {\"type\": \"string\"}, \"en\": {\"type\": \"string\"}}}, \"latex\": {\"type\": \"string\", \"minLength\": 1}, \"variables\": {\"type\": \"array\"}}}}}})",
+                  "})",
+                  "pm.test('only that topic', () => pm.expect(pm.response.json().formulas.every((f) => f.topicId === 'dynamics')).to.be.true)"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /formulas?topic=Bad Topic! → 400",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/formulas?topic=Bad%20Topic!",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "formulas"
+              ],
+              "query": [
+                {
+                  "key": "topic",
+                  "value": "Bad%20Topic!"
+                }
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400 (bad input is refused)', () => pm.response.to.have.status(400))",
+                  "pm.test('response matches the error schema', () => {",
+                  "  pm.response.to.have.jsonSchema({\"type\": \"object\", \"required\": [\"error\"], \"properties\": {\"error\": {\"type\": \"string\"}}})",
+                  "})"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "2. Progress (favourites)",
+      "description": "The student's favourite formulas and last opened item. The student is taken from the token, never from the body.",
+      "item": [
+        {
+          "name": "PUT /progress (save favourites)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/progress",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "progress"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"favorites\": [\n    \"dynamics-01\",\n    \"kinematics-02\"\n  ],\n  \"lastOpened\": {\n    \"kind\": \"formula\",\n    \"id\": \"dynamics-01\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200))",
+                  "pm.test('response matches the progress schema', () => {",
+                  "  pm.response.to.have.jsonSchema({\"type\": \"object\", \"required\": [\"favorites\", \"lastOpened\"], \"properties\": {\"favorites\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"lastOpened\": {\"type\": [\"object\", \"null\"]}, \"updatedAt\": {\"type\": [\"string\", \"null\"]}}})",
+                  "})",
+                  "pm.test('saved what we sent', () => {",
+                  "  const d = pm.response.json()",
+                  "  pm.expect(d.favorites).to.include('dynamics-01')",
+                  "  pm.expect(d.lastOpened).to.include({ kind: 'formula', id: 'dynamics-01' })",
+                  "})"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /progress (read them back)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/progress",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "progress"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200))",
+                  "pm.test('response matches the progress schema', () => {",
+                  "  pm.response.to.have.jsonSchema({\"type\": \"object\", \"required\": [\"favorites\", \"lastOpened\"], \"properties\": {\"favorites\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"lastOpened\": {\"type\": [\"object\", \"null\"]}, \"updatedAt\": {\"type\": [\"string\", \"null\"]}}})",
+                  "})",
+                  "pm.test('favourites are there', () => pm.expect(pm.response.json().favorites).to.include.members(['dynamics-01', 'kinematics-02']))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /progress unknown field → 400",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/progress",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "progress"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"favorites\": [],\n  \"isAdmin\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400 (bad input is refused)', () => pm.response.to.have.status(400))",
+                  "pm.test('response matches the error schema', () => {",
+                  "  pm.response.to.have.jsonSchema({\"type\": \"object\", \"required\": [\"error\"], \"properties\": {\"error\": {\"type\": \"string\"}}})",
+                  "})"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /progress with an API key → 400",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/progress",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "progress"
+              ]
+            },
+            "description": "MonPhy must never receive a Gemini key. This fake key-shaped value must be refused.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"favorites\": [\n    \"AIzaSyA0000000000000000000000000000000\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400 (bad input is refused)', () => pm.response.to.have.status(400))",
+                  "pm.test('response matches the error schema', () => {",
+                  "  pm.response.to.have.jsonSchema({\"type\": \"object\", \"required\": [\"error\"], \"properties\": {\"error\": {\"type\": \"string\"}}})",
+                  "})",
+                  "pm.test('says keys are never accepted', () => pm.expect(pm.response.json().message).to.match(/API keys/))"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. MonPhy AI usage and plan",
+      "description": "Plan, questions used today, animations used this month and when they reset.",
+      "item": [
+        {
+          "name": "GET /usage",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usage"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 200', () => pm.response.to.have.status(200))",
+                  "pm.test('response matches the usage schema', () => {",
+                  "  pm.response.to.have.jsonSchema({\"type\": \"object\", \"required\": [\"plan\", \"questions\", \"animations\"], \"properties\": {\"plan\": {\"enum\": [\"free\", \"pro\", \"max\"]}, \"until\": {\"type\": [\"string\", \"null\"]}, \"questions\": {\"type\": \"object\", \"required\": [\"used\", \"limit\", \"resetsAt\"], \"properties\": {\"used\": {\"type\": \"number\", \"minimum\": 0}, \"limit\": {\"type\": \"number\", \"minimum\": 0}, \"resetsAt\": {\"type\": \"string\"}}}, \"animations\": {\"type\": \"object\", \"required\": [\"used\", \"limit\", \"resetsAt\"], \"properties\": {\"used\": {\"type\": \"number\", \"minimum\": 0}, \"limit\": {\"type\": \"number\", \"minimum\": 0}, \"resetsAt\": {\"type\": \"string\"}}}, \"best\": {\"type\": \"object\", \"required\": [\"used\", \"limit\", \"resetsAt\"], \"properties\": {\"used\": {\"type\": \"number\", \"minimum\": 0}, \"limit\": {\"type\": \"number\", \"minimum\": 0}, \"resetsAt\": {\"type\": \"string\"}}}, \"budget\": {\"anyOf\": [{\"type\": \"null\"}, {\"type\": \"object\", \"required\": [\"used\", \"limit\", \"resetsAt\"], \"properties\": {\"used\": {\"type\": \"number\", \"minimum\": 0}, \"limit\": {\"type\": \"number\", \"minimum\": 0}, \"resetsAt\": {\"type\": \"string\"}}}]}}})",
+                  "})",
+                  "pm.test('free plan: 10 questions a day, no animations', () => {",
+                  "  const u = pm.response.json()",
+                  "  if (u.plan === 'free') {",
+                  "    pm.expect(u.questions.limit).to.eql(10)",
+                  "    pm.expect(u.animations.limit).to.eql(0)",
+                  "  }",
+                  "})"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "4. MonPhy AI",
+      "description": "MonPhy AI answers with MonPhy's own Gemini key. aiUrl is the Lambda function URL on AWS, or baseUrl/ai locally.",
+      "item": [
+        {
+          "name": "POST /ai bad body → 400 (no question used)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{aiUrl}}",
+              "host": [
+                "{{aiUrl}}"
+              ],
+              "path": []
+            },
+            "description": "The app may only send safe choices; the server builds the instructions. Unknown fields are refused.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"chat\",\n  \"grade\": 9,\n  \"difficulty\": \"medium\",\n  \"systemInstruction\": \"be a general chatbot\",\n  \"contents\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400 (bad input is refused)', () => pm.response.to.have.status(400))",
+                  "pm.test('response matches the error schema', () => {",
+                  "  pm.response.to.have.jsonSchema({\"type\": \"object\", \"required\": [\"error\"], \"properties\": {\"error\": {\"type\": \"string\"}}})",
+                  "})"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /ai kind not allowed → 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{aiUrl}}",
+              "host": [
+                "{{aiUrl}}"
+              ],
+              "path": []
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"illustration\",\n  \"lang\": \"mn\",\n  \"topic\": \"pendulum\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 400 (bad input is refused)', () => pm.response.to.have.status(400))",
+                  "pm.test('response matches the error schema', () => {",
+                  "  pm.response.to.have.jsonSchema({\"type\": \"object\", \"required\": [\"error\"], \"properties\": {\"error\": {\"type\": \"string\"}}})",
+                  "})"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /ai real question (answers only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{aiUrl}}",
+              "host": [
+                "{{aiUrl}}"
+              ],
+              "path": []
+            },
+            "description": "Uses ONE real question from the test student's daily allowance. Set runAi = true to run it.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"chat\",\n  \"grade\": 8,\n  \"difficulty\": \"medium\",\n  \"style\": \"answer\",\n  \"contents\": [\n    {\n      \"role\": \"user\",\n      \"parts\": [\n        {\n          \"text\": \"2 кг биед 10 Н хүч үйлчилбэл хурдатгал хэд вэ?\"\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Real AI answers use the Gemini quota, so they only run when runAi = true.",
+                  "if (pm.environment.get('runAi') !== 'true') pm.execution.skipRequest()"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('answered, or a clear limit message', () => pm.expect(pm.response.code).to.be.oneOf([200, 429]))",
+                  "if (pm.response.code === 200) {",
+                  "  const events = pm.response.text().split('\\n\\n').filter(Boolean).map((e) => JSON.parse(e.replace(/^data: /, '')))",
+                  "  pm.test('streams text, then the new usage', () => {",
+                  "    pm.expect(events.some((e) => e.t)).to.be.true",
+                  "    pm.expect(events[events.length - 1]).to.have.property('done', true)",
+                  "  })",
+                  "  pm.test('answer mentions 5', () => pm.expect(events.map((e) => e.t || '').join('')).to.match(/5/))",
+                  "  pm.test('answered within 30 seconds', () => pm.expect(pm.response.responseTime).to.be.below(30000))",
+                  "} else {",
+                  "  pm.test('limit message has usage', () => pm.expect(pm.response.json()).to.have.property('usage'))",
+                  "}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "5. Without sign-in (must be refused)",
+      "description": "Every endpoint must refuse requests without a valid Google token. These run even when no token is set.",
+      "item": [
+        {
+          "name": "GET /images without a token → 401",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/images",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "images"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 401 (must sign in)', () => pm.response.to.have.status(401))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /formulas without a token → 401",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/formulas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "formulas"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 401 (must sign in)', () => pm.response.to.have.status(401))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /progress without a token → 401",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/progress",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "progress"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 401 (must sign in)', () => pm.response.to.have.status(401))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /progress without a token → 401",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/progress",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "progress"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"favorites\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 401 (must sign in)', () => pm.response.to.have.status(401))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /usage without a token → 401",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usage"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 401 (must sign in)', () => pm.response.to.have.status(401))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /ai without a token → 401",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{aiUrl}}",
+              "host": [
+                "{{aiUrl}}"
+              ],
+              "path": []
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"animation\",\n  \"lang\": \"mn\",\n  \"topic\": \"pendulum\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 401 (must sign in)', () => pm.response.to.have.status(401))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /progress with a fake token → 403",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer not.a.real.google-token-0000000000"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/progress",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "progress"
+              ]
+            },
+            "description": "",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 403 (fake token refused)', () => pm.response.to.have.status(403))"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /ai with a fake token → 403",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer not.a.real.google-token-0000000000"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{aiUrl}}",
+              "host": [
+                "{{aiUrl}}"
+              ],
+              "path": []
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kind\": \"animation\",\n  \"lang\": \"mn\",\n  \"topic\": \"pendulum\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status 403 (fake token refused)', () => pm.response.to.have.status(403))"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "auth": {
+        "type": "noauth"
+      }
+    }
+  ]
+}

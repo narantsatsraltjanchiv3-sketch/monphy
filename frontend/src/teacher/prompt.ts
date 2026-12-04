@@ -30,6 +30,7 @@ const STYLE_RULES: Record<AnswerStyle, string> = {
     'No explanations, no theory, no examples, no check question. Follow this style even if the level below asks for more.',
   steps:
     'Style: CALCULATION. For each problem write only: Given (Өгөгдсөн), Find (Олох), Formula (Томьёо), substitution and calculation (Бодолт), and the Answer (Хариу) in bold with units; in Mongolian use exactly these Mongolian labels. ' +
+    'Write each label in bold with a colon, exactly like **Өгөгдсөн:** or **Хариу:**. ' +
     'Number the problems if there are several. No theory, no examples, no check question, at most one short sentence of words per step. ' +
     'Follow this style even if the level below asks for more.',
   full:
@@ -41,6 +42,7 @@ const FORMAT_RULES =
   'Format: use short Markdown paragraphs, numbered steps and bold for key words. ' +
   'Write all math in LaTeX between $...$ (inline) or $$...$$ (on its own line); never use \\( \\) or \\[ \\]. ' +
   'In Mongolian, write units the Mongolian way (м/с, Н, Дж, кг) and decimals with a comma (0,5). ' +
+  'In LaTeX always write indices as subscripts with an underscore: N_0, v_0, m_1, t_{1/2}, U_{нийт}; never N0, v0 or m1. ' +
   'If a photo is unclear, say what you can read and ask the student to retake it. ' +
   'If a question is not about physics or school science, kindly say you can only help with those and suggest a physics question instead.'
 

@@ -11,8 +11,9 @@ MonPhy is a bilingual (Mongolian and English) physics learning app for Mongolian
 |---|---|
 | [docs/progress.md](docs/progress.md) | Progress report: what is done, timeline, test results, what is left |
 | [docs/architecture.md](docs/architecture.md) | How the parts fit together, where data lives, security layers |
-| [docs/decisions/](docs/decisions/README.md) | 15 decision records: why each important choice was made |
+| [docs/decisions/](docs/decisions/README.md) | 16 decision records: why each important choice was made |
 | [docs/defense-qa.md](docs/defense-qa.md) | Likely defense questions with short answers |
+| [docs/postman.md](docs/postman.md) | Postman / Newman API tests: import, test token, reading results |
 
 ## Stack
 | Part | Tech |
@@ -20,7 +21,7 @@ MonPhy is a bilingual (Mongolian and English) physics learning app for Mongolian
 | Frontend | React + TypeScript + Vite, Tailwind CSS, react-router, react-i18next (mn default, en), KaTeX, PWA |
 | Backend | AWS Lambda + API Gateway + DynamoDB + S3 via AWS SAM |
 | Local dev | Docker / docker-compose |
-| Tests / lint | Vitest, oxlint, Prettier |
+| Tests / lint | Vitest, oxlint, Prettier; Postman + Newman API tests (`make api-test`), GitHub Actions |
 
 ## Folders
 `frontend/` app · `backend/` Lambda code · `infra/` SAM templates · `docs/` guides · `postman/` API tests

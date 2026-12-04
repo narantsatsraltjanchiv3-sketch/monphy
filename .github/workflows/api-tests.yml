@@ -1,0 +1,67 @@
+# Runs the backend unit tests and the Postman API tests (Newman) on every push and pull request.
+# The API runs locally inside the job against DynamoDB Local, with a one-time random test token.
+# No real Google token, Gemini key or AWS credentials are used or needed.
+name: API tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      dynamodb:
+        image: amazon/dynamodb-local:latest
+        ports:
+          - 8000:8000
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      DYNAMODB_ENDPOINT: http://localhost:8000
+      AWS_REGION: local
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install
+        run: npm ci --no-fund --no-audit
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Create tables and load content
+        run: |
+          npm run tables:local
+          npm run seed:local
+
+      - name: Make a one-time test token
+        run: echo "LOCAL_TEST_TOKEN=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+
+      - name: Start the local API
+        run: |
+          nohup npx tsx src/local/server.ts > api.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:3001/health && exit 0; sleep 1; done
+          cat api.log; exit 1
+
+      - name: Postman API tests (Newman)
+        run: npm run test:api -- --junit reports/api-tests.xml
+
+      - name: Keep the report and the API log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-test-report
+          path: |
+            backend/reports/
+            backend/api.log

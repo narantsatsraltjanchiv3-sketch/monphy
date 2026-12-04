@@ -1,5 +1,5 @@
 # MonPhy daily commands. Run `make help` to list them.
-.PHONY: deploy seed-aws backend backend-down backend-logs backend-test help up down build test lint logs restart prod prod-down clean install
+.PHONY: api-test deploy seed-aws backend backend-down backend-logs backend-test help up down build test lint logs restart prod prod-down clean install
 
 help:   ## Show commands
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-10s %s\n", $$1, $$2}'
@@ -48,6 +48,9 @@ backend-logs: ## Follow local API logs
 
 backend-test: ## Run backend unit tests
 	cd backend && npm test
+
+api-test: ## Run the Postman API tests with Newman against the local API (start it with: make backend)
+	cd backend && npm run test:api
 
 deploy: ## Build and deploy the backend to AWS (needs AWS CLI + SAM CLI, see docs/aws-setup.md)
 	cd infra && sam build && sam deploy

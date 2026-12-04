@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
 import { AiSourceSection } from '../components/AiSourceSection'
 import { Button } from '../components/Button'
+import { DevTokenButton } from '../components/DevTokenButton'
 import { LanguageSwitch } from '../components/LanguageSwitch'
 import { OfflineSection } from '../components/OfflineSection'
 import { ParentNote } from '../components/ParentNote'
@@ -85,6 +86,8 @@ export function SettingsScreen() {
       <div className="mt-4">
         <ParentNote context="gemini" />
       </div>
+
+      <DevTokenButton />
 
       <p className="mt-6 text-sm text-muted">{t('gemini.signOutNote')}</p>
       <Button

@@ -26,7 +26,7 @@ project. Each step was built, tested and checked in a real browser before the ne
 | 10 | AWS backend | Lambda + API Gateway + DynamoDB + S3/CloudFront (AWS SAM) | 🟡 Built and tested locally; not yet deployed |
 | — | Extra features | Tools, dictionary, daily tip, dark mode, offline mode, vectors topic, safety page | ✅ Done |
 | — | MonPhy AI and plans | AI on MonPhy's key, free 10/day, Pro $5 / Max $15 a month, usage counter, Plans screen, own-key option | 🟡 Built and tested locally; payments (QPay) not yet |
-| 11 | Postman tests | API test collection run with Newman | ⬜ Not started |
+| 11 | Postman tests | API test collection run with Newman, locally and on GitHub Actions | ✅ Done |
 | 12 | Release | Deploy, CI/CD, PWA polish, accessibility, privacy page, mobile plan | ⬜ Not started |
 
 ## 2. Timeline
@@ -41,11 +41,13 @@ project. Each step was built, tested and checked in a real browser before the ne
 | 2026-11-30 | Step 7: physics formulas by topic | `a87f26b` |
 | 2026-11-30 | Step 8: AI Teacher chat | `7acb2d6` |
 | 2026-11-30 | Step 9: law visuals (AI diagrams, sandboxed animations) | `db03ce7` |
-| 2026-12-01 | Step 10: AWS backend code, local DynamoDB, seed scripts | not committed yet |
-| 2026-12-01 → 02 | Real posters for grades 6, 7, 8, 9 (48 posters) | not committed yet |
-| 2026-12-01 → 02 | Formula library rebuilt from the project's two JSON files + 153 missing formulas | not committed yet |
-| 2026-12-02 | Extra features: tools, dictionary, daily tip, dark mode, offline mode, vectors, safety page | not committed yet |
-| 2026-12-05 | MonPhy AI: server AI with plans and limits (decision 0016) | not committed yet |
+| 2026-12-01 | Step 10: AWS backend code, local DynamoDB, seed scripts | `c4bf909` |
+| 2026-12-01 → 02 | Real posters for grades 6, 7, 8, 9 (48 posters) | `a8d7186` |
+| 2026-12-01 → 02 | Formula library rebuilt from the project's two JSON files + 153 missing formulas | `0b0c29e` |
+| 2026-12-02 | Extra features: tools, dictionary, daily tip, dark mode, offline mode, vectors, safety page | `0b0c29e` |
+| 2026-12-05 | MonPhy AI: server AI with plans and limits (decision 0016) | `c4bf909`, `0b0c29e` |
+| 2026-12-05 | Answer styles and "make an animation" button | `46ef7cd` |
+| 2026-12-05 | Step 11: Postman collection + Newman + GitHub Actions | this commit |
 
 ## 3. What the app contains today
 
@@ -63,8 +65,9 @@ project. Each step was built, tested and checked in a real browser before the ne
 
 | Measure | Result |
 |---|---|
-| Frontend automated tests | **756 passing** (Vitest + Testing Library, 21 test files) |
-| Backend automated tests | **58 passing** (4 test files) |
+| Frontend automated tests | **762 passing** (Vitest + Testing Library, 21 test files) |
+| Backend automated tests | **69 passing** (4 test files) |
+| API tests (Postman + Newman) | **21 requests, 80 checks passing** on the local API (85 with a real AI question); also run on GitHub Actions |
 | AI limits on a real database | Against DynamoDB Local: 11 questions at the same moment → exactly 10 answered; failed answers refunded; free budget guard stops at its cap: **8/8 checks passed** |
 | Linting / type checks / formatting | All clean (oxlint, TypeScript strict, Prettier) |
 | Formula rendering | All 249 formulas checked in real Chrome in both languages (498 pages): all render, none too wide for a phone; the 16 new vector formulas pass the same KaTeX test in the test suite |
@@ -80,7 +83,6 @@ project. Each step was built, tested and checked in a real browser before the ne
 | Deploy to AWS | Needs the owner's AWS account (with MFA and a budget alert) and MonPhy's Gemini key in Parameter Store | Follow `docs/aws-setup.md`, then one command: `make deploy` |
 | Payments for plans | Needs a registered business and a QPay merchant account | QPay invoice + webhook; until then plans are given by hand (`npm run plan`) |
 | Terms of use, privacy policy, parent consent | Needed before selling plans to under-18 students | Part of step 12 |
-| Postman API tests (step 11) | Planned after the backend | About one working session |
 | Release (step 12) | Depends on the AWS deploy | CI/CD, Lighthouse check, privacy page, mobile plan |
 | Posters for grades 10–12 | Waiting for the poster files | Same process as grades 6–9 (`docs/adding-images.md`) |
 | Teacher review of content | Some Mongolian terms and formula details need an expert check | Lists in `docs/formula-review.md` and below |

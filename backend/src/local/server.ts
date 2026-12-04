@@ -10,11 +10,23 @@ import { handler as formulas } from '../handlers/formulas'
 import { handler as images } from '../handlers/images'
 import { handler as progress } from '../handlers/progress'
 import { handler as usage } from '../handlers/usage'
-import { handleAi } from '../ai/service'
+import { defaultDeps, handleAi } from '../ai/service'
 import { MAX_BODY_BYTES } from '../ai/request'
 import type { AuthedEvent } from '../handlers/types'
 
 const PORT = Number(process.env.PORT || 3001)
+
+/**
+ * LOCAL ONLY: a long random test token (backend/.env or CI) that the local server accepts in place of a
+ * Google token, so Postman/Newman can test every endpoint automatically. The AWS authorizer and the AI
+ * Lambda never read this variable. It must be at least 32 characters.
+ */
+const LOCAL_TEST_TOKEN = (process.env.LOCAL_TEST_TOKEN ?? '').trim()
+const TEST_IDENTITY = { sub: '100000000000000000001', email: 'postman-test@monphy.local' }
+async function verify(token: string) {
+  if (LOCAL_TEST_TOKEN.length >= 32 && token === LOCAL_TEST_TOKEN) return TEST_IDENTITY
+  return verifyGoogleIdToken(token, env.googleClientId)
+}
 const ORIGINS = (process.env.ALLOWED_ORIGINS || 'http://localhost:5173,http://localhost:8080').split(',').map((s) => s.trim())
 const ROUTES: Record<string, (e: AuthedEvent) => Promise<unknown>> = {
   'GET /images': images,
@@ -59,7 +71,7 @@ createServer(async (req, res) => {
   if (url.pathname === '/health') return send(200, { ok: true })
 
   // MonPhy AI: streams like the Lambda function URL (it checks the token itself)
-  if (req.method === 'POST' && url.pathname === '/ai') {
+  if (req.method === 'POST' && (url.pathname === '/ai' || url.pathname === '/ai/')) {
     let body: string
     try {
       body = await readBody(req, MAX_BODY_BYTES)
@@ -68,11 +80,15 @@ createServer(async (req, res) => {
     }
     const ctrl = new AbortController()
     res.on('close', () => ctrl.abort())
-    return handleAi({ authorization: req.headers.authorization, body, signal: ctrl.signal }, {
-      start: (status, headers) => res.writeHead(status, headers),
-      write: (text) => void res.write(text),
-      end: () => res.end(),
-    })
+    return handleAi(
+      { authorization: req.headers.authorization, body, signal: ctrl.signal },
+      {
+        start: (status, headers) => res.writeHead(status, headers),
+        write: (text) => void res.write(text),
+        end: () => res.end(),
+      },
+      { ...defaultDeps, verify },
+    )
   }
 
   const route = ROUTES[`${req.method} ${url.pathname}`]
@@ -83,7 +99,7 @@ createServer(async (req, res) => {
   if (!token) return send(401, { message: 'Unauthorized' })
   let identity
   try {
-    identity = await verifyGoogleIdToken(token, env.googleClientId)
+    identity = await verify(token)
   } catch {
     return send(403, { message: 'Forbidden' })
   }
@@ -104,4 +120,8 @@ createServer(async (req, res) => {
   } as unknown as AuthedEvent
   const out = (await route(event)) as { statusCode: number; headers?: Record<string, string>; body: string }
   send(out.statusCode, out.body, out.headers)
-}).listen(PORT, () => console.log(`MonPhy local API on http://localhost:${PORT} (DynamoDB: ${env.dynamoEndpoint || 'AWS'})`))
+}).listen(PORT, () =>
+  console.log(
+    `MonPhy local API on http://localhost:${PORT} (DynamoDB: ${env.dynamoEndpoint || 'AWS'})${LOCAL_TEST_TOKEN.length >= 32 ? ' · test token ON' : ''}`,
+  ),
+)

@@ -105,8 +105,10 @@ on the device; an own key stays encrypted on the device. → [architecture.md §
 ## Quality
 
 **How do you know it works?**
-- 756 frontend tests and 58 backend tests.
+- 762 frontend tests and 69 backend tests.
 - The plan limits were tested on a real (local) DynamoDB, including 11 requests at the same moment.
+- 21 Postman API requests with about 80 checks (status, schema, under 1 second, refused without sign-in),
+  run with Newman locally and on every push in GitHub Actions. → [postman.md](postman.md)
 - Strict type checks and linting.
 - Every formula is rendered in both languages by the tests.
 - Real-browser checks at phone width in light and dark mode, and offline.
@@ -132,7 +134,6 @@ Teacher review is the next step. → [formula-review.md](formula-review.md)
 - The content needs a teacher's review.
 
 **What comes next?**
-- Postman API tests (Prompt 11).
 - Release: CI/CD, accessibility check and privacy page (Prompt 12).
 - Mobile store apps through Capacitor.
 - Later features from the plan: wallpaper, profile picture, key backup, Gemini usage screen and answer

@@ -470,5 +470,12 @@
     "monthUse": "AI use this month: {{percent}}%",
     "monthUseLabel": "AI use this month",
     "fairUse": "Fair-use monthly limit (very heavy use pauses until the next month)"
+  },
+  "dev": {
+    "tokenTitle": "Developers: API test token",
+    "tokenAbout": "Shown only in the development build. Copies your Google token to test the API with Postman. Valid for about 1 hour. Never share it or save it in a file.",
+    "tokenCopy": "Copy token",
+    "tokenCopied": "Copied. Paste it into Postman’s token variable (valid ≈1 hour).",
+    "tokenNone": "No token. Sign out and sign in again."
   }
 }
