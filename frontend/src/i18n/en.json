@@ -232,7 +232,19 @@
     "cancel": "Cancel",
     "you": "You",
     "teacherName": "MonPhy Teacher",
-    "historyNote": "Your chat history is saved only on this device."
+    "historyNote": "Your chat history is saved only on this device.",
+    "styleLabel": "Answer style",
+    "styles": {
+      "answer": "Answer",
+      "steps": "Steps",
+      "full": "Explain"
+    },
+    "animateThis": "Make an animation",
+    "styleHints": {
+      "answer": "Answers only (1. A, 2. B…)",
+      "steps": "Short calculation",
+      "full": "Full explanation with an example"
+    }
   },
   "visuals": {
     "title": "Visuals",

@@ -4,6 +4,7 @@ import { GeminiError, type GeminiErrorKind } from '../lib/gemini'
 import { deleteChat, loadChat, saveChat } from './chatStore'
 import {
   normalizeMath,
+  type AnswerStyle,
   toGeminiContents,
   type Attachment,
   type ChatMsg,
@@ -20,13 +21,14 @@ type Options = {
   lang: Lang
   grade: TeacherGrade
   difficulty: Difficulty
+  style: AnswerStyle
 }
 
 const newId = () =>
   (globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random()}`).toString()
 
 /** Chat state for the AI Teacher: send, stream, stop, retry, persist, clear. Never throws. */
-export function useTeacherChat({ userId, engine, lang, grade, difficulty }: Options) {
+export function useTeacherChat({ userId, engine, lang, grade, difficulty, style }: Options) {
   const [messages, setMessages] = useState<ChatMsg[]>([])
   const [loaded, setLoaded] = useState(false)
   const [streaming, setStreaming] = useState(false)
@@ -80,6 +82,7 @@ export function useTeacherChat({ userId, engine, lang, grade, difficulty }: Opti
         for await (const piece of engine.streamChat(contents, {
           grade,
           difficulty,
+          style,
           signal: ctrl.signal,
         })) {
           text += piece
@@ -99,7 +102,7 @@ export function useTeacherChat({ userId, engine, lang, grade, difficulty }: Opti
         setStreaming(false)
       }
     },
-    [engine, lang, grade, difficulty, update],
+    [engine, lang, grade, difficulty, style, update],
   )
 
   const send = useCallback(

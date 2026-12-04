@@ -19,7 +19,13 @@ export function aiUrl(): string {
 export const monphyAiEnabled = () => aiUrl() !== ''
 
 export type MonphyAiRequest =
-  | { kind: 'chat'; grade: number; difficulty: 'easy' | 'medium' | 'hard'; contents: ChatMessage[] }
+  | {
+      kind: 'chat'
+      grade: number
+      difficulty: 'easy' | 'medium' | 'hard'
+      style: 'answer' | 'steps' | 'full'
+      contents: ChatMessage[]
+    }
   | { kind: 'diagram' | 'animation'; lang: 'mn' | 'en'; topic: string }
 
 const SERVER_ERRORS: Record<string, GeminiErrorKind> = {

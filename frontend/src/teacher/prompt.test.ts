@@ -22,11 +22,22 @@ describe('system instruction', () => {
     expect(s).toContain(BASE_INSTRUCTION)
     expect(s).toContain('You are MonPhy Teacher')
     expect(s).toContain('Answer in the language the student writes in')
-    expect(s).toContain('guide them with hints first')
     expect(s).toContain('Stay on physics and school science only')
     expect(s).toContain('grade 7')
     expect(s).toContain('Level: EASY')
     expect(s).toContain('$...$')
+  })
+
+  test('answer styles: short by default, full only when chosen', () => {
+    expect(buildSystemInstruction(9, 'medium')).toContain('Style: CALCULATION')
+    expect(buildSystemInstruction(9, 'medium', 'answer')).toContain('Style: ANSWERS ONLY')
+    const full = buildSystemInstruction(9, 'medium', 'full')
+    expect(full).toContain('Style: FULL EXPLANATION')
+    expect(full).toContain('guide them with hints first')
+    expect(buildSystemInstruction(9, 'medium', 'answer')).not.toContain(
+      'end with a short check question',
+    )
+    expect(buildSystemInstruction(9, 'medium')).toContain('Do not greet the student')
   })
 
   test('grade and difficulty change the instruction', () => {

@@ -7,6 +7,7 @@ import type { ChatMessage, GeminiClient } from '../lib/gemini'
 import { streamMonphyAi } from '../lib/monphyAi'
 import {
   buildSystemInstruction,
+  type AnswerStyle,
   type Difficulty,
   type Lang,
   type TeacherGrade,
@@ -21,7 +22,12 @@ export type AiEngine = {
   /** Stream an AI Teacher answer. */
   streamChat(
     contents: ChatMessage[],
-    opts: { grade: TeacherGrade; difficulty: Difficulty; signal?: AbortSignal },
+    opts: {
+      grade: TeacherGrade
+      difficulty: Difficulty
+      style: AnswerStyle
+      signal?: AbortSignal
+    },
   ): AsyncGenerator<string>
   /** Whole text of a diagram (SVG) or animation (HTML) answer. */
   visual(kind: VisualKind, topic: string, lang: Lang, signal?: AbortSignal): Promise<string>
@@ -33,9 +39,9 @@ export function ownKeyEngine(client: GeminiClient): AiEngine {
   return {
     source: 'own',
     client,
-    streamChat: (contents, { grade, difficulty, signal }) =>
+    streamChat: (contents, { grade, difficulty, style, signal }) =>
       client.stream(contents, {
-        systemInstruction: buildSystemInstruction(grade, difficulty),
+        systemInstruction: buildSystemInstruction(grade, difficulty, style),
         temperature: 0.4,
         signal,
       }),
@@ -55,8 +61,8 @@ export function monphyEngine(): AiEngine {
   return {
     source: 'monphy',
     client: null,
-    streamChat: (contents, { grade, difficulty, signal }) =>
-      streamMonphyAi({ kind: 'chat', grade, difficulty, contents }, signal),
+    streamChat: (contents, { grade, difficulty, style, signal }) =>
+      streamMonphyAi({ kind: 'chat', grade, difficulty, style, contents }, signal),
     async visual(kind, topic, lang, signal) {
       let text = ''
       for await (const piece of streamMonphyAi({ kind, lang, topic }, signal)) text += piece

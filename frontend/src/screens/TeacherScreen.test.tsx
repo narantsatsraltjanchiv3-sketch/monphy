@@ -125,7 +125,39 @@ test('grade and level selectors change what is sent; the follow-up includes hist
   expect(JSON.parse(localStorage.getItem('monphy.teacher.settings')!)).toEqual({
     grade: 7,
     difficulty: 'hard',
+    style: 'steps',
   })
+})
+
+test('answer style buttons: "Answers only" changes the instruction and is remembered', async () => {
+  replies = [['Хариу: A']]
+  renderApp('/teacher')
+  const group = await screen.findByRole('group', { name: 'Хариултын хэлбэр' })
+  expect(within(group).getByRole('button', { name: 'Бодолт' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  fireEvent.click(within(group).getByRole('button', { name: 'Хариу' }))
+  await ask('1-р бодлого')
+  expect(await screen.findByText('Хариу: A')).toBeInTheDocument()
+  const sent = bodies().find((b) => b.systemInstruction)
+  expect(sent.systemInstruction.parts[0].text).toContain('Style: ANSWERS ONLY')
+  expect(JSON.parse(localStorage.getItem('monphy.teacher.settings')!).style).toBe('answer')
+})
+
+test('"Make an animation" under an answer opens the animation tab for that problem', async () => {
+  replies = [['$a = 5$ м/с²']]
+  renderApp('/teacher')
+  await ask('2 кг биед 10 Н хүч үйлчилбэл хурдатгал?')
+  fireEvent.click(await screen.findByRole('button', { name: /Хөдөлгөөнт дүрс болгох/ }))
+  const dialog = await screen.findByRole('dialog', { name: 'Дүрслэл' })
+  expect(within(dialog).getByRole('tab', { name: 'Хөдөлгөөнт дүрс' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  )
+  expect((within(dialog).getByLabelText('Юуг дүрслэх вэ?') as HTMLTextAreaElement).value).toBe(
+    '2 кг биед 10 Н хүч үйлчилбэл хурдатгал?',
+  )
 })
 
 test('quick button "Check my answer" sends its text plus what the student typed', async () => {

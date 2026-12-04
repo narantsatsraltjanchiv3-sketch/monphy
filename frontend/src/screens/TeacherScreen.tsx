@@ -17,6 +17,7 @@ import { useOnline } from '../lib/useOnline'
 import { imageFromFile, imageFromUrl } from '../teacher/imageData'
 import { readTeacherLaunch } from '../teacher/launch'
 import {
+  ANSWER_STYLES,
   quickPrompt,
   TEACHER_GRADES,
   type Attachment,
@@ -120,11 +121,14 @@ function Message({
   last,
   streaming,
   onRetry,
+  onAnimate,
 }: {
   m: ChatMsg
   last: boolean
   streaming: boolean
   onRetry: () => void
+  /** Turn this answer's problem into an animation. */
+  onAnimate?: () => void
 }) {
   const { t } = useTranslation()
   if (m.role === 'user') {
@@ -154,6 +158,16 @@ function Message({
           live && <span className="text-muted">{t('teacher.thinking')}</span>
         )}
         {live && m.text && <span className="typing-cursor ml-0.5 text-accent" aria-hidden />}
+        {onAnimate && !live && m.text && !m.error && (
+          <button
+            type="button"
+            onClick={onAnimate}
+            className="mt-3 inline-flex min-h-9 items-center gap-1.5 rounded-full border border-accent/40 bg-accent/5 px-3 text-sm font-semibold text-accent hover:border-accent focus-visible:outline-2 focus-visible:outline-accent"
+          >
+            <span aria-hidden>▶</span>
+            {t('teacher.animateThis')}
+          </button>
+        )}
         {m.error && (
           <div role="alert" className="mt-2 rounded-2xl bg-accent/5 p-3">
             <p>
@@ -185,8 +199,8 @@ function TeacherChat({ engine, userId }: { engine: AiEngine; userId: string }) {
   const online = useOnline()
   const location = useLocation()
   const navigate = useNavigate()
-  const { grade, difficulty, change } = useTeacherSettings()
-  const chat = useTeacherChat({ userId, engine, lang, grade, difficulty })
+  const { grade, difficulty, style, change } = useTeacherSettings()
+  const chat = useTeacherChat({ userId, engine, lang, grade, difficulty, style })
   const monphy = engine.source === 'monphy'
   const usage = useUsage(monphy)
   const monthUsedUp = monphy && !!usage && budgetUsedUp(usage)
@@ -198,6 +212,18 @@ function TeacherChat({ engine, userId }: { engine: AiEngine; userId: string }) {
   const [notice, setNotice] = useState<string | null>(null)
   const [confirmClear, setConfirmClear] = useState(false)
   const [visualTopic, setVisualTopic] = useState<string | null>(null)
+  const [visualMode, setVisualMode] = useState<'animation' | undefined>(undefined)
+
+  /** The problem behind answer number `i`: the student's question, or the answer if it was only a photo. */
+  const animateAnswer = (i: number) => {
+    const question = chat.messages
+      .slice(0, i)
+      .reverse()
+      .find((x) => x.role === 'user')
+    const topic = (question?.text.trim() || chat.messages[i].text).slice(0, 480)
+    setVisualMode('animation')
+    setVisualTopic(topic)
+  }
   const fileInput = useRef<HTMLInputElement>(null)
   const bottom = useRef<HTMLDivElement>(null)
 
@@ -386,6 +412,24 @@ function TeacherChat({ engine, userId }: { engine: AiEngine; userId: string }) {
             </Link>
           )}
         </div>
+        <div
+          role="group"
+          aria-label={t('teacher.styleLabel')}
+          className="flex w-full rounded-full border border-line bg-surface p-0.5 sm:w-fit"
+        >
+          {ANSWER_STYLES.map((st) => (
+            <button
+              key={st}
+              type="button"
+              aria-pressed={style === st}
+              className={`flex-1 whitespace-nowrap sm:flex-none ${segBtn(style === st)}`}
+              onClick={() => change({ style: st })}
+              title={t(`teacher.styleHints.${st}`)}
+            >
+              {t(`teacher.styles.${st}`)}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Messages */}
@@ -419,6 +463,7 @@ function TeacherChat({ engine, userId }: { engine: AiEngine; userId: string }) {
               last={i === chat.messages.length - 1}
               streaming={chat.streaming}
               onRetry={() => void chat.retry()}
+              onAnimate={m.role === 'model' ? () => animateAnswer(i) : undefined}
             />
           ))}
         </ol>
@@ -459,6 +504,7 @@ function TeacherChat({ engine, userId }: { engine: AiEngine; userId: string }) {
             onClick={() => {
               const lastQuestion =
                 [...chat.messages].reverse().find((m) => m.role === 'user' && m.text)?.text ?? ''
+              setVisualMode(undefined)
               setVisualTopic(text.trim() || lastQuestion)
             }}
             className="min-h-9 shrink-0 rounded-full border border-accent/40 bg-accent/5 px-3 text-sm font-semibold whitespace-nowrap text-accent hover:border-accent focus-visible:outline-2 focus-visible:outline-accent"
@@ -593,7 +639,11 @@ function TeacherChat({ engine, userId }: { engine: AiEngine; userId: string }) {
                 {t('visuals.close')}
               </Button>
             </div>
-            <VisualsPanel topic={visualTopic} suggestedSample={pickSample(visualTopic)} />
+            <VisualsPanel
+              topic={visualTopic}
+              suggestedSample={pickSample(visualTopic)}
+              initialMode={visualMode}
+            />
           </div>
         </div>
       )}

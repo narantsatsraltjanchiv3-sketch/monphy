@@ -84,6 +84,7 @@ test('no key needed: the AI Teacher answers through MonPhy AI and shows question
     kind: 'chat',
     grade: 9,
     difficulty: 'medium',
+    style: 'steps',
     contents: [{ role: 'user', parts: [{ text: 'Хүч гэж юу вэ?' }] }],
   })
   const headers = init.headers as Record<string, string>

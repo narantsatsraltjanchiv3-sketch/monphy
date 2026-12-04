@@ -2,16 +2,16 @@
  * What the app may ask MonPhy AI. Strict: unknown fields, wrong types and oversized input are
  * rejected. Only these three kinds exist, so MonPhy's key can't be used for anything else.
  *
- *   { kind: 'chat', grade, difficulty, contents }    AI Teacher conversation (counts 1 question)
+ *   { kind: 'chat', grade, difficulty, style?, contents }  AI Teacher conversation (counts 1 question)
  *   { kind: 'diagram', lang, topic }                 SVG diagram               (counts 1 question)
  *   { kind: 'animation', lang, topic }               HTML animation            (counts 1 animation)
  */
 import { looksLikeGoogleApiKey } from '../lib/validate'
 import type { Content, Part } from './gemini'
-import { TEACHER_GRADES, type Difficulty, type Lang, type TeacherGrade } from './prompts'
+import { ANSWER_STYLES, TEACHER_GRADES, type AnswerStyle, type Difficulty, type Lang, type TeacherGrade } from './prompts'
 
 export type AiRequest =
-  | { kind: 'chat'; grade: TeacherGrade; difficulty: Difficulty; contents: Content[] }
+  | { kind: 'chat'; grade: TeacherGrade; difficulty: Difficulty; style: AnswerStyle; contents: Content[] }
   | { kind: 'diagram' | 'animation'; lang: Lang; topic: string }
 
 export const MAX_BODY_BYTES = 5 * 1024 * 1024
@@ -82,12 +82,14 @@ export function parseAiRequest(raw: string | undefined): Result {
   if (!isObj(data)) return fail('Body must be an object')
 
   if (data.kind === 'chat') {
-    if (onlyKeys(data, ['kind', 'grade', 'difficulty', 'contents'])) return fail('Unknown field')
+    if (onlyKeys(data, ['kind', 'grade', 'difficulty', 'style', 'contents'])) return fail('Unknown field')
+    const style = data.style ?? 'steps'
+    if (!ANSWER_STYLES.includes(style as AnswerStyle)) return fail('bad style')
     if (!TEACHER_GRADES.includes(data.grade as TeacherGrade)) return fail('grade must be 6 to 12')
     if (data.difficulty !== 'easy' && data.difficulty !== 'medium' && data.difficulty !== 'hard') return fail('bad difficulty')
     const contents = parseContents(data.contents)
     if (typeof contents === 'string') return fail(contents)
-    return { ok: true, value: { kind: 'chat', grade: data.grade as TeacherGrade, difficulty: data.difficulty, contents } }
+    return { ok: true, value: { kind: 'chat', grade: data.grade as TeacherGrade, difficulty: data.difficulty, style: style as AnswerStyle, contents } }
   }
 
   if (data.kind === 'diagram' || data.kind === 'animation') {

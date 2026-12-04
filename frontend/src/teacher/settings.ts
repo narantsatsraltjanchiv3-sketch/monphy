@@ -1,9 +1,15 @@
 import { useCallback, useState } from 'react'
-import { TEACHER_GRADES, type Difficulty, type TeacherGrade } from './prompt'
+import {
+  ANSWER_STYLES,
+  TEACHER_GRADES,
+  type AnswerStyle,
+  type Difficulty,
+  type TeacherGrade,
+} from './prompt'
 
 const KEY = 'monphy.teacher.settings'
-type Settings = { grade: TeacherGrade; difficulty: Difficulty }
-const DEFAULTS: Settings = { grade: 9, difficulty: 'medium' }
+type Settings = { grade: TeacherGrade; difficulty: Difficulty; style: AnswerStyle }
+const DEFAULTS: Settings = { grade: 9, difficulty: 'medium', style: 'steps' }
 
 function read(): Settings {
   try {
@@ -16,13 +22,16 @@ function read(): Settings {
         s.difficulty === 'easy' || s.difficulty === 'hard' || s.difficulty === 'medium'
           ? s.difficulty
           : DEFAULTS.difficulty,
+      style: ANSWER_STYLES.includes(s.style as AnswerStyle)
+        ? (s.style as AnswerStyle)
+        : DEFAULTS.style,
     }
   } catch {
     return DEFAULTS
   }
 }
 
-/** Grade and difficulty for the AI Teacher, remembered on this device. */
+/** Grade, difficulty and answer style for the AI Teacher, remembered on this device. */
 export function useTeacherSettings() {
   const [settings, setSettings] = useState(read)
   const change = useCallback((patch: Partial<Settings>) => {

@@ -60,6 +60,20 @@ describe('parseAiRequest', () => {
     for (const c of cases) expect(parseAiRequest(c).ok, String(c).slice(0, 80)).toBe(false)
   })
 
+  test('answer style: optional (default steps), checked, and shorter styles get fewer tokens', () => {
+    const turn = [{ role: 'user', parts: [{ text: 'q' }] }]
+    const get = (extra: Record<string, unknown>) => {
+      const r = parseAiRequest(chat(turn, extra))
+      if (!r.ok || r.value.kind !== 'chat') throw new Error('expected chat')
+      return r.value
+    }
+    expect(get({}).style).toBe('steps')
+    expect(parseAiRequest(chat(turn, { style: 'essay' })).ok).toBe(false)
+    const answer = buildGeminiRequest(get({ style: 'answer' }), false)
+    expect(answer.systemInstruction).toContain('Style: ANSWERS ONLY')
+    expect(answer.maxOutputTokens).toBeLessThan(buildGeminiRequest(get({ style: 'full' }), false).maxOutputTokens)
+  })
+
   test('only the 3 newest photos are sent again', () => {
     const turns = [1, 2, 3, 4].flatMap((i) => [
       { role: 'user', parts: [{ text: `q${i}` }, img] },
@@ -97,7 +111,8 @@ describe('prompts match the frontend copies', () => {
     const teacher = (await import(/* @vite-ignore */ front('teacher/prompt.ts'))) as Teacher
     const visuals = (await import(/* @vite-ignore */ front('visuals/prompts.ts'))) as Visuals
     for (const g of server.TEACHER_GRADES)
-      for (const d of ['easy', 'medium', 'hard'] as const) expect(server.buildSystemInstruction(g, d)).toBe(teacher.buildSystemInstruction(g, d))
+      for (const d of ['easy', 'medium', 'hard'] as const)
+        for (const st of server.ANSWER_STYLES) expect(server.buildSystemInstruction(g, d, st)).toBe(teacher.buildSystemInstruction(g, d, st))
     expect(server.VISUAL_SYSTEM).toBe(visuals.VISUAL_SYSTEM)
     for (const lang of ['mn', 'en'] as const) {
       expect(server.diagramPrompt('x', lang)).toBe(visuals.diagramPrompt('x', lang))

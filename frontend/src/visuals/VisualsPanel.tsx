@@ -44,10 +44,12 @@ type Props = {
   topic: string
   /** Ready-made sample to suggest first, if any. */
   suggestedSample?: SampleId | null
+  /** Open on this tab (e.g. 'animation' from the button under an answer). */
+  initialMode?: 'diagram' | 'animation'
 }
 
 /** Diagrams, animations, illustrations and ready-made examples for a physics topic. */
-export function VisualsPanel({ topic: initialTopic, suggestedSample }: Props) {
+export function VisualsPanel({ topic: initialTopic, suggestedSample, initialMode }: Props) {
   const { t, i18n } = useTranslation()
   const lang = i18n.resolvedLanguage === 'en' ? 'en' : 'mn'
   const ai = useAi()
@@ -62,7 +64,7 @@ export function VisualsPanel({ topic: initialTopic, suggestedSample }: Props) {
 
   const [topic, setTopic] = useState(initialTopic)
   // null = not chosen yet: decide once we know whether Gemini is connected
-  const [chosenMode, setMode] = useState<Mode | null>(null)
+  const [chosenMode, setMode] = useState<Mode | null>(initialMode ?? null)
   const mode: Mode =
     chosenMode && modes.includes(chosenMode) ? chosenMode : connected ? 'diagram' : 'examples'
   const [results, setResults] = useState<Partial<Record<Mode, Result>>>({})

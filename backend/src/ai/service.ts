@@ -69,13 +69,22 @@ function sendJson(sink: Sink, status: number, body: unknown) {
   sink.end()
 }
 
+const MAX_TOKENS = { answer: 1536, steps: 3072, full: 4096 } as const
+
 export const meterFor = (r: AiRequest): Meter => (r.kind === 'animation' ? 'animation' : 'question')
 
 /** The exact Gemini request for an app request (the system prompt is always built here). */
 export function buildGeminiRequest(r: AiRequest, best: boolean): GenerateRequest {
   const model = best ? env.bestModel : env.standardModel
   if (r.kind === 'chat')
-    return { model, contents: r.contents, systemInstruction: buildSystemInstruction(r.grade, r.difficulty), temperature: 0.4, maxOutputTokens: 4096 }
+    return {
+      model,
+      contents: r.contents,
+      systemInstruction: buildSystemInstruction(r.grade, r.difficulty, r.style),
+      temperature: 0.4,
+      // shorter styles → shorter, cheaper answers (thinking tokens count here too)
+      maxOutputTokens: MAX_TOKENS[r.style],
+    }
   const prompt = r.kind === 'diagram' ? diagramPrompt(r.topic, r.lang) : animationPrompt(r.topic, r.lang)
   return {
     model,
