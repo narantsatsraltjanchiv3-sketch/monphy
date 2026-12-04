@@ -1,5 +1,5 @@
 # MonPhy daily commands. Run `make help` to list them.
-.PHONY: help up down build test lint logs restart prod prod-down clean install
+.PHONY: deploy seed-aws backend backend-down backend-logs backend-test help up down build test lint logs restart prod prod-down clean install
 
 help:   ## Show commands
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-10s %s\n", $$1, $$2}'
@@ -35,6 +35,22 @@ prod:   ## Run the production build with nginx (http://localhost:8080)
 
 prod-down: ## Stop the production preview
 	docker compose --profile prod stop frontend-prod
+
+backend: ## Start DynamoDB Local + local API (http://localhost:3001), create tables, load content
+	docker compose --profile backend up -d dynamodb api
+	@echo "Local API starting at http://localhost:3001 (first start installs packages, ~1 min). Logs: make backend-logs"
+
+backend-down: ## Stop the local backend (data is kept)
+	docker compose --profile backend stop dynamodb api
+
+backend-logs: ## Follow local API logs
+	docker compose --profile backend logs -f api
+
+backend-test: ## Run backend unit tests
+	cd backend && npm test
+
+deploy: ## Build and deploy the backend to AWS (needs AWS CLI + SAM CLI, see docs/aws-setup.md)
+	cd infra && sam build && sam deploy
 
 clean:  ## Stop and delete containers, volumes and images for MonPhy
 	docker compose --profile prod --profile backend down -v --rmi local

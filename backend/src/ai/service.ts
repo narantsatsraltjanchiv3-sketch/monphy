@@ -1,0 +1,194 @@
+/**
+ * MonPhy AI: one request from the app → check who it is → check the allowance → ask Gemini →
+ * stream the answer back. Used by the Lambda (function URL, streaming) and the local server.
+ *
+ * Response:
+ *   errors before the answer: normal HTTP status + JSON { error, message?, usage? }
+ *     401 no token · 403 bad token · 400 bad request · 429 limit / plan_required / free_cap / budget · 503 not configured
+ *   the answer: 200 text/event-stream, events "data: {json}\n\n":
+ *     { t: "text piece" } … then { done: true, usage } or { error: "blocked" | "server" | … }
+ *
+ * Never logged: tokens, questions, answers, photos, keys. Logged: token COUNTS for cost tracking.
+ */
+import { bearerToken, verifyGoogleIdToken, type Identity } from '../lib/auth'
+import { env } from '../lib/env'
+import { AiError, streamGemini, type GenerateRequest, type StreamFn } from './gemini'
+import { animationPrompt, buildSystemInstruction, diagramPrompt, VISUAL_SYSTEM } from './prompts'
+import { parseAiRequest, type AiRequest } from './request'
+import { costMicros } from './pricing'
+import { addCost, getPlan, getUsage, reserve, type Meter } from './usage'
+
+export interface Sink {
+  /** Send the status line and headers (once, before any write). */
+  start(status: number, headers: Record<string, string>): void
+  write(text: string): void
+  end(): void
+}
+
+export type Deps = {
+  verify: (token: string) => Promise<Identity>
+  stream: StreamFn
+  now: () => Date
+  /** For tests: how long the best model may take before its first text (default from env). */
+  firstTextTimeoutMs?: number
+}
+
+class FirstTextTimeout extends Error {}
+
+/** The first piece of the answer, or give up after `ms` (then the request is cancelled). */
+function firstWithin<T>(p: Promise<T>, ms: number, ctrl: AbortController): Promise<T> {
+  if (!(ms > 0)) return p
+  let timer: ReturnType<typeof setTimeout>
+  return Promise.race([
+    p,
+    new Promise<never>((_, reject) => {
+      timer = setTimeout(() => {
+        ctrl.abort()
+        reject(new FirstTextTimeout('first text too slow'))
+      }, ms)
+    }),
+  ]).finally(() => clearTimeout(timer))
+}
+
+/** Overloaded, rate-limited, retired or too slow: try the standard model instead. */
+const shouldFallBack = (e: unknown) =>
+  e instanceof FirstTextTimeout || (e instanceof AiError && (e.kind === 'server' || e.kind === 'quota' || e.kind === 'model-unavailable' || e.kind === 'network'))
+
+const defaultDeps: Deps = {
+  verify: (token) => verifyGoogleIdToken(token, env.googleClientId),
+  stream: (req, signal) => streamGemini(req, signal),
+  now: () => new Date(),
+}
+
+const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }
+const STREAM_HEADERS = { 'content-type': 'text/event-stream; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' }
+
+function sendJson(sink: Sink, status: number, body: unknown) {
+  sink.start(status, JSON_HEADERS)
+  sink.write(JSON.stringify(body))
+  sink.end()
+}
+
+export const meterFor = (r: AiRequest): Meter => (r.kind === 'animation' ? 'animation' : 'question')
+
+/** The exact Gemini request for an app request (the system prompt is always built here). */
+export function buildGeminiRequest(r: AiRequest, best: boolean): GenerateRequest {
+  const model = best ? env.bestModel : env.standardModel
+  if (r.kind === 'chat')
+    return { model, contents: r.contents, systemInstruction: buildSystemInstruction(r.grade, r.difficulty), temperature: 0.4, maxOutputTokens: 4096 }
+  const prompt = r.kind === 'diagram' ? diagramPrompt(r.topic, r.lang) : animationPrompt(r.topic, r.lang)
+  return {
+    model,
+    contents: [{ role: 'user', parts: [{ text: prompt }] }],
+    systemInstruction: VISUAL_SYSTEM,
+    temperature: 0.3,
+    maxOutputTokens: r.kind === 'diagram' ? 8192 : 12000,
+  }
+}
+
+function log(entry: Record<string, unknown>) {
+  console.log(JSON.stringify({ level: 'info', where: 'ai', ...entry }))
+}
+function logError(e: unknown) {
+  const err = e as { name?: string; message?: string; kind?: string; status?: number }
+  console.error(JSON.stringify({ level: 'error', where: 'ai', name: err?.name, kind: err?.kind, status: err?.status, message: err?.message }))
+}
+
+export async function handleAi(input: { authorization?: string; body?: string; signal?: AbortSignal }, sink: Sink, deps: Deps = defaultDeps) {
+  // 1. Who is asking (same rules as the API authorizer)
+  const token = bearerToken(input.authorization)
+  if (!token) return sendJson(sink, 401, { error: 'unauthorized' })
+  let user: Identity
+  try {
+    user = await deps.verify(token)
+  } catch {
+    return sendJson(sink, 403, { error: 'forbidden' })
+  }
+
+  // 2. What they ask
+  const parsed = parseAiRequest(input.body)
+  if (!parsed.ok) return sendJson(sink, 400, { error: 'bad_request', message: parsed.message })
+  const req = parsed.value
+  const meter = meterFor(req)
+
+  // 3. Take one from their allowance
+  const now = deps.now()
+  let refund: () => Promise<void>
+  let giveBackBest: () => Promise<void>
+  let planId: string
+  let best: boolean
+  try {
+    const { plan } = await getPlan(user.sub, now)
+    planId = plan.id
+    const r = await reserve(user.sub, plan, meter, now)
+    if (!r.ok) return sendJson(sink, 429, { error: r.reason, usage: await getUsage(user.sub, now) })
+    refund = r.refund
+    giveBackBest = r.refundBest
+    best = r.best
+  } catch (e) {
+    logError(e)
+    return sendJson(sink, 500, { error: 'server_error' })
+  }
+
+  // 4. Ask Gemini and stream the answer. If the best model is overloaded or too slow to start,
+  //    answer with the standard model instead (and give the best-model share back).
+  const started = Date.now()
+  const attempts = best ? [buildGeminiRequest(req, true), buildGeminiRequest(req, false)] : [buildGeminiRequest(req, false)]
+  let sentText = false
+  let streamStarted = false
+  const event = (data: unknown) => sink.write(`data: ${JSON.stringify(data)}\n\n`)
+  const begin = () => {
+    if (!streamStarted) {
+      sink.start(200, STREAM_HEADERS)
+      streamStarted = true
+    }
+  }
+  try {
+    for (let i = 0; i < attempts.length; i++) {
+      const gen = attempts[i]
+      const canFallBack = i < attempts.length - 1
+      const ctrl = new AbortController()
+      const stopIfClosed = () => ctrl.abort()
+      input.signal?.addEventListener('abort', stopIfClosed)
+      try {
+        const it = deps.stream(gen, ctrl.signal)
+        let step = await (canFallBack ? firstWithin(it.next(), deps.firstTextTimeoutMs ?? env.firstTextTimeoutMs, ctrl) : it.next())
+        for (;;) {
+          if (step.done) {
+            begin()
+            if (!sentText) await refund() // empty answer: don't charge the student
+            const cost = costMicros(gen.model, step.value)
+            await addCost(user.sub, cost, now)
+            event({ done: true, usage: await getUsage(user.sub, deps.now()) })
+            log({ kind: req.kind, model: gen.model, plan: planId, fallback: i > 0, ms: Date.now() - started, costUsd: cost / 1e6, ...step.value })
+            break
+          }
+          begin()
+          sentText = true
+          event({ t: step.value })
+          step = await it.next()
+        }
+        break
+      } catch (e) {
+        if (canFallBack && !sentText && !input.signal?.aborted && shouldFallBack(e)) {
+          log({ kind: req.kind, model: gen.model, plan: planId, fallbackBecause: e instanceof AiError ? e.kind : 'timeout' })
+          await giveBackBest()
+          continue
+        }
+        throw e
+      } finally {
+        input.signal?.removeEventListener('abort', stopIfClosed)
+      }
+    }
+  } catch (e) {
+    logError(e)
+    if (!sentText) await refund()
+    const kind = e instanceof AiError ? e.kind : 'server'
+    if (!streamStarted) {
+      const status = kind === 'config' ? 503 : kind === 'blocked' ? 422 : kind === 'quota' ? 503 : 502
+      return sendJson(sink, status, { error: kind === 'quota' ? 'busy' : kind })
+    }
+    event({ error: kind === 'quota' ? 'busy' : kind })
+  }
+  sink.end()
+}

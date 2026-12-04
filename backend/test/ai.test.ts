@@ -1,0 +1,463 @@
+import { ConditionalCheckFailedException } from '@aws-sdk/client-dynamodb'
+import { DynamoDBDocumentClient, GetCommand, PutCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb'
+import { mockClient } from 'aws-sdk-client-mock'
+import { AiError, resetKeyCache, streamGemini, type GenerateRequest, type TokenUsage } from '../src/ai/gemini'
+import { dayKey, monthKey, nextDayReset, nextMonthReset, PLANS } from '../src/ai/plans'
+import { costMicros } from '../src/ai/pricing'
+import { parseAiRequest } from '../src/ai/request'
+import { buildGeminiRequest, handleAi, type Deps, type Sink } from '../src/ai/service'
+import { getPlan, reserve } from '../src/ai/usage'
+
+const ddb = mockClient(DynamoDBDocumentClient)
+const conditionFailed = () => new ConditionalCheckFailedException({ message: 'no', $metadata: {} })
+
+beforeEach(() => {
+  ddb.reset()
+  delete process.env.AI_GLOBAL_FREE_DAILY_LIMIT
+})
+
+// ---------------- plans ----------------
+describe('plans and time', () => {
+  test('limits keep the worst case under the price', () => {
+    expect(PLANS.free).toMatchObject({ questionsPerDay: 10, animationsPerMonth: 0, priceUsd: 0 })
+    expect(PLANS.pro).toMatchObject({ questionsPerDay: 30, animationsPerMonth: 30, priceUsd: 5 })
+    expect(PLANS.max).toMatchObject({ questionsPerDay: 80, animationsPerMonth: 100, priceUsd: 15 })
+  })
+
+  test('days and months follow Ulaanbaatar time (UTC+8)', () => {
+    const lateUtc = new Date('2026-12-05T17:30:00Z') // 01:30 on 6 Dec in UB
+    expect(dayKey(lateUtc)).toBe('2026-12-06')
+    expect(monthKey(new Date('2026-12-31T16:00:00Z'))).toBe('2027-01')
+    expect(nextDayReset(new Date('2026-12-05T03:00:00Z'))).toBe('2026-12-05T16:00:00.000Z')
+    expect(nextMonthReset(new Date('2026-12-05T03:00:00Z'))).toBe('2026-12-31T16:00:00.000Z')
+  })
+})
+
+// ---------------- request validation ----------------
+describe('parseAiRequest', () => {
+  const chat = (contents: unknown, extra: Record<string, unknown> = {}) => JSON.stringify({ kind: 'chat', grade: 9, difficulty: 'medium', contents, ...extra })
+  const img = { inlineData: { mimeType: 'image/jpeg', data: 'QUJD' } }
+
+  test('accepts a normal chat', () => {
+    const r = parseAiRequest(chat([{ role: 'user', parts: [{ text: 'Хурд гэж юу вэ?' }] }]))
+    expect(r.ok).toBe(true)
+  })
+
+  test('rejects anything the app should not send', () => {
+    const cases = [
+      undefined,
+      'not json',
+      chat([{ role: 'user', parts: [{ text: 'hi' }] }], { systemInstruction: 'be evil' }),
+      chat([{ role: 'user', parts: [{ text: 'hi' }] }], { grade: 3 }),
+      chat([{ role: 'model', parts: [{ text: 'last turn must be the student' }] }]),
+      chat([{ role: 'user', parts: [{ text: 'x'.repeat(8001) }] }]),
+      chat([{ role: 'user', parts: [{ inlineData: { mimeType: 'text/html', data: 'QUJD' } }] }]),
+      chat([{ role: 'user', parts: [{ text: 'my key AIzaSyA1234567890abcdefghijklmnopqrstu' }] }]),
+      JSON.stringify({ kind: 'illustration', lang: 'mn', topic: 'x' }),
+      JSON.stringify({ kind: 'animation', lang: 'mn', topic: '' }),
+      JSON.stringify({ kind: 'animation', lang: 'ru', topic: 'x' }),
+    ]
+    for (const c of cases) expect(parseAiRequest(c).ok, String(c).slice(0, 80)).toBe(false)
+  })
+
+  test('only the 3 newest photos are sent again', () => {
+    const turns = [1, 2, 3, 4].flatMap((i) => [
+      { role: 'user', parts: [{ text: `q${i}` }, img] },
+      { role: 'model', parts: [{ text: `a${i}` }] },
+    ])
+    turns.pop()
+    const r = parseAiRequest(chat(turns))
+    if (!r.ok || r.value.kind !== 'chat') throw new Error('expected chat')
+    const photos = r.value.contents.flatMap((c) => c.parts).filter((p) => 'inlineData' in p)
+    expect(photos).toHaveLength(3)
+    expect(r.value.contents[0].parts[1]).toEqual({ text: '[photo]' })
+  })
+
+  test('the system prompt is always built on the server', () => {
+    const r = parseAiRequest(JSON.stringify({ kind: 'animation', lang: 'en', topic: ' pendulum ' }))
+    if (!r.ok) throw new Error('expected ok')
+    const g = buildGeminiRequest(r.value, true)
+    expect(g.model).toBe('gemini-3.8-flash')
+    expect(g.contents[0].parts[0]).toMatchObject({ text: expect.stringContaining('"""pendulum"""') })
+    expect(g.systemInstruction).toContain('MonPhy physics illustrator')
+    const d = parseAiRequest(JSON.stringify({ kind: 'diagram', lang: 'mn', topic: 'lens' }))
+    if (!d.ok) throw new Error('expected ok')
+    expect(buildGeminiRequest(d.value, false).model).toBe('gemini-3.5-flash-lite')
+  })
+})
+
+// ---------------- prompts stay the same as the app's ----------------
+describe('prompts match the frontend copies', () => {
+  test('teacher and visuals', async () => {
+    const server = await import('../src/ai/prompts')
+    // Loaded by path so the backend type check doesn't pull in the whole frontend
+    type Teacher = { buildSystemInstruction: typeof server.buildSystemInstruction }
+    type Visuals = Pick<typeof server, 'VISUAL_SYSTEM' | 'diagramPrompt' | 'animationPrompt'>
+    const front = (file: string) => new URL(`../../frontend/src/${file}`, import.meta.url).href
+    const teacher = (await import(/* @vite-ignore */ front('teacher/prompt.ts'))) as Teacher
+    const visuals = (await import(/* @vite-ignore */ front('visuals/prompts.ts'))) as Visuals
+    for (const g of server.TEACHER_GRADES)
+      for (const d of ['easy', 'medium', 'hard'] as const) expect(server.buildSystemInstruction(g, d)).toBe(teacher.buildSystemInstruction(g, d))
+    expect(server.VISUAL_SYSTEM).toBe(visuals.VISUAL_SYSTEM)
+    for (const lang of ['mn', 'en'] as const) {
+      expect(server.diagramPrompt('x', lang)).toBe(visuals.diagramPrompt('x', lang))
+      expect(server.animationPrompt('x', lang)).toBe(visuals.animationPrompt('x', lang))
+    }
+  })
+})
+
+// ---------------- counting ----------------
+describe('usage', () => {
+  test('expired paid plan counts as free', async () => {
+    ddb.on(GetCommand).resolves({ Item: { plan: 'pro', until: '2020-01-01T00:00:00Z' } })
+    expect((await getPlan('u1')).plan.id).toBe('free')
+    ddb.on(GetCommand).resolves({ Item: { plan: 'max', until: '2099-01-01T00:00:00Z' } })
+    expect((await getPlan('u1')).plan.id).toBe('max')
+  })
+
+  test('free plan has no animations (no database write)', async () => {
+    expect(await reserve('u1', PLANS.free, 'animation')).toEqual({ ok: false, reason: 'plan_required' })
+    expect(ddb.commandCalls(UpdateCommand)).toHaveLength(0)
+  })
+
+  test('adds one only while under the limit', async () => {
+    ddb.on(UpdateCommand).resolves({ Attributes: { n: 4 } })
+    const r = await reserve('u1', PLANS.pro, 'question', new Date('2026-12-05T03:00:00Z'))
+    expect(r.ok).toBe(true)
+    const input = ddb.commandCalls(UpdateCommand)[0].args[0].input
+    expect(input.Key).toEqual({ userId: 'u1', sk: 'q#2026-12-05' })
+    expect(input.ConditionExpression).toBe('attribute_not_exists(#n) OR #n < :limit')
+    expect(input.ExpressionAttributeValues?.[':limit']).toBe(30)
+  })
+
+  test('limit reached', async () => {
+    ddb.on(UpdateCommand).rejects(conditionFailed())
+    expect(await reserve('u1', PLANS.free, 'question')).toEqual({ ok: false, reason: 'limit' })
+  })
+
+  test('budget guard: all free questions used today → free_cap, and the student keeps theirs', async () => {
+    ddb
+      .on(UpdateCommand)
+      .resolvesOnce({ Attributes: { n: 1 } }) // student's counter
+      .rejectsOnce(conditionFailed()) // global counter is full
+      .resolves({}) // refund
+    expect(await reserve('u1', PLANS.free, 'question')).toEqual({ ok: false, reason: 'free_cap' })
+    const calls = ddb.commandCalls(UpdateCommand).map((c) => c.args[0].input)
+    expect(calls[1].Key?.userId).toBe('#global')
+    expect(calls[2]).toMatchObject({ Key: { userId: 'u1' }, ExpressionAttributeValues: { ':minus': -1 } })
+  })
+
+  test('refund gives the question back once', async () => {
+    ddb.on(UpdateCommand).resolves({ Attributes: { n: 1 } })
+    const r = await reserve('u1', PLANS.pro, 'animation')
+    if (!r.ok) throw new Error('expected ok')
+    await r.refund()
+    await r.refund()
+    const refunds = ddb.commandCalls(UpdateCommand).filter((c) => c.args[0].input.ExpressionAttributeValues?.[':minus'] === -1)
+    expect(refunds).toHaveLength(1)
+  })
+
+  test('models: free → standard; Pro → best while the monthly share lasts, then standard', async () => {
+    ddb.on(UpdateCommand).resolves({ Attributes: { n: 1 } })
+    const free = await reserve('u1', PLANS.free, 'question', new Date('2026-12-05T03:00:00Z'))
+    expect(free).toMatchObject({ ok: true, best: false })
+    expect(ddb.commandCalls(UpdateCommand).some((c) => String(c.args[0].input.Key?.sk).startsWith('b#'))).toBe(false)
+
+    ddb.reset()
+    ddb.on(UpdateCommand).resolves({ Attributes: { n: 1 } })
+    const pro = await reserve('u1', PLANS.pro, 'question', new Date('2026-12-05T03:00:00Z'))
+    expect(pro).toMatchObject({ ok: true, best: true })
+    const bestCall = ddb.commandCalls(UpdateCommand)[1].args[0].input
+    expect(bestCall.Key).toEqual({ userId: 'u1', sk: 'b#2026-12' })
+    expect(bestCall.ExpressionAttributeValues?.[':limit']).toBe(150)
+
+    ddb.reset()
+    ddb.on(UpdateCommand).resolvesOnce({ Attributes: { n: 5 } }).rejectsOnce(conditionFailed())
+    const used = await reserve('u1', PLANS.pro, 'question')
+    expect(used).toMatchObject({ ok: true, best: false }) // share used up: still answered, cheaper model
+
+    ddb.reset()
+    ddb.on(UpdateCommand).resolves({ Attributes: { n: 1 } })
+    expect(await reserve('u1', PLANS.max, 'animation')).toMatchObject({ ok: true, best: true })
+  })
+
+  test('refund also gives back the best-model share', async () => {
+    ddb.on(UpdateCommand).resolves({ Attributes: { n: 1 } })
+    const r = await reserve('u1', PLANS.pro, 'question')
+    if (!r.ok) throw new Error('expected ok')
+    await r.refund()
+    const refunded = ddb
+      .commandCalls(UpdateCommand)
+      .filter((c) => c.args[0].input.ExpressionAttributeValues?.[':minus'] === -1)
+      .map((c) => String(c.args[0].input.Key?.sk).slice(0, 2))
+    expect(refunded).toEqual(['q#', 'b#'])
+  })
+})
+
+// ---------------- money limit ----------------
+describe('monthly money limit (Pro $4.50, Max $14)', () => {
+  test('cost of an answer from token counts (thinking billed as output)', () => {
+    // 4 000 in + 800 out on 2.5 Flash: 4000 × 0.30 + 800 × 2.50 = 3 200 micro-USD = $0.0032
+    expect(costMicros('gemini-2.5-flash', { prompt: 4000, output: 800, thoughts: 0 })).toBe(3200)
+    // newest Flash (and unknown models) use the higher price: 4000 × 1.5 + (600 + 200) × 7.5 = 12 000
+    expect(costMicros('gemini-flash-latest', { prompt: 4000, output: 600, thoughts: 200 })).toBe(12000)
+    expect(costMicros('gemini-9-mystery', { prompt: 1000, output: 0, thoughts: 0 })).toBe(1500)
+  })
+
+  test('plans carry the limits', () => {
+    expect([PLANS.free.costCapUsd, PLANS.pro.costCapUsd, PLANS.max.costCapUsd]).toEqual([null, 4.5, 14])
+  })
+
+  test('Pro under $4.50 is answered; at $4.50 it stops with "budget"', async () => {
+    ddb.on(GetCommand).resolves({ Item: { n: 4_499_999 } })
+    ddb.on(UpdateCommand).resolves({ Attributes: { n: 1 } })
+    expect(await reserve('u1', PLANS.pro, 'question', new Date('2026-12-05T03:00:00Z'))).toMatchObject({ ok: true })
+    expect(ddb.commandCalls(GetCommand)[0].args[0].input.Key).toEqual({ userId: 'u1', sk: 'c#2026-12' })
+    ddb.reset()
+    ddb.on(GetCommand).resolves({ Item: { n: 4_500_000 } })
+    expect(await reserve('u1', PLANS.pro, 'question')).toEqual({ ok: false, reason: 'budget' })
+    expect(ddb.commandCalls(UpdateCommand)).toHaveLength(0) // nothing counted
+  })
+
+  test('Max stops at $14; free has no money limit (no cost read)', async () => {
+    ddb.on(GetCommand).resolves({ Item: { n: 14_000_000 } })
+    expect(await reserve('u1', PLANS.max, 'animation')).toEqual({ ok: false, reason: 'budget' })
+    ddb.reset()
+    ddb.on(UpdateCommand).resolves({ Attributes: { n: 1 } })
+    expect(await reserve('u1', PLANS.free, 'question')).toMatchObject({ ok: true })
+    expect(ddb.commandCalls(GetCommand)).toHaveLength(0)
+  })
+})
+
+// ---------------- Gemini client ----------------
+describe('streamGemini', () => {
+  const req: GenerateRequest = { model: 'gemini-2.5-flash', contents: [{ role: 'user', parts: [{ text: 'hi' }] }], systemInstruction: 's', temperature: 0.4, maxOutputTokens: 100 }
+  const sse = (...events: unknown[]) => new Response(events.map((e) => `data: ${JSON.stringify(e)}\r\n\r\n`).join(''), { status: 200 })
+  beforeEach(() => {
+    process.env.GEMINI_API_KEY = 'test-key'
+    resetKeyCache()
+  })
+  afterEach(() => {
+    delete process.env.GEMINI_API_KEY
+  })
+
+  async function collect(gen: AsyncGenerator<string, TokenUsage>) {
+    const pieces: string[] = []
+    for (;;) {
+      const s = await gen.next()
+      if (s.done) return { pieces, usage: s.value }
+      pieces.push(s.value)
+    }
+  }
+
+  test('streams text, skips thoughts, returns token counts; key only in the header', async () => {
+    const fetchImpl = vi.fn(async () =>
+      sse(
+        { candidates: [{ content: { parts: [{ text: 'thinking', thought: true }, { text: 'Сайн ' }] } }] },
+        { candidates: [{ content: { parts: [{ text: 'байна' }] }, finishReason: 'STOP' }], usageMetadata: { promptTokenCount: 50, candidatesTokenCount: 7, thoughtsTokenCount: 3 } },
+      ),
+    )
+    const out = await collect(streamGemini(req, undefined, fetchImpl as unknown as typeof fetch))
+    expect(out.pieces.join('')).toBe('Сайн байна')
+    expect(out.usage).toEqual({ prompt: 50, output: 7, thoughts: 3 })
+    const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit]
+    expect(url).not.toContain('test-key')
+    expect((init.headers as Record<string, string>)['x-goog-api-key']).toBe('test-key')
+  })
+
+  test('blocked and quota errors', async () => {
+    const blocked = vi.fn(async () => sse({ promptFeedback: { blockReason: 'SAFETY' } }))
+    await expect(collect(streamGemini(req, undefined, blocked as unknown as typeof fetch))).rejects.toMatchObject({ kind: 'blocked' })
+    const quota = vi.fn(async () => new Response('{}', { status: 429 }))
+    await expect(collect(streamGemini(req, undefined, quota as unknown as typeof fetch))).rejects.toMatchObject({ kind: 'quota' })
+  })
+
+  test('no key configured', async () => {
+    delete process.env.GEMINI_API_KEY
+    await expect(collect(streamGemini(req))).rejects.toMatchObject({ kind: 'config' })
+  })
+})
+
+// ---------------- the whole request ----------------
+describe('handleAi', () => {
+  type Captured = { status?: number; headers?: Record<string, string>; body: string; ended: boolean }
+  const sink = () => {
+    const c: Captured = { body: '', ended: false }
+    const s: Sink = {
+      start: (status, headers) => {
+        c.status = status
+        c.headers = headers
+      },
+      write: (t) => {
+        c.body += t
+      },
+      end: () => {
+        c.ended = true
+      },
+    }
+    return { c, s }
+  }
+  const events = (body: string) =>
+    body
+      .split('\n\n')
+      .filter(Boolean)
+      .map((e) => JSON.parse(e.replace(/^data: /, '')))
+  const body = JSON.stringify({ kind: 'chat', grade: 8, difficulty: 'easy', contents: [{ role: 'user', parts: [{ text: 'Хүч гэж юу вэ?' }] }] })
+  const deps = (stream: Deps['stream']): Deps => ({
+    verify: async (t) => {
+      if (t !== 'good-token-xxxxxxxxxxxxxxxx') throw new Error('bad')
+      return { sub: '1234567', email: 'a@b.c' }
+    },
+    stream,
+    now: () => new Date('2026-12-05T03:00:00Z'),
+  })
+  async function* answer(): AsyncGenerator<string, TokenUsage> {
+    yield 'Хүч бол '
+    yield 'түлхэлт.'
+    return { prompt: 10, output: 5, thoughts: 0 }
+  }
+  const auth = 'Bearer good-token-xxxxxxxxxxxxxxxx'
+
+  beforeEach(() => {
+    ddb.on(GetCommand).resolves({})
+    ddb.on(UpdateCommand).resolves({ Attributes: { n: 1 } })
+    vi.spyOn(console, 'log').mockImplementation(() => {})
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+  })
+
+  test('no token → 401, bad token → 403, bad body → 400', async () => {
+    const a = sink()
+    await handleAi({ body }, a.s, deps(answer))
+    expect(a.c.status).toBe(401)
+    const b = sink()
+    await handleAi({ authorization: 'Bearer wrong-token-xxxxxxxxxxxxxxx', body }, b.s, deps(answer))
+    expect(b.c.status).toBe(403)
+    const c = sink()
+    await handleAi({ authorization: auth, body: '{"kind":"chat"}' }, c.s, deps(answer))
+    expect(c.c.status).toBe(400)
+  })
+
+  test('streams the answer, then the new usage', async () => {
+    const { c, s } = sink()
+    await handleAi({ authorization: auth, body }, s, deps(answer))
+    expect(c.status).toBe(200)
+    expect(c.headers?.['content-type']).toContain('text/event-stream')
+    const ev = events(c.body)
+    expect(ev.slice(0, 2)).toEqual([{ t: 'Хүч бол ' }, { t: 'түлхэлт.' }])
+    expect(ev[2]).toMatchObject({ done: true, usage: { plan: 'free', questions: { limit: 10 } } })
+    expect(c.ended).toBe(true)
+    // nothing from the conversation is logged
+    expect(JSON.stringify((console.log as unknown as { mock: { calls: unknown[] } }).mock.calls)).not.toContain('Хүч')
+  })
+
+  test('after the answer, its real cost is added to the student\'s month', async () => {
+    const { s: sk } = sink()
+    await handleAi({ authorization: auth, body }, sk, deps(answer)) // 10 in + 5 out on the free model
+    const add = ddb.commandCalls(UpdateCommand).find((c) => String(c.args[0].input.Key?.sk).startsWith('c#'))
+    expect(add?.args[0].input).toMatchObject({ Key: { userId: '1234567', sk: 'c#2026-12' }, ExpressionAttributeValues: { ':c': Math.ceil(10 * 0.3 + 5 * 2.5) } })
+  })
+
+  test('limit reached → 429 with usage, Gemini not called', async () => {
+    ddb.on(UpdateCommand).rejects(conditionFailed())
+    const stream = vi.fn(answer)
+    const { c, s } = sink()
+    await handleAi({ authorization: auth, body }, s, deps(stream))
+    expect(c.status).toBe(429)
+    expect(JSON.parse(c.body)).toMatchObject({ error: 'limit', usage: { plan: 'free' } })
+    expect(stream).not.toHaveBeenCalled()
+  })
+
+  test('Gemini fails before any text → error status and the question is given back', async () => {
+    // eslint-disable-next-line require-yield
+    async function* fails(): AsyncGenerator<string, TokenUsage> {
+      throw new AiError('blocked', 'Blocked')
+    }
+    const { c, s } = sink()
+    await handleAi({ authorization: auth, body }, s, deps(fails))
+    expect(c.status).toBe(422)
+    expect(JSON.parse(c.body)).toEqual({ error: 'blocked' })
+    const refunds = ddb.commandCalls(UpdateCommand).filter((x) => x.args[0].input.ExpressionAttributeValues?.[':minus'] === -1)
+    expect(refunds.length).toBeGreaterThan(0)
+  })
+
+  test('Gemini fails mid-answer → error event, the student keeps what arrived', async () => {
+    async function* half(): AsyncGenerator<string, TokenUsage> {
+      yield 'Хүч '
+      throw new AiError('network', 'cut')
+    }
+    const { c, s } = sink()
+    await handleAi({ authorization: auth, body }, s, deps(half))
+    expect(c.status).toBe(200)
+    expect(events(c.body)).toEqual([{ t: 'Хүч ' }, { error: 'network' }])
+  })
+
+  describe('backup model when the best one is overloaded or slow', () => {
+    const proUser = () => ddb.on(GetCommand, { Key: { userId: '1234567', sk: 'plan' } }).resolves({ Item: { plan: 'pro', until: '2099-01-01T00:00:00Z' } })
+
+    test('best model overloaded (503) → answered by the standard model, best share given back', async () => {
+      proUser()
+      const models: string[] = []
+      const stream: Deps['stream'] = (req) => {
+        models.push(req.model)
+        if (req.model === 'gemini-3.8-flash')
+          return (async function* (): AsyncGenerator<string, TokenUsage> {
+            throw new AiError('server', 'Gemini 503', 503)
+          })()
+        return answer()
+      }
+      const { c, s } = sink()
+      await handleAi({ authorization: auth, body }, s, deps(stream))
+      expect(models).toEqual(['gemini-3.8-flash', 'gemini-3.5-flash-lite'])
+      expect(c.status).toBe(200)
+      expect(events(c.body).slice(0, 2)).toEqual([{ t: 'Хүч бол ' }, { t: 'түлхэлт.' }])
+      const givenBack = ddb.commandCalls(UpdateCommand).filter((x) => x.args[0].input.ExpressionAttributeValues?.[':minus'] === -1).map((x) => String(x.args[0].input.Key?.sk))
+      expect(givenBack).toEqual(['b#2026-12'])
+    })
+
+    test('best model too slow to start → cancelled, standard model answers', async () => {
+      proUser()
+      const models: string[] = []
+      let cancelled = false
+      const stream: Deps['stream'] = (req, signal) => {
+        models.push(req.model)
+        if (req.model === 'gemini-3.8-flash')
+          return (async function* (): AsyncGenerator<string, TokenUsage> {
+            await new Promise((r) => setTimeout(r, 500))
+            cancelled = !!signal?.aborted
+            yield 'too late'
+            return { prompt: 0, output: 0, thoughts: 0 }
+          })()
+        return answer()
+      }
+      const { c, s } = sink()
+      await handleAi({ authorization: auth, body }, s, { ...deps(stream), firstTextTimeoutMs: 30 })
+      expect(models).toEqual(['gemini-3.8-flash', 'gemini-3.5-flash-lite'])
+      expect(events(c.body)[0]).toEqual({ t: 'Хүч бол ' })
+      await new Promise((r) => setTimeout(r, 520))
+      expect(cancelled).toBe(true)
+    })
+
+    test('free plan: no backup attempt needed, a failure is reported', async () => {
+      const models: string[] = []
+      const stream: Deps['stream'] = (req) => {
+        models.push(req.model)
+        return (async function* (): AsyncGenerator<string, TokenUsage> {
+          throw new AiError('server', 'Gemini 503', 503)
+        })()
+      }
+      const { c, s } = sink()
+      await handleAi({ authorization: auth, body }, s, deps(stream))
+      expect(models).toEqual(['gemini-3.5-flash-lite'])
+      expect(c.status).toBe(502)
+    })
+  })
+
+  test('the plan row is read from the Usage table', async () => {
+    ddb.on(GetCommand, { Key: { userId: '1234567', sk: 'plan' } }).resolves({ Item: { plan: 'pro', until: '2099-01-01T00:00:00Z' } })
+    const { c, s } = sink()
+    await handleAi({ authorization: auth, body: JSON.stringify({ kind: 'animation', lang: 'mn', topic: 'Дүүжин' }) }, s, deps(answer))
+    expect(c.status).toBe(200)
+    expect(ddb.commandCalls(UpdateCommand)[0].args[0].input.Key).toEqual({ userId: '1234567', sk: 'a#2026-12' })
+    expect(ddb.commandCalls(PutCommand)).toHaveLength(0)
+  })
+})

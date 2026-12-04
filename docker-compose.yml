@@ -27,12 +27,44 @@ services:
     ports:
       - "8080:80"
 
-  # Placeholder for the AWS SAM / DynamoDB Local backend (Prompt 10).
-  # Start with: docker compose --profile backend up
-  backend:
+  # ---- Backend (Prompt 10). Start with: make backend ----
+  # DynamoDB Local: same API as AWS DynamoDB, free, data stays on this computer.
+  dynamodb:
     profiles: ["backend"]
-    image: busybox:1.37
-    command: ["sh", "-c", "echo 'MonPhy backend placeholder: built in Prompt 10' && sleep infinity"]
+    image: amazon/dynamodb-local:latest
+    command: ["-jar", "DynamoDBLocal.jar", "-sharedDb", "-dbPath", "/home/dynamodblocal/data"]
+    ports:
+      - "8000:8000"
+    volumes:
+      - dynamodb_data:/home/dynamodblocal/data
+    user: root
+
+  # Local API: the same Lambda handlers behind a small Node server (verifies real Google tokens).
+  api:
+    profiles: ["backend"]
+    image: node:26-alpine
+    working_dir: /app/backend
+    command: ["sh", "-c", "npm ci --no-fund --no-audit && npm run tables:local && npm run seed:local && npm run dev:local"]
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./backend:/app/backend
+      - backend_node_modules:/app/backend/node_modules
+      # the seed script reads the app's content (single source of truth)
+      - ./frontend/src/content:/app/frontend/src/content:ro
+    environment:
+      - DYNAMODB_ENDPOINT=http://dynamodb:8000
+      - ALLOWED_ORIGINS=http://localhost:5173,http://localhost:8080
+    env_file:
+      - path: ./frontend/.env
+        required: false
+      # MonPhy's own Gemini key for local testing (git-ignored). Only the api container gets it.
+      - path: ./backend/.env
+        required: false
+    depends_on:
+      - dynamodb
 
 volumes:
   frontend_node_modules:
+  backend_node_modules:
+  dynamodb_data:

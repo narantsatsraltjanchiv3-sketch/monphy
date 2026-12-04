@@ -1,0 +1,376 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  MonPhy backend: images in S3 behind CloudFront, content and progress in DynamoDB,
+  Lambda functions behind an HTTP API with a Google ID token authorizer.
+  MonPhy AI: a streaming Lambda (function URL) that answers with MONPHY's own Gemini key, read from
+  SSM Parameter Store. A student's own Gemini key never comes here (that path goes straight to Google).
+
+Parameters:
+  Stage:
+    Type: String
+    Default: dev
+    AllowedPattern: '^[a-z0-9-]{2,12}$'
+    Description: Name of this environment (dev, prod). Used in resource names.
+  GoogleClientId:
+    Type: String
+    AllowedPattern: '^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$'
+    Description: The Web OAuth Client ID from Google Cloud Console (same as VITE_GOOGLE_CLIENT_ID).
+  AllowedOrigins:
+    Type: CommaDelimitedList
+    Default: http://localhost:5173,http://localhost:8080
+    Description: Websites allowed to call the API (CORS). Add your real domain in Prompt 12.
+
+  GeminiKeyParam:
+    Type: String
+    Default: /monphy/dev/gemini-api-key
+    AllowedPattern: '^/[A-Za-z0-9/_.-]{1,200}$'
+    Description: >
+      Name of the SSM Parameter Store SecureString that holds MonPhy's paid Gemini API key.
+      Create it yourself in the AWS console (Systems Manager → Parameter Store). Never put the key here.
+  AiStandardModel:
+    Type: String
+    Default: gemini-3.5-flash-lite
+    Description: Cheaper Gemini model. Free plan, and Pro/Max after their monthly best-model share.
+  AiBestModel:
+    Type: String
+    Default: gemini-3.8-flash
+    Description: Google's newest Flash (better Mongolian physics). Pro/Max questions and all animations.
+  GlobalFreeDailyLimit:
+    Type: Number
+    Default: 20
+    MinValue: 0
+    Description: >
+      Budget guard. All FREE-plan questions for all students together per day (0 = no limit).
+      20 suits a free Gemini key; raise it (e.g. 3000) once the key has paid credit.
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Architectures: [arm64] # cheaper and faster than x86 for this workload
+    MemorySize: 256
+    Timeout: 10
+    Environment:
+      Variables:
+        NODE_OPTIONS: --enable-source-maps
+        IMAGES_TABLE: !Ref ImagesTable
+        FORMULAS_TABLE: !Ref FormulasTable
+        PROGRESS_TABLE: !Ref ProgressTable
+        USAGE_TABLE: !Ref UsageTable
+        IMAGES_BASE_URL: !Sub 'https://${ImagesCdn.DomainName}'
+        GOOGLE_CLIENT_ID: !Ref GoogleClientId
+
+Resources:
+  # ---------------- Images: private S3 bucket, served only through CloudFront ----------------
+  ImagesBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub 'monphy-images-${Stage}-${AWS::AccountId}'
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules: [{ ObjectOwnership: BucketOwnerEnforced }]
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: { SSEAlgorithm: AES256 }
+
+  ImagesOac:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub 'monphy-images-${Stage}'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  ImagesCdn:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: !Sub 'MonPhy images (${Stage})'
+        PriceClass: PriceClass_200 # includes Asia, cheaper than All
+        HttpVersion: http2and3
+        Origins:
+          - Id: images
+            DomainName: !GetAtt ImagesBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt ImagesOac.Id
+            S3OriginConfig: { OriginAccessIdentity: '' }
+        DefaultCacheBehavior:
+          TargetOriginId: images
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD]
+          Compress: true
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6 # Managed-CachingOptimized
+          ResponseHeadersPolicyId: 60669652-455b-4ae9-85a4-c4c02393f86c # Managed-SimpleCORS (lets the app read images for AI attach/download)
+
+  ImagesBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref ImagesBucket
+      PolicyDocument:
+        Statement:
+          - Sid: CloudFrontReadOnly
+            Effect: Allow
+            Principal: { Service: cloudfront.amazonaws.com }
+            Action: s3:GetObject
+            Resource: !Sub '${ImagesBucket.Arn}/*'
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${ImagesCdn}'
+          - Sid: HttpsOnly
+            Effect: Deny
+            Principal: '*'
+            Action: 's3:*'
+            Resource: [!GetAtt ImagesBucket.Arn, !Sub '${ImagesBucket.Arn}/*']
+            Condition: { Bool: { 'aws:SecureTransport': 'false' } }
+
+  # ---------------- DynamoDB (on-demand: pay only for what is used) ----------------
+  ImagesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub 'monphy-images-${Stage}'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: grade, AttributeType: N }
+        - { AttributeName: sk, AttributeType: S }
+      KeySchema:
+        - { AttributeName: grade, KeyType: HASH }
+        - { AttributeName: sk, KeyType: RANGE }
+      SSESpecification: { SSEEnabled: true }
+
+  FormulasTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub 'monphy-formulas-${Stage}'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: topicId, AttributeType: S }
+        - { AttributeName: sk, AttributeType: S }
+      KeySchema:
+        - { AttributeName: topicId, KeyType: HASH }
+        - { AttributeName: sk, KeyType: RANGE }
+      SSESpecification: { SSEEnabled: true }
+
+  ProgressTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain # student data survives a stack delete by mistake
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Sub 'monphy-progress-${Stage}'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: userId, AttributeType: S }
+      KeySchema:
+        - { AttributeName: userId, KeyType: HASH }
+      SSESpecification: { SSEEnabled: true }
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: true }
+
+  UsageTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain # plans students paid for survive a stack delete by mistake
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: !Sub 'monphy-usage-${Stage}'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: userId, AttributeType: S }
+        - { AttributeName: sk, AttributeType: S }
+      KeySchema:
+        - { AttributeName: userId, KeyType: HASH }
+        - { AttributeName: sk, KeyType: RANGE }
+      TimeToLiveSpecification: { AttributeName: expiresAt, Enabled: true } # old daily counters delete themselves
+      SSESpecification: { SSEEnabled: true }
+      PointInTimeRecoverySpecification: { PointInTimeRecoveryEnabled: true }
+
+  # ---------------- HTTP API ----------------
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: $default
+      CorsConfiguration:
+        AllowOrigins: !Ref AllowedOrigins
+        AllowMethods: [GET, PUT, OPTIONS]
+        AllowHeaders: [authorization, content-type]
+        MaxAge: 600
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 50
+        ThrottlingRateLimit: 20 # requests/second for the whole API
+      Auth:
+        DefaultAuthorizer: GoogleAuthorizer
+        Authorizers:
+          GoogleAuthorizer:
+            FunctionArn: !GetAtt AuthorizerFunction.Arn
+            Identity:
+              Headers: [Authorization]
+              ReauthorizeEvery: 300 # cache the decision for 5 minutes per token
+            AuthorizerPayloadFormatVersion: '2.0'
+            EnableSimpleResponses: true
+            EnableFunctionDefaultPermissions: true
+
+  # ---------------- Functions (each with only the permissions it needs) ----------------
+  AuthorizerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub 'monphy-authorizer-${Stage}'
+      CodeUri: ../backend
+      Handler: authorizer.handler
+      LoggingConfig: { LogGroup: !Ref AuthorizerLogs }
+      Policies: [] # no AWS access at all
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties: { Minify: true, Target: es2022, Sourcemap: true, EntryPoints: [src/handlers/authorizer.ts], External: ['@aws-sdk/*'] }
+
+  ImagesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub 'monphy-images-${Stage}'
+      CodeUri: ../backend
+      Handler: images.handler
+      LoggingConfig: { LogGroup: !Ref ImagesLogs }
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:Query, dynamodb:Scan]
+              Resource: !GetAtt ImagesTable.Arn
+      Events:
+        Get: { Type: HttpApi, Properties: { ApiId: !Ref Api, Path: /images, Method: GET } }
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties: { Minify: true, Target: es2022, Sourcemap: true, EntryPoints: [src/handlers/images.ts], External: ['@aws-sdk/*'] }
+
+  FormulasFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub 'monphy-formulas-${Stage}'
+      CodeUri: ../backend
+      Handler: formulas.handler
+      LoggingConfig: { LogGroup: !Ref FormulasLogs }
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:Query, dynamodb:Scan]
+              Resource: !GetAtt FormulasTable.Arn
+      Events:
+        Get: { Type: HttpApi, Properties: { ApiId: !Ref Api, Path: /formulas, Method: GET } }
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties: { Minify: true, Target: es2022, Sourcemap: true, EntryPoints: [src/handlers/formulas.ts], External: ['@aws-sdk/*'] }
+
+  ProgressFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub 'monphy-progress-${Stage}'
+      CodeUri: ../backend
+      Handler: progress.handler
+      LoggingConfig: { LogGroup: !Ref ProgressLogs }
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:UpdateItem]
+              Resource: !GetAtt ProgressTable.Arn
+      Events:
+        Get: { Type: HttpApi, Properties: { ApiId: !Ref Api, Path: /progress, Method: GET } }
+        Put: { Type: HttpApi, Properties: { ApiId: !Ref Api, Path: /progress, Method: PUT } }
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties: { Minify: true, Target: es2022, Sourcemap: true, EntryPoints: [src/handlers/progress.ts], External: ['@aws-sdk/*'] }
+
+  UsageFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub 'monphy-usage-${Stage}'
+      CodeUri: ../backend
+      Handler: usage.handler
+      LoggingConfig: { LogGroup: !Ref UsageLogs }
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:GetItem]
+              Resource: !GetAtt UsageTable.Arn
+      Events:
+        Get: { Type: HttpApi, Properties: { ApiId: !Ref Api, Path: /usage, Method: GET } }
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties: { Minify: true, Target: es2022, Sourcemap: true, EntryPoints: [src/handlers/usage.ts], External: ['@aws-sdk/*'] }
+
+  # MonPhy AI: its own URL because API Gateway can't stream answers. It checks the Google token itself.
+  AiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub 'monphy-ai-${Stage}'
+      CodeUri: ../backend
+      Handler: ai.handler
+      MemorySize: 512
+      Timeout: 120 # animations can take a minute
+      LoggingConfig: { LogGroup: !Ref AiLogs }
+      Environment:
+        Variables:
+          GEMINI_KEY_PARAM: !Ref GeminiKeyParam
+          AI_STANDARD_MODEL: !Ref AiStandardModel
+          AI_BEST_MODEL: !Ref AiBestModel
+          AI_GLOBAL_FREE_DAILY_LIMIT: !Ref GlobalFreeDailyLimit
+      FunctionUrlConfig:
+        AuthType: NONE # the Google ID token is verified inside the function
+        InvokeMode: RESPONSE_STREAM
+        Cors:
+          AllowOrigins: !Ref AllowedOrigins
+          AllowMethods: [POST]
+          AllowHeaders: [authorization, content-type]
+          MaxAge: 600
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:GetItem, dynamodb:UpdateItem]
+              Resource: !GetAtt UsageTable.Arn
+            - Effect: Allow
+              Action: [ssm:GetParameter]
+              Resource: !Sub 'arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter${GeminiKeyParam}'
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties: { Minify: true, Target: es2022, Sourcemap: true, EntryPoints: [src/handlers/ai.ts], External: ['@aws-sdk/*'] }
+
+  # ---------------- Logs: kept 14 days to keep costs low ----------------
+  AuthorizerLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: { LogGroupName: !Sub '/aws/lambda/monphy-authorizer-${Stage}', RetentionInDays: 14 }
+  ImagesLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: { LogGroupName: !Sub '/aws/lambda/monphy-images-${Stage}', RetentionInDays: 14 }
+  FormulasLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: { LogGroupName: !Sub '/aws/lambda/monphy-formulas-${Stage}', RetentionInDays: 14 }
+  ProgressLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: { LogGroupName: !Sub '/aws/lambda/monphy-progress-${Stage}', RetentionInDays: 14 }
+  UsageLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: { LogGroupName: !Sub '/aws/lambda/monphy-usage-${Stage}', RetentionInDays: 14 }
+  AiLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: { LogGroupName: !Sub '/aws/lambda/monphy-ai-${Stage}', RetentionInDays: 14 }
+
+Outputs:
+  ApiUrl:
+    Description: Put this in frontend/.env as VITE_API_BASE_URL
+    Value: !Sub 'https://${Api}.execute-api.${AWS::Region}.amazonaws.com'
+  AiUrl:
+    Description: Put this in frontend/.env as VITE_AI_URL
+    Value: !GetAtt AiFunctionUrl.FunctionUrl
+  ImagesCdnUrl:
+    Description: CloudFront URL for images
+    Value: !Sub 'https://${ImagesCdn.DomainName}'
+  ImagesBucketName:
+    Description: Upload images here (IMAGES_BUCKET for npm run seed:aws)
+    Value: !Ref ImagesBucket
+  ImagesTableName:
+    Value: !Ref ImagesTable
+  FormulasTableName:
+    Value: !Ref FormulasTable
+  ProgressTableName:
+    Value: !Ref ProgressTable
+  UsageTableName:
+    Value: !Ref UsageTable
