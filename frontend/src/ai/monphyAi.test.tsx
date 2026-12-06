@@ -178,7 +178,7 @@ test('plans screen: three monthly plans, the current one marked, and the student
   expect(cards[2]).toHaveTextContent('Өдөрт 80 асуулт')
   expect(cards[2]).toHaveTextContent('Сард 100 хөдөлгөөнт дүрс')
   expect(cards[0]).toHaveTextContent('Энгийн Gemini загвар')
-  expect(cards[1]).toHaveTextContent('сард эхний 150 асуулт')
+  expect(cards[1]).toHaveTextContent('сард 150 хүнд бодлого')
   expect(screen.getByText(testUser.id)).toBeInTheDocument()
 })
 

@@ -27,6 +27,7 @@ project. Each step was built, tested and checked in a real browser before the ne
 | — | Extra features | Tools, dictionary, daily tip, dark mode, offline mode, vectors topic, safety page | ✅ Done |
 | — | MonPhy AI and plans | AI on MonPhy's key, free 10/day, Pro $5 / Max $15 a month, usage counter, Plans screen, own-key option | 🟡 Built and tested locally; payments (QPay) not yet |
 | 11 | Postman tests | API test collection run with Newman, locally and on GitHub Actions | ✅ Done |
+| — | Smart model choice (ML) | Logistic-regression model sends easy questions to the cheaper AI; 96% right on unseen questions ([ml-router.md](ml-router.md)) | ✅ Done |
 | 12 | Release | Deploy, CI/CD, PWA polish, accessibility, privacy page, mobile plan | ⬜ Not started |
 
 ## 2. Timeline
@@ -47,7 +48,8 @@ project. Each step was built, tested and checked in a real browser before the ne
 | 2026-12-02 | Extra features: tools, dictionary, daily tip, dark mode, offline mode, vectors, safety page | `0b0c29e` |
 | 2026-12-05 | MonPhy AI: server AI with plans and limits (decision 0016) | `c4bf909`, `0b0c29e` |
 | 2026-12-05 | Answer styles and "make an animation" button | `46ef7cd` |
-| 2026-12-05 | Step 11: Postman collection + Newman + GitHub Actions | this commit |
+| 2026-12-05 | Step 11: Postman collection + Newman + GitHub Actions | `29dcd36` |
+| 2026-12-06 | Smart model choice: easy/hard ML model (decision 0017) | this commit |
 
 ## 3. What the app contains today
 

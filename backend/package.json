@@ -12,7 +12,8 @@
     "seed:local": "tsx scripts/seed.ts --target local",
     "seed:aws": "tsx scripts/seed.ts --target aws",
     "plan": "tsx scripts/set-plan.ts",
-    "test:api": "tsx scripts/api-test.ts"
+    "test:api": "tsx scripts/api-test.ts",
+    "train:router": "tsx scripts/train-router.ts"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1181.0",

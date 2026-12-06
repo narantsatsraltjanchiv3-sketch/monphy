@@ -37,6 +37,10 @@ export const env = {
   get standardModel() {
     return read('AI_STANDARD_MODEL') || 'gemini-3.5-flash-lite'
   },
+  /** Smart model choice (Pro/Max): easy questions → standard model. 'off' = every question uses the best model. */
+  get smartRouting() {
+    return read('AI_SMART_ROUTING', 'on') !== 'off'
+  },
   /** If the best model hasn't started answering after this long, use the standard model (ms). */
   get firstTextTimeoutMs() {
     const n = Number(read('AI_FIRST_TEXT_TIMEOUT_MS', '20000'))

@@ -1,0 +1,56 @@
+{"label":"easy","text":"Цахилгаан эсэргүүцэл гэж юу вэ?"}
+{"label":"easy","text":"Ньютоны нэгдүгээр хууль юу вэ?"}
+{"label":"easy","text":"Импульсийн нэгж юу вэ?"}
+{"label":"easy","text":"54 км/ц-ийг м/с-д шилжүүл"}
+{"label":"easy","text":"4 кг масстай биед 20 Н хүч үйлчилбэл хурдатгал хэд вэ?"}
+{"label":"easy","text":"Дуу гэж юу вэ?"}
+{"label":"easy","text":"Гүйдлийн хүч 2 А, хугацаа 5 с бол цэнэг хэд вэ?"}
+{"label":"easy","text":"Ууршилт гэж юу вэ?"}
+{"label":"easy","text":"Электрон ямар цэнэгтэй вэ?"}
+{"label":"easy","text":"Бие усанд хөвөх нөхцөл юу вэ?"}
+{"label":"easy","text":"Хурдатгалын томьёог бич"}
+{"label":"easy","text":"Ойлт ба хугарлын ялгаа юу вэ?"}
+{"label":"easy","text":"100 К хэдэн °C вэ?"}
+{"label":"easy","text":"Чадал гэж юу вэ?"}
+{"label":"easy","text":"Гэрэл вакуумд тархах уу?"}
+{"label":"easy","text":"Хүч 50 Н, зам 4 м бол ажил хэд вэ?"}
+{"label":"easy","text":"Соронзон туйл хэд байдаг вэ?"}
+{"label":"easy","text":"Ойлгосонгүй, жишээ өгөөч"}
+{"label":"easy","text":"What is gravity?"}
+{"label":"easy","text":"What is the unit of frequency?"}
+{"label":"easy","text":"A runner covers 400 m in 50 s. Find the average speed."}
+{"label":"easy","text":"What is potential energy?"}
+{"label":"easy","text":"Define resistance."}
+{"label":"easy","text":"What is the formula for pressure?"}
+{"label":"easy","text":"What is an isotope?"}
+{"label":"easy","text":"What does an ammeter measure?"}
+{"label":"easy","text":"What is the acceleration due to gravity on Earth?"}
+{"label":"easy","text":"dalgion gej yu ve"}
+{"label":"easy","text":"huchdel gej yu ve"}
+{"label":"easy","text":"nyagtiin tomyo yu ve"}
+{"label":"hard","text":"Бөмбөгийг 15 м/с хурдтай босоо дээш шидэв. Хамгийн их өндөр, буцаж ирэх хугацаа, 1 с-ийн дараах хурдыг ол."}
+{"label":"hard","text":"3 кг масстай бие 20° налуу дээр 12 Н хүчээр татагдаж байна, үрэлтийн коэффициент 0.1. Хурдатгалыг ол."}
+{"label":"hard","text":"10 Ом ба 15 Ом зэрэгцээ, тэдгээрт 5 Ом цуваа холбогдсон. 24 В-д залгавал гүйдэл, хүчдэл бүрийг ол."}
+{"label":"hard","text":"2 л усыг 15°C-аас 100°C хүртэл халааж, 10%-ийг ууршуулахад шаардах энергийг ол."}
+{"label":"hard","text":"Бие 80 м өндөр цамхгаас хэвтээ чиглэлд 15 м/с хурдтай шидэгдэв. Хэдэн секундэд унах, хэр хол очих, газарт хүрэх хурдыг ол."}
+{"label":"hard","text":"6 кг ба 4 кг бие 3 м/с ба -2 м/с хурдтай уян бусаар мөргөлдөв. Дундын хурд ба алдагдсан кинетик энергийг ол."}
+{"label":"hard","text":"Сарны тойрог замын радиус 384000 км, үе 27.3 хоног. Дэлхийн массыг ол."}
+{"label":"hard","text":"Трансформаторын анхдагч ороомог 500 ороодостой, хоёрдогч 25, оролт 220 В, ачаалал 10 Ом. Гүйдлүүд ба чадлыг ол."}
+{"label":"hard","text":"Налуугаар өнхөрсөн цул цилиндр ба гулссан хайрцгийн доод цэг дээрх хурдыг харьцуул, яагаад өөр вэ?"}
+{"label":"hard","text":"Хэлбэлзлийн тэгшитгэл x = 0.05 cos(4πt). Далайц, үе, хамгийн их хурд ба хурдатгалыг ол, t = 0.1 с-д байрлалыг ол."}
+{"label":"hard","text":"k = 400 Н/м пүршийг 0.2 м шахаж 0.1 кг бөмбөг буудав. Босоо дээш хэр өндөрт хүрэх вэ?"}
+{"label":"hard","text":"Рентген хоолойн 30 кВ хүчдэлд ялгарах хамгийн богино долгионы урт ба фотоны энергийг ол."}
+{"label":"hard","text":"A 2 kg block on a table is connected over a pulley to a hanging 1 kg mass. Friction coefficient 0.2. Find the acceleration and tension."}
+{"label":"hard","text":"A car moving at 25 m/s brakes at 5 m/s². The reaction time is 0.8 s. Find the total stopping distance."}
+{"label":"hard","text":"A 500 W heater warms 2 kg of water from 20°C. If 20% of the heat is lost, how long does it take to reach 80°C?"}
+{"label":"hard","text":"A planet has twice Earth's mass and half its radius. Find g on that planet and the escape velocity."}
+{"label":"hard","text":"A ball rolls off a 1.2 m high table and lands 1.6 m away. Find its launch speed and impact velocity."}
+{"label":"hard","text":"Charges of +2 μC, -3 μC and +4 μC sit at the corners of an equilateral triangle with side 0.1 m. Find the net force on the +4 μC charge."}
+{"label":"hard","text":"Derive the thin lens equation from similar triangles."}
+{"label":"hard","text":"A 1000 kg rocket burns fuel at 10 kg/s with exhaust speed 2000 m/s. Find the thrust and initial acceleration."}
+{"label":"hard","text":"Explain why a spinning skater speeds up when pulling the arms in, and find the new angular speed if the moment of inertia halves from 3 rad/s."}
+{"label":"hard","text":"A 100-turn loop of area 0.04 m² rotates at 50 Hz in a 0.3 T field. Find the max emf and rms voltage."}
+{"label":"hard","text":"An ideal gas at 2 atm and 300 K expands isothermally from 1 L to 4 L. Find the work done and the heat absorbed."}
+{"label":"hard","text":"mashin 0-ees 100 km/c hurdend 8 sekundiin dotor hurdeh bol hurdatgal bolon yavsan zamiig ol"}
+{"label":"hard","text":"6 om 3 om zeregtsee holbogdson, 9V baigaa uyd salaa bureer guidel bolon niit chadliig ol"}
+{"label":"hard","text":"biyg 45 gradusaar 30 m/s hurdtai shidvel hed metr hol unah, hed sekund nisehiig ol"}

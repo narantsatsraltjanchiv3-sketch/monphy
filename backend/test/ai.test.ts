@@ -408,6 +408,8 @@ describe('handleAi', () => {
 
   describe('backup model when the best one is overloaded or slow', () => {
     const proUser = () => ddb.on(GetCommand, { Key: { userId: '1234567', sk: 'plan' } }).resolves({ Item: { plan: 'pro', until: '2099-01-01T00:00:00Z' } })
+    // a hard question, so smart model choice picks the best model first
+    const body = JSON.stringify({ kind: 'chat', grade: 9, difficulty: 'medium', contents: [{ role: 'user', parts: [{ text: '2 кг ба 3 кг ачааг утсаар холбож дамар дээгүүр өлгөв. Хурдатгал болон утасны татах хүчийг ол.' }] }] })
 
     test('best model overloaded (503) → answered by the standard model, best share given back', async () => {
       proUser()
@@ -464,6 +466,51 @@ describe('handleAi', () => {
       await handleAi({ authorization: auth, body }, s, deps(stream))
       expect(models).toEqual(['gemini-3.5-flash-lite'])
       expect(c.status).toBe(502)
+    })
+  })
+
+  describe('smart model choice (Pro/Max)', () => {
+    const proUser = () => ddb.on(GetCommand, { Key: { userId: '1234567', sk: 'plan' } }).resolves({ Item: { plan: 'pro', until: '2099-01-01T00:00:00Z' } })
+    const ask = (text: string) => JSON.stringify({ kind: 'chat', grade: 9, difficulty: 'medium', contents: [{ role: 'user', parts: [{ text }] }] })
+    const run = async (text: string) => {
+      const models: string[] = []
+      const stream: Deps['stream'] = (req) => {
+        models.push(req.model)
+        return answer()
+      }
+      const { c, s } = sink()
+      await handleAi({ authorization: auth, body: ask(text) }, s, deps(stream))
+      expect(c.status).toBe(200)
+      const bestShare = ddb.commandCalls(UpdateCommand).filter((x) => String(x.args[0].input.Key?.sk).startsWith('b#'))
+      return { models, bestShareUsed: bestShare.length > 0 }
+    }
+    afterEach(() => {
+      delete process.env.AI_SMART_ROUTING
+    })
+
+    test('easy question → standard model, monthly best share not used', async () => {
+      proUser()
+      expect(await run('Хүч гэж юу вэ?')).toEqual({ models: ['gemini-3.5-flash-lite'], bestShareUsed: false })
+    })
+
+    test('hard question → best model', async () => {
+      proUser()
+      const r = await run('Биеийг 30° өнцгөөр 20 м/с хурдтай шидэв. Хамгийн их өндөр, нислэгийн хугацаа, тусах зайг ол.')
+      expect(r).toEqual({ models: ['gemini-3.8-flash'], bestShareUsed: true })
+    })
+
+    test('AI_SMART_ROUTING=off → every Pro question uses the best model', async () => {
+      proUser()
+      process.env.AI_SMART_ROUTING = 'off'
+      expect(await run('Хүч гэж юу вэ?')).toEqual({ models: ['gemini-3.8-flash'], bestShareUsed: true })
+    })
+
+    test('the log has the probability, never the question', async () => {
+      proUser()
+      await run('Хүч гэж юу вэ?')
+      const logged = JSON.stringify((console.log as unknown as { mock: { calls: unknown[] } }).mock.calls)
+      expect(logged).toContain('pHard')
+      expect(logged).not.toContain('Хүч гэж')
     })
   })
 

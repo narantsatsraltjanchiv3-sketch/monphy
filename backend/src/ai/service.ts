@@ -16,6 +16,7 @@ import { AiError, streamGemini, type GenerateRequest, type StreamFn } from './ge
 import { animationPrompt, buildSystemInstruction, diagramPrompt, VISUAL_SYSTEM } from './prompts'
 import { parseAiRequest, type AiRequest } from './request'
 import { costMicros } from './pricing'
+import { routeChat, type Route } from './router/router'
 import { addCost, getPlan, getUsage, reserve, type Meter } from './usage'
 
 export interface Sink {
@@ -120,7 +121,10 @@ export async function handleAi(input: { authorization?: string; body?: string; s
   const req = parsed.value
   const meter = meterFor(req)
 
-  // 3. Take one from their allowance
+  // 3. Smart model choice: is it an easy question? (only matters on Pro/Max; free always uses standard)
+  const route: Route | null = req.kind === 'chat' && env.smartRouting ? routeChat(req.contents) : null
+
+  // 4. Take one from their allowance
   const now = deps.now()
   let refund: () => Promise<void>
   let giveBackBest: () => Promise<void>
@@ -129,7 +133,7 @@ export async function handleAi(input: { authorization?: string; body?: string; s
   try {
     const { plan } = await getPlan(user.sub, now)
     planId = plan.id
-    const r = await reserve(user.sub, plan, meter, now)
+    const r = await reserve(user.sub, plan, meter, now, { wantBest: route ? route.hard : true })
     if (!r.ok) return sendJson(sink, 429, { error: r.reason, usage: await getUsage(user.sub, now) })
     refund = r.refund
     giveBackBest = r.refundBest
@@ -139,7 +143,7 @@ export async function handleAi(input: { authorization?: string; body?: string; s
     return sendJson(sink, 500, { error: 'server_error' })
   }
 
-  // 4. Ask Gemini and stream the answer. If the best model is overloaded or too slow to start,
+  // 5. Ask Gemini and stream the answer. If the best model is overloaded or too slow to start,
   //    answer with the standard model instead (and give the best-model share back).
   const started = Date.now()
   const attempts = best ? [buildGeminiRequest(req, true), buildGeminiRequest(req, false)] : [buildGeminiRequest(req, false)]
@@ -169,7 +173,7 @@ export async function handleAi(input: { authorization?: string; body?: string; s
             const cost = costMicros(gen.model, step.value)
             await addCost(user.sub, cost, now)
             event({ done: true, usage: await getUsage(user.sub, deps.now()) })
-            log({ kind: req.kind, model: gen.model, plan: planId, fallback: i > 0, ms: Date.now() - started, costUsd: cost / 1e6, ...step.value })
+            log({ kind: req.kind, model: gen.model, plan: planId, fallback: i > 0, pHard: route ? Math.round(route.p * 100) / 100 : undefined, ms: Date.now() - started, costUsd: cost / 1e6, ...step.value })
             break
           }
           begin()

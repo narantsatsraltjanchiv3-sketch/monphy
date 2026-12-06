@@ -22,3 +22,4 @@ rejected, and the consequences (good and bad). This format is called an
 | [0014](0014-no-quiz-no-ads.md) | No quiz feature, no advertising | Accepted |
 | [0015](0015-testing-strategy.md) | Testing strategy | Accepted |
 | [0016](0016-monphy-ai-plans.md) | MonPhy AI: our own paid key, 10 free questions a day, monthly Pro/Max plans | Accepted |
+| [0017](0017-smart-model-choice.md) | Smart model choice: an ML model sends easy questions to the cheaper AI | Accepted |

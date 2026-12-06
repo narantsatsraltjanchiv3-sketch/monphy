@@ -465,7 +465,7 @@
     "ownAbout": "Get a free key from Google AI Studio and connect it: MonPhy sets no limits. The key is stored encrypted on your device only.",
     "ownLink": "Connect a key",
     "usedBest": "Newest Gemini Flash: {{left}} of {{limit}} questions left this month",
-    "bestModel": "Newest Gemini Flash for the first {{n}} questions a month (better at Mongolian physics)",
+    "bestModel": "Newest Gemini Flash for {{n}} hard problems a month (better at Mongolian physics). Simple questions don't count.",
     "standardModel": "Standard Gemini model",
     "monthUse": "AI use this month: {{percent}}%",
     "monthUseLabel": "AI use this month",

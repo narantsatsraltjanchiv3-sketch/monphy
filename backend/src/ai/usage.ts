@@ -108,7 +108,7 @@ export type ReserveResult =
  * - free_cap:      all free questions for today across MonPhy are used (protects the budget /
  *                  the free Gemini key's daily quota). Paid plans are not affected.
  */
-export async function reserve(userId: string, plan: Plan, meter: Meter, now = new Date()): Promise<ReserveResult> {
+export async function reserve(userId: string, plan: Plan, meter: Meter, now = new Date(), opts: { wantBest?: boolean } = {}): Promise<ReserveResult> {
   const limit = limitOf(plan, meter)
   if (limit <= 0) return { ok: false, reason: 'plan_required' }
   if (plan.costCapUsd !== null && (await spentMicros(userId, now)) >= usdToMicros(plan.costCapUsd))
@@ -128,10 +128,11 @@ export async function reserve(userId: string, plan: Plan, meter: Meter, now = ne
     }
   }
 
-  // Best model: always for animations (paid plans only); for questions while this month's share lasts
+  // Best model: always for animations (paid plans only); for questions while this month's share lasts.
+  // wantBest = false: smart model choice found an easy question → standard model, share not used.
   let bestSk: string | null = null
   let best = meter === 'animation'
-  if (meter === 'question' && plan.bestPerMonth > 0) {
+  if (meter === 'question' && plan.bestPerMonth > 0 && opts.wantBest !== false) {
     const sk2 = `b#${monthKey(now)}`
     if ((await increment(userId, sk2, plan.bestPerMonth, expiry('animation', now))) !== null) {
       bestSk = sk2
