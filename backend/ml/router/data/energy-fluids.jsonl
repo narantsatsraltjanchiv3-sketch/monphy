@@ -1,0 +1,199 @@
+{"text": "Механик ажил гэж юу вэ?", "label": "easy", "why": "concept", "topic": "work-energy", "grade": 7, "split": "train"}
+{"text": "Кинетик энерги гэж юу вэ?", "label": "easy", "why": "concept", "topic": "work-energy", "grade": 8, "split": "train"}
+{"text": "Потенциал энергийн томьёо юу вэ?", "label": "easy", "why": "concept", "topic": "work-energy", "grade": 8, "split": "test"}
+{"text": "Чадлын нэгж юу вэ?", "label": "easy", "why": "concept", "topic": "work-energy", "grade": 8, "split": "train"}
+{"text": "Джоуль гэдэг нэгжийг тайлбарлаж өгөөч", "label": "easy", "why": "concept", "topic": "work-energy", "grade": 8, "split": "train"}
+{"text": "Энерги хадгалагдах хууль юу гэж заадаг вэ?", "label": "easy", "why": "concept", "topic": "work-energy", "grade": 9, "split": "train"}
+{"text": "Импульс гэж юу вэ? Томьёо нь ямар вэ?", "label": "easy", "why": "concept", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "Хүчний импульс гэж юуг хэлэх вэ?", "label": "easy", "why": "concept", "topic": "work-energy", "grade": 10, "split": "test"}
+{"text": "Импульс хадгалагдах хууль", "label": "easy", "why": "concept", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "Ашигт үйлийн коэффициент гэж юу вэ?", "label": "easy", "why": "concept", "topic": "work-energy", "grade": 8, "split": "train"}
+{"text": "Хөшүүргийн тэнцвэрийн нөхцөл юу вэ?", "label": "easy", "why": "concept", "topic": "statics-rotation", "grade": 7, "split": "train"}
+{"text": "Хүчний момент гэж юу вэ?", "label": "easy", "why": "concept", "topic": "statics-rotation", "grade": 9, "split": "train"}
+{"text": "Хүчний мөр гэж юу вэ?", "label": "easy", "why": "concept", "topic": "statics-rotation", "grade": 7, "split": "test"}
+{"text": "Хүндийн төв гэж юу вэ?", "label": "easy", "why": "concept", "topic": "statics-rotation", "grade": 8, "split": "train"}
+{"text": "Тогтвортой тэнцвэр гэж юу вэ?", "label": "easy", "why": "concept", "topic": "statics-rotation", "grade": 9, "split": "train"}
+{"text": "Инерцийн момент гэж юу вэ?", "label": "easy", "why": "concept", "topic": "statics-rotation", "grade": 11, "split": "train"}
+{"text": "Өнцөг хурдны нэгж юу вэ?", "label": "easy", "why": "concept", "topic": "statics-rotation", "grade": 10, "split": "train"}
+{"text": "Импульсийн момент хадгалагдах хууль юу вэ?", "label": "easy", "why": "concept", "topic": "statics-rotation", "grade": 11, "split": "test"}
+{"text": "Хөдөлгөөнгүй дамар хүчинд хожуулдаг уу?", "label": "easy", "why": "concept", "topic": "work-energy", "grade": 7, "split": "train"}
+{"text": "Хөдөлгөөнт дамар хэдэн дахин хүчинд хожуулдаг вэ?", "label": "easy", "why": "concept", "topic": "work-energy", "grade": 7, "split": "train"}
+{"text": "Механикийн алтан дүрэм гэж юу вэ?", "label": "easy", "why": "concept", "topic": "work-energy", "grade": 7, "split": "train"}
+{"text": "Даралт гэж юу вэ?", "label": "easy", "why": "concept", "topic": "fluids", "grade": 7, "split": "train"}
+{"text": "Паскаль гэдэг нэгж юуг хэмждэг вэ?", "label": "easy", "why": "concept", "topic": "fluids", "grade": 7, "split": "test"}
+{"text": "Шингэний даралтын томьёо", "label": "easy", "why": "concept", "topic": "fluids", "grade": 7, "split": "train"}
+{"text": "Паскалийн хууль юу гэж заадаг вэ?", "label": "easy", "why": "concept", "topic": "fluids", "grade": 7, "split": "train"}
+{"text": "Архимедийн хүч гэж юу вэ?", "label": "easy", "why": "concept", "topic": "fluids", "grade": 8, "split": "train"}
+{"text": "Харилцах савны зарчим юу вэ?", "label": "easy", "why": "concept", "topic": "fluids", "grade": 7, "split": "train"}
+{"text": "Атмосферийн хэвийн даралт хэдэн Па вэ?", "label": "easy", "why": "concept", "topic": "fluids", "grade": 7, "split": "test"}
+{"text": "Бернуллийн тэгшитгэлийг бичээд өгөөч", "label": "easy", "why": "concept", "topic": "fluids", "grade": 10, "split": "train"}
+{"text": "Урсгалын тасралтгүйн тэгшитгэл гэж юу вэ?", "label": "easy", "why": "concept", "topic": "fluids", "grade": 10, "split": "train"}
+{"text": "Гидравлик пресс ямар зарчмаар ажилладаг вэ?", "label": "easy", "why": "concept", "topic": "fluids", "grade": 7, "split": "train"}
+{"text": "Биет шингэнд хөвөх нөхцөл юу вэ?", "label": "easy", "why": "concept", "topic": "fluids", "grade": 8, "split": "train"}
+{"text": "Уян харимхай хэв гажилтын потенциал энергийн томьёо", "label": "easy", "why": "concept", "topic": "work-energy", "grade": 9, "split": "test"}
+{"text": "Ажил сөрөг утгатай байж болох уу?", "label": "easy", "why": "concept", "topic": "work-energy", "grade": 9, "split": "train"}
+{"text": "1 кВт·ц хэдэн джоультай тэнцүү вэ?", "label": "easy", "why": "concept", "topic": "work-energy", "grade": 8, "split": "train"}
+{"text": "Биеийн тэнцвэрийн хоёр нөхцөлийг нэрлэ", "label": "easy", "why": "concept", "topic": "statics-rotation", "grade": 9, "split": "train"}
+{"text": "kinetic energi gej yu ve", "label": "easy", "why": "concept", "topic": "work-energy", "grade": 8, "split": "train"}
+{"text": "chadal gej yu ve, negj n yu ve", "label": "easy", "why": "concept", "topic": "work-energy", "grade": 8, "split": "test"}
+{"text": "impuls hadgalagdah huuli yu gej zaadag ve", "label": "easy", "why": "concept", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "daralt gej yu ve", "label": "easy", "why": "concept", "topic": "fluids", "grade": 7, "split": "train"}
+{"text": "arhimediin huch gej yu ve", "label": "easy", "why": "concept", "topic": "fluids", "grade": 8, "split": "train"}
+{"text": "huchnii moment gej yu ve", "label": "easy", "why": "concept", "topic": "statics-rotation", "grade": 9, "split": "train"}
+{"text": "hushuurgiin tentsveriin nuhtsul yu ve", "label": "easy", "why": "concept", "topic": "work-energy", "grade": 7, "split": "test"}
+{"text": "bernulliin huuli yu ve", "label": "easy", "why": "concept", "topic": "fluids", "grade": 10, "split": "train"}
+{"text": "What is mechanical work?", "label": "easy", "why": "concept", "topic": "work-energy", "grade": 8, "split": "train"}
+{"text": "What is the unit of power?", "label": "easy", "why": "concept", "topic": "work-energy", "grade": 8, "split": "train"}
+{"text": "State the law of conservation of momentum", "label": "easy", "why": "concept", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "What is torque?", "label": "easy", "why": "concept", "topic": "statics-rotation", "grade": 9, "split": "test"}
+{"text": "What is buoyant force?", "label": "easy", "why": "concept", "topic": "fluids", "grade": 8, "split": "train"}
+{"text": "Define pressure and give its SI unit", "label": "easy", "why": "concept", "topic": "fluids", "grade": 7, "split": "train"}
+{"text": "What is moment of inertia?", "label": "easy", "why": "concept", "topic": "statics-rotation", "grade": 11, "split": "train"}
+{"text": "Яагаад төмөр хөлөг онгоц живдэггүй вэ?", "label": "easy", "why": "why", "topic": "fluids", "grade": 8, "split": "train"}
+{"text": "Яагаад хурц хутгаар амархан зүсдэг вэ?", "label": "easy", "why": "why", "topic": "fluids", "grade": 7, "split": "train"}
+{"text": "Яагаад өндөрт гарах тусам агаарын даралт буурдаг вэ?", "label": "easy", "why": "why", "topic": "fluids", "grade": 7, "split": "test"}
+{"text": "Яагаад усанд гүн шумбахад чих өвддөг вэ?", "label": "easy", "why": "why", "topic": "fluids", "grade": 7, "split": "train"}
+{"text": "Яагаад хаалганы бариулыг нугаснаас хол хийдэг вэ?", "label": "easy", "why": "why", "topic": "statics-rotation", "grade": 8, "split": "train"}
+{"text": "Яагаад уран гулгагч гараа биедээ ойртуулахад хурдан эргэдэг вэ?", "label": "easy", "why": "why", "topic": "statics-rotation", "grade": 11, "split": "train"}
+{"text": "Яагаад буу буудахад ухарч цохидог вэ?", "label": "easy", "why": "why", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "Яагаад налуу зам ашиглахад бага хүч шаардагддаг вэ?", "label": "easy", "why": "why", "topic": "work-energy", "grade": 7, "split": "test"}
+{"text": "Яагаад трактор өргөн гинжтэй байдаг вэ?", "label": "easy", "why": "why", "topic": "fluids", "grade": 7, "split": "train"}
+{"text": "Яагаад онгоцны далавч өргөх хүч үүсгэдэг вэ?", "label": "easy", "why": "why", "topic": "fluids", "grade": 10, "split": "train"}
+{"text": "Яагаад өндөр ачаатай машин эргэлтэнд амархан хөмөрдөг вэ?", "label": "easy", "why": "why", "topic": "statics-rotation", "grade": 9, "split": "train"}
+{"text": "Яагаад өндрөөс үсрээд газардахдаа өвдгөө нугалдаг вэ?", "label": "easy", "why": "why", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "Яагаад машин өгсүүр замд бага араагаар аажим явдаг вэ?", "label": "easy", "why": "why", "topic": "work-energy", "grade": 9, "split": "test"}
+{"text": "Яагаад далангийн хана доод хэсэгтээ зузаан байдаг вэ?", "label": "easy", "why": "why", "topic": "fluids", "grade": 7, "split": "train"}
+{"text": "yagaad usand orohod bie hungun bolj medregddeg ve", "label": "easy", "why": "why", "topic": "fluids", "grade": 7, "split": "train"}
+{"text": "yagaad bombog deeshee shidehed hurd n buurdag ve", "label": "easy", "why": "why", "topic": "work-energy", "grade": 8, "split": "train"}
+{"text": "yagaad hushuurgeer hund yumiig amarhan urgudug ve", "label": "easy", "why": "why", "topic": "work-energy", "grade": 7, "split": "train"}
+{"text": "Why do bike brakes get hot when you stop?", "label": "easy", "why": "why", "topic": "work-energy", "grade": 8, "split": "test"}
+{"text": "Why does a shower curtain move inward when the water is running?", "label": "easy", "why": "why", "topic": "fluids", "grade": 10, "split": "train"}
+{"text": "Why does a tightrope walker carry a long pole?", "label": "easy", "why": "why", "topic": "statics-rotation", "grade": 10, "split": "train"}
+{"text": "2 кг масстай бие 5 м өндөрт байна. Потенциал энергийг ол (g = 10 м/с²).", "label": "easy", "why": "steps:1", "topic": "work-energy", "grade": 8, "split": "train"}
+{"text": "Өгөгдсөн: m = 4 кг, v = 3 м/с. Олох: E_k — ?", "label": "easy", "why": "steps:1", "topic": "work-energy", "grade": 8, "split": "train"}
+{"text": "Хүн 50 Н хүчээр хайрцгийг 8 м түлхсэн. Хийсэн ажлыг ол.", "label": "easy", "why": "steps:1", "topic": "work-energy", "grade": 7, "split": "test"}
+{"text": "Мотор 10 с-д 2000 Ж ажил хийсэн. Чадлыг нь ол.", "label": "easy", "why": "steps:1", "topic": "work-energy", "grade": 8, "split": "train"}
+{"text": "0,5 кг бөмбөг 12 м/с хурдтай нисч байна. Импульсийг ол.", "label": "easy", "why": "steps:1", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "Бөмбөгөнд 0,02 с-ийн турш 300 Н хүч үйлчилсэн. Хүчний импульсийг ол.", "label": "easy", "why": "steps:1", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "Өгөгдсөн: m = 60 кг, h = 3 м, t = 6 с. Олох: A — ?, N — ?", "label": "easy", "why": "steps:2", "topic": "work-energy", "grade": 8, "split": "train"}
+{"text": "3 кг биеийг 10 м/с хурдтай босоо дээш шидэв. Хамгийн их өргөгдөх өндрийг энергийн аргаар ол.", "label": "easy", "why": "steps:1", "topic": "work-energy", "grade": 9, "split": "test"}
+{"text": "Пүршний хатуулаг 200 Н/м, суналт 5 см. Уян харимхайн потенциал энергийг ол.", "label": "easy", "why": "steps:1", "topic": "work-energy", "grade": 9, "split": "train"}
+{"text": "1,5 кВт чадалтай насос 2 мин ажиллав. Хийсэн ажлыг ол.", "label": "easy", "why": "steps:1", "topic": "work-energy", "grade": 8, "split": "train"}
+{"text": "Кран 500 кг ачааг 12 м өндөрт 20 с-д өргөв. Ачааны потенциал энерги ба кранын чадлыг ол.", "label": "easy", "why": "steps:2", "topic": "work-energy", "grade": 8, "split": "train"}
+{"text": "Машин 72 км/ц хурдтай, хөдөлгүүрийн татах хүч 2 кН. Хөдөлгүүрийн чадлыг ол.", "label": "easy", "why": "steps:1", "topic": "work-energy", "grade": 9, "split": "train"}
+{"text": "1 т масстай машин 36 км/ц-ээс 72 км/ц хүртэл хурдсав. Кинетик энергийн өөрчлөлтийг ол.", "label": "easy", "why": "steps:3", "topic": "work-energy", "grade": 9, "split": "test"}
+{"text": "40 кг ачааг 5 м урт, 1 м өндөр налуугаар 100 Н хүчээр татаж гаргав. Налуу хавтгайн АҮК-ийг ол.", "label": "easy", "why": "steps:3", "topic": "work-energy", "grade": 8, "split": "train"}
+{"text": "60 кг хүүхэд 2 м/с хурдтай гүйж ирээд тайван зогсож буй 40 кг тэрэг дээр үсэрч суув. Тэрэгний хурдыг ол.", "label": "easy", "why": "steps:1", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "Хөшүүргийн 20 см мөрөнд 300 Н хүч үйлчилж байна. 60 см мөрөнд ямар хүч үйлчилбэл тэнцвэрт байх вэ? Ол.", "label": "easy", "why": "steps:1", "topic": "statics-rotation", "grade": 7, "split": "train"}
+{"text": "Өгөгдсөн: F = 40 Н, d = 0,25 м. Олох: M — ?", "label": "easy", "why": "steps:1", "topic": "statics-rotation", "grade": 9, "split": "train"}
+{"text": "Түлхүүрийн 0,3 м урт бариулын үзүүрт 50 Н хүч 30° өнцгөөр үйлчилнэ. Хүчний моментыг ол.", "label": "easy", "why": "steps:1", "topic": "statics-rotation", "grade": 10, "split": "test"}
+{"text": "Дугуй 2 с-д 10 эргэлт хийсэн. Эргэлтийн давтамж ба өнцөг хурдыг ол.", "label": "easy", "why": "steps:2", "topic": "statics-rotation", "grade": 10, "split": "train"}
+{"text": "Дискийн инерцийн момент 0,4 кг·м², өнцөг хурд 5 рад/с. Эргэлтийн кинетик энергийг ол.", "label": "easy", "why": "steps:1", "topic": "statics-rotation", "grade": 11, "split": "train"}
+{"text": "20 кг масстай 4 м урт жигд банзыг хоёр үзүүрээр нь тулгуурлав. Тулгуур тус бүрийн урвалын хүчийг ол.", "label": "easy", "why": "steps:2", "topic": "statics-rotation", "grade": 9, "split": "train"}
+{"text": "Өгөгдсөн: F = 600 Н, S = 0,03 м². Олох: p — ?", "label": "easy", "why": "steps:1", "topic": "fluids", "grade": 7, "split": "train"}
+{"text": "Нуурын 5 м гүнд усны даралтыг ол.", "label": "easy", "why": "steps:1", "topic": "fluids", "grade": 7, "split": "test"}
+{"text": "Гидравлик прессийн бага поршень 4 см², их поршень 200 см². Бага поршеньд 50 Н хүч өгвөл их поршенийн хүчийг ол.", "label": "easy", "why": "steps:1", "topic": "fluids", "grade": 8, "split": "train"}
+{"text": "0,002 м³ эзэлхүүнтэй биеийг усанд бүрэн живүүлэв. Архимедийн хүчийг ол.", "label": "easy", "why": "steps:1", "topic": "fluids", "grade": 8, "split": "train"}
+{"text": "Бие агаарт 12 Н, усанд 8 Н жинтэй. Архимедийн хүч ба биеийн эзэлхүүнийг ол.", "label": "easy", "why": "steps:2", "topic": "fluids", "grade": 8, "split": "train"}
+{"text": "60 кг хүн хоёр хөл дээрээ зогсож байна. Нэг улны талбай 150 см². Шаланд үзүүлэх даралтыг ол.", "label": "easy", "why": "steps:2", "topic": "fluids", "grade": 7, "split": "train"}
+{"text": "Хоолойн өргөн хэсгийн талбай 10 см², усны хурд 2 м/с. Нарийн хэсгийн талбай 4 см² бол тэнд хурдыг ол.", "label": "easy", "why": "steps:1", "topic": "fluids", "grade": 10, "split": "test"}
+{"text": "Савны усны түвшнээс 1,8 м доор хажуу талд нүх гарав. Усны гоожих хурдыг ол.", "label": "easy", "why": "steps:1", "topic": "fluids", "grade": 10, "split": "train"}
+{"text": "Саванд 0,4 м өндөртэй керосин байна, ёроолын талбай 20 см². Ёроолд үзүүлэх даралт ба хүчийг ол (ρ = 800 кг/м³).", "label": "easy", "why": "steps:2", "topic": "fluids", "grade": 7, "split": "train"}
+{"text": "2 м³ эзэлхүүнтэй мөсөн хавтан усанд хөвж байна (ρ_мөс = 900 кг/м³). Усанд живсэн хэсгийн эзэлхүүнийг ол.", "label": "easy", "why": "steps:2", "topic": "fluids", "grade": 9, "split": "train"}
+{"text": "2 кг тэрэг 3 м/с хурдтай явж тайван 1 кг тэрэгтэй мөргөлдөн наалдав. Хамтын хурд ба мөргөлдөхөөс өмнөх кинетик энергийг ол.", "label": "easy", "why": "steps:2", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "Мотор 5 кВт чадал зарцуулж 3,5 кВт ашигтай чадал гаргадаг. АҮК-ийг ол.", "label": "easy", "why": "steps:1", "topic": "work-energy", "grade": 8, "split": "test"}
+{"text": "2 kg biyg 5 m undurt jigd ergulsun. hiisen ajliig ol", "label": "easy", "why": "steps:1", "topic": "work-energy", "grade": 8, "split": "train"}
+{"text": "10 kg biye 4 m/s hurdtai hudulj baina kinetic energiig n ol", "label": "easy", "why": "steps:1", "topic": "work-energy", "grade": 8, "split": "train"}
+{"text": "motor 3 kVt chadaltai 1 min-d hed J ajil hiih ve", "label": "easy", "why": "steps:1", "topic": "work-energy", "grade": 8, "split": "train"}
+{"text": "gol deer 20m guned shumbagch baina, atmosferiin daraltiig nemj niit daraltiig ol", "label": "easy", "why": "steps:2", "topic": "fluids", "grade": 7, "split": "train"}
+{"text": "0.2 kg bombog 15 m/s hurdtai hanad tsohigdood 10 m/s-eer butsaj oisno. impulsiin uurchlultiig ol", "label": "easy", "why": "steps:1", "topic": "work-energy", "grade": 10, "split": "test"}
+{"text": "hushuurgiin neg mur 0.5m, nuguu mur 2m. 400N achaag urguhud hed N huch heregtei ve", "label": "easy", "why": "steps:1", "topic": "statics-rotation", "grade": 7, "split": "train"}
+{"text": "biyiin ezelhuun 50 cm3, usand buren shumbuulbal arhimediin huchiig ol", "label": "easy", "why": "steps:1", "topic": "fluids", "grade": 8, "split": "train"}
+{"text": "baga porshen 2 cm2 deer 10N huch, tom porshen 100cm2 bol ymar masstai achaa urguh ve ol", "label": "easy", "why": "steps:2", "topic": "fluids", "grade": 8, "split": "train"}
+{"text": "diskiin ontsog hurd 4 rad/s, radius 0.5m. irmeg deerh tsegiin shugaman hurdiig ol", "label": "easy", "why": "steps:1", "topic": "statics-rotation", "grade": 10, "split": "train"}
+{"text": "A 3 kg rock falls from 20 m. Find its speed just before it hits the ground using energy conservation.", "label": "easy", "why": "steps:1", "topic": "work-energy", "grade": 9, "split": "test"}
+{"text": "Find the power of a 70 kg climber who goes up 15 m of stairs in 30 s.", "label": "easy", "why": "steps:2", "topic": "work-energy", "grade": 8, "split": "train"}
+{"text": "A 25 N force pushes a box 6 m at 60° to the direction of motion. Find the work done.", "label": "easy", "why": "steps:1", "topic": "work-energy", "grade": 9, "split": "train"}
+{"text": "A 1500 kg car moves at 20 m/s. Find its momentum and kinetic energy.", "label": "easy", "why": "steps:2", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "Find the water pressure at the bottom of a 3 m deep pool and the force on its 50 m² floor.", "label": "easy", "why": "steps:2", "topic": "fluids", "grade": 7, "split": "train"}
+{"text": "A 0.4 kg ball at rest is kicked with an average force of 200 N for 0.01 s. Find its final speed.", "label": "easy", "why": "steps:2", "topic": "work-energy", "grade": 10, "split": "test"}
+{"text": "A wooden block of volume 0.01 m³ floats with 60% of it under water. Find the buoyant force and the block's density.", "label": "easy", "why": "steps:2", "topic": "fluids", "grade": 9, "split": "train"}
+{"text": "A uniform plank is pivoted at its center. A 30 N weight sits 0.6 m from the pivot. Where must a 45 N weight go on the other side to balance it?", "label": "easy", "why": "steps:1", "topic": "statics-rotation", "grade": 8, "split": "train"}
+{"text": "2 кг тэрэг 3 м/с хурдтай явж тайван 1 кг тэрэгтэй мөргөлдөн наалдав. Хамтын хурд ба мөргөлдөөнд алдагдсан кинетик энергийг ол.", "label": "hard", "why": "steps:4", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "40 кг ачааг 5 м урт, 1 м өндөр налуугаар үрэлтийн коэффициент 0,1 байхад жигд татав. Татах хүч ба АҮК-ийг ол.", "label": "hard", "why": "steps:6", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "0,5 кг чулууг 20 м өндрөөс 10 м/с хурдтай хэвтээ шидэв. Газарт хүрэх хурдыг энергийн аргаар олж, кинетик энерги хэд дахин өссөнийг ол.", "label": "hard", "why": "steps:4", "topic": "work-energy", "grade": 9, "split": "test"}
+{"text": "Өгөгдсөн: m = 1,2 т, v₀ = 54 км/ц, тоормосны зам s = 25 м. Олох: F_тоормос — ?, μ — ?, t — ?", "label": "hard", "why": "steps:5", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "Кран 2 т ачааг тайван байдлаас 0,5 м/с² хурдатгалтай 10 м өргөв. Кранын хийсэн ажил ба дундаж чадлыг ол.", "label": "hard", "why": "steps:4", "topic": "work-energy", "grade": 9, "split": "train"}
+{"text": "k = 400 Н/м пүршийг 5 см шахаж 20 г сумыг босоо дээш харвав. Гарах хурд, өргөгдөх өндөр ба тэр өндрийн хагаст байх хурдыг ол.", "label": "hard", "why": "steps:4", "topic": "work-energy", "grade": 9, "split": "train"}
+{"text": "1 м утсан дээр өлгөсөн 0,5 кг бөмбөлгийг 60°-аар хазайлгаад тавив. Доод цэгээр өнгөрөх хурд ба утасны татах хүчийг ол.", "label": "hard", "why": "steps:4", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "10 г сум 400 м/с хурдтай нисэж утсаар өлгөсөн 5 кг элсэн уутанд шигдэв. Уут ямар өндөрт өргөгдөх вэ, хэдэн хувь энерги дулаан болсныг ол.", "label": "hard", "why": "steps:5", "topic": "work-energy", "grade": 10, "split": "test"}
+{"text": "Гидравлик прессийн поршенүүд 5 см² ба 500 см². Бага поршеньд 100 Н хүч өгч 20 см доош түлхэв. Их поршенийн хүч, өргөгдөх зайг олж, хоёр поршенийн ажил тэнцүү эсэхийг шалга.", "label": "hard", "why": "steps:4", "topic": "fluids", "grade": 8, "split": "train"}
+{"text": "Бие агаарт 2,7 Н, усанд 1,7 Н жинтэй. Нягтыг нь олж ямар металл болохыг тогтоо, мөн керосинд хэдэн Н жинтэй болохыг ол.", "label": "hard", "why": "steps:6", "topic": "fluids", "grade": 9, "split": "train"}
+{"text": "400 м³ эзэлхүүнтэй халуун агаарын бөмбөлгийн бүрхүүл ба сагс 250 кг. Дотор агаарын нягт 0,9, гадна 1,29 кг/м³. Нэмж хэдэн кг ачаа өргөж чадах вэ?", "label": "hard", "why": "steps:4", "topic": "fluids", "grade": 9, "split": "train"}
+{"text": "Хэвтээ хоолойн өргөн хэсгийн диаметр 8 см, нарийн хэсгийнх 4 см. Өргөн хэсэгт хурд 1,5 м/с, даралт 2·10⁵ Па. Нарийн хэсгийн хурд, даралт ба усны зарцуулалтыг ол.", "label": "hard", "why": "steps:5", "topic": "fluids", "grade": 10, "split": "train"}
+{"text": "1 м өндөр ширээн дээр тавьсан савны ёроолд ойр, усны түвшнээс 2 м доор нүх бий. Усны гоожих хурд ба шалан дээр хэр хол унахыг ол.", "label": "hard", "why": "steps:4", "topic": "fluids", "grade": 10, "split": "test"}
+{"text": "1 м² талбайтай, 30 см зузаан мөсөн хавтан нуурт хөвж байна. Хавтан бүрэн живэхгүйн тулд дээр нь хамгийн ихдээ хэдэн кг ачаа тавьж болох вэ?", "label": "hard", "why": "steps:4", "topic": "fluids", "grade": 9, "split": "train"}
+{"text": "6 м урт, 40 кг жигд гүүр хоёр үзүүрээрээ тулгуур дээр тулна. 80 кг хүн зүүн үзүүрээс 2 м-т зогсож байна. Тулгуур тус бүрийн урвалыг ол.", "label": "hard", "why": "steps:4", "topic": "statics-rotation", "grade": 9, "split": "train"}
+{"text": "5 м урт, 20 кг шат гөлгөр хананд налж, шалтай 60° өнцөг үүсгэнэ. Шалны урвал, үрэлтийн хүч ба шат гулсахгүй байх хамгийн бага μ-г ол.", "label": "hard", "why": "steps:4", "topic": "statics-rotation", "grade": 10, "split": "train"}
+{"text": "Хананд нугасаар бэхэлсэн 1,2 м урт, 5 кг хэвтээ савааны үзүүрт 30 кг дэнлүү өлгөв. Савааны үзүүрийг хананд 37° өнцгөөр утсаар татаж бэхэлсэн. Утасны татах хүч ба нугасны урвалын хүчийг ол.", "label": "hard", "why": "steps:5", "topic": "statics-rotation", "grade": 10, "split": "train"}
+{"text": "2 кг цул цилиндр 1,5 м өндөр налуугаас гулсалтгүй өнхөрч буув (r = 0,1 м). Доод цэг дэх шугаман хурд, өнцөг хурд ба эргэлтийн кинетик энергийг ол.", "label": "hard", "why": "steps:4", "topic": "statics-rotation", "grade": 11, "split": "test"}
+{"text": "100 кг, 2 м радиустай эргэх тавцан 0,5 рад/с-ээр эргэж байна. Захад нь зогссон 50 кг хүүхэд төв рүү алхаж ирэв. Шинэ өнцөг хурд ба кинетик энергийн өөрчлөлтийг ол.", "label": "hard", "why": "steps:6", "topic": "statics-rotation", "grade": 11, "split": "train"}
+{"text": "Инерцийн момент нь 0,2 кг·м² дугуй 300 эрг/мин-ээс 5 с-д жигд зогсов. Өнцөг хурдатгал, тоормосны момент ба зогсох хүртэл хийсэн эргэлтийн тоог ол.", "label": "hard", "why": "steps:5", "topic": "statics-rotation", "grade": 11, "split": "train"}
+{"text": "1,5 т машин 5° налуу замаар 54 км/ц тогтмол хурдтай өгсөж байна, үрэлтийн коэффициент 0,02. Хөдөлгүүрийн чадлыг ол.", "label": "hard", "why": "steps:5", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "50 м өндрөөс секундэд 200 м³ ус унана. Усан цахилгаан станцын АҮК 80% бол станцын чадал ба нэг хоногт үйлдвэрлэх энергийг кВт·ц-аар ол.", "label": "hard", "why": "steps:5", "topic": "work-energy", "grade": 9, "split": "train"}
+{"text": "Хөдөлгөөнт дамраар 60 кг ачааг 4 м өргөхөд олсыг 350 Н хүчээр татсан. Татсан олсны урт, бүрэн ажил, ашигт ажил ба АҮК-ийг ол.", "label": "hard", "why": "steps:4", "topic": "work-energy", "grade": 8, "split": "test"}
+{"text": "6 м/с хурдтай 1 кг бөмбөг тайван байгаа 2 кг бөмбөгтэй төвийн уян мөргөлдөв. Мөргөлдсөний дараах хоёр бөмбөгний хурдыг ол.", "label": "hard", "why": "steps:4", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "4 кг винтовоос 10 г сум 800 м/с хурдтай гарав. Винтовын ухрах хурд, 0,05 с-д мөрөнд үзүүлэх дундаж хүч ба сум, бууны кинетик энергийн харьцааг ол.", "label": "hard", "why": "steps:5", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "Шумбагч завь 12 м гүнд байна. 0,5 м × 0,3 м хэмжээтэй цонхонд гаднаас үйлчлэх нийт хүчийг (атмосферийн даралтыг оруулан) олж, дотор 1 атм байвал цонхыг түлхэх цэвэр хүчийг ол.", "label": "hard", "why": "steps:5", "topic": "fluids", "grade": 8, "split": "train"}
+{"text": "Ажилчин 25 кг шуудайг 3 м урт банзаар 1,2 м өндөр тэвш рүү 150 Н хүчээр түлхэж оруулав. АҮК, үрэлтэд алдагдсан энерги ба үрэлтийн хүчийг ол.", "label": "hard", "why": "steps:5", "topic": "work-energy", "grade": 9, "split": "train"}
+{"text": "5 kg biye 10 m undruus unaj baina. 4 m undurt hurguud hurd, Ek, Ep-iig olood niit energi hadgalagdaj baigaag shalga", "label": "hard", "why": "steps:5", "topic": "work-energy", "grade": 9, "split": "test"}
+{"text": "0.5 kg bombog 2 m undruus unaad 1.25 m undurt oisson. gazart tsohih hurd, oih hurd, impulsiin uurchlult, aldagdsan energiig ol", "label": "hard", "why": "steps:4", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "1000 kg mashin taivan baidlaas 10 s-d 25 m/s bolj jigd hurdsav. dundaj chadal ba hamgiin ih chadliig ol (urjil toohgui)", "label": "hard", "why": "steps:5", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "2 kg, 3 l ezelhuuntei bombogiig usan dotor yorooloos uyaagaar uyasan. uyaanii tatah huchiig ol, uyaa tasarval bombog ymar hurdatgaltai deeshee hudluh ve", "label": "hard", "why": "steps:4", "topic": "fluids", "grade": 9, "split": "train"}
+{"text": "2 sm diametrtei hooloigoor us 0.5 m/s hurdtai ursana, tsorgo n 0.5 sm diametrtei. tsorgonoos garah hurd, 1 minutand garah usnii ezelhuun, tsorgog deeshee chigluulbel us hed m undur oihiig ol", "label": "hard", "why": "steps:6", "topic": "fluids", "grade": 10, "split": "train"}
+{"text": "3 m urt 12 kg jigd savaag neg uzuureer n hanad nugasaar bekhelj nuguu uzuurees n 30 gradusiin utsaar ulgusun. utasnii tatah huch ba nugasnii urvaliin huchiig ol", "label": "hard", "why": "steps:4", "topic": "statics-rotation", "grade": 10, "split": "test"}
+{"text": "diskiin ontsog hurd 20 rad/s, I = 0.5 kg m2, 4 s-d jigd zogsson. ontsog hurdatgal, toormosnii moment, ergeltiin too, hiisen ajliig ol", "label": "hard", "why": "steps:5", "topic": "statics-rotation", "grade": 11, "split": "train"}
+{"text": "A 1200 kg car at 25 m/s brakes to a stop in 50 m. Find the braking force, the stopping time and the average braking power.", "label": "hard", "why": "steps:5", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "A 0.15 kg ball reaches a bat at 30 m/s and leaves at 40 m/s in the opposite direction; contact lasts 1.5 ms. Find the impulse, the average force and the work done by the bat.", "label": "hard", "why": "steps:5", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "A 2 kg block slides from rest down a frictionless ramp 1.8 m high, crosses 1 m of floor with μ = 0.3, then hits a spring with k = 500 N/m. Find the maximum compression.", "label": "hard", "why": "steps:4", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "A hydraulic jack has pistons of 2 cm and 10 cm diameter. Find the force needed to lift a 1500 kg car, how far the small piston must move to raise the car 5 cm, and the work done.", "label": "hard", "why": "steps:6", "topic": "fluids", "grade": 8, "split": "test"}
+{"text": "A wooden cube 20 cm on a side (density 600 kg/m³) floats in water. Find how deep it sinks and what mass placed on top would just submerge it.", "label": "hard", "why": "steps:5", "topic": "fluids", "grade": 9, "split": "train"}
+{"text": "A uniform 8 m, 200 N beam rests on supports 1 m and 6 m from its left end. A 500 N load hangs at the right end. Find both support forces.", "label": "hard", "why": "steps:4", "topic": "statics-rotation", "grade": 9, "split": "train"}
+{"text": "Чадлын нэгж аль нь вэ? А) Ж Б) Вт В) Н Г) Па", "label": "hard", "why": "mc", "topic": "work-energy", "grade": 8, "split": "train"}
+{"text": "Импульсийн нэгжийг сонгоно уу. a) кг·м/с b) Н/с c) Ж·с d) кг·м/с²", "label": "hard", "why": "mc", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "Биеийн хурд 2 дахин өсвөл кинетик энерги нь яах вэ? А. 2 дахин өснө Б. 4 дахин өснө В. өөрчлөгдөхгүй Г. 2 дахин буурна", "label": "hard", "why": "mc", "topic": "work-energy", "grade": 8, "split": "test"}
+{"text": "ЭЕШ. 5 кг биеийг 4 м өндөрт жигд өргөхөд хийсэн ажил (g = 10 м/с²): A) 20 Ж B) 200 Ж C) 50 Ж D) 2000 Ж E) 9 Ж", "label": "hard", "why": "mc", "topic": "work-energy", "grade": 9, "split": "train"}
+{"text": "Хөшүүргийн мөрүүд 10 см ба 40 см. Богино мөрөнд 200 Н ачаа байна. Урт мөрөнд хэдэн Н хүч хэрэгтэй вэ? а) 50 б) 80 в) 800 г) 20", "label": "hard", "why": "mc", "topic": "statics-rotation", "grade": 7, "split": "train"}
+{"text": "Хүчний моментын нэгж аль нь вэ? А) Н·м Б) Н/м В) Ж/с Г) кг·м²", "label": "hard", "why": "mc", "topic": "statics-rotation", "grade": 9, "split": "train"}
+{"text": "Аль тохиолдолд өлгөөтэй бие тогтвортой тэнцвэрт байх вэ? А) хүндийн төв нь өлгөх цэгээс дээр Б) хүндийн төв нь өлгөх цэгээс доор В) хүндийн төв өлгөх цэг дээр Г) аль нь ч биш", "label": "hard", "why": "mc", "topic": "statics-rotation", "grade": 9, "split": "train"}
+{"text": "Усны 10 м гүн дэх усны даралт ойролцоогоор хэд вэ? А) 10 кПа Б) 100 кПа В) 1 МПа Г) 1 кПа", "label": "hard", "why": "mc", "topic": "fluids", "grade": 7, "split": "test"}
+{"text": "Ижил эзэлхүүнтэй төмөр ба хөнгөн цагаан бөмбөлгийг усанд бүрэн живүүлэв. Архимедийн хүч: A. төмөрт их B. хөнгөн цагаанд их C. тэнцүү D. тодорхойлох боломжгүй", "label": "hard", "why": "mc", "topic": "fluids", "grade": 8, "split": "train"}
+{"text": "ЭЕШ маягийн тест. Хоолойн хөндлөн огтлолын талбай 3 дахин багасвал урсгалын хурд: А) 3 дахин буурна Б) 3 дахин өснө В) 9 дахин өснө Г) өөрчлөгдөхгүй", "label": "hard", "why": "mc", "topic": "fluids", "grade": 10, "split": "train"}
+{"text": "Гидравлик машины поршенүүдийн талбайн харьцаа 1:50. Бага поршеньд 40 Н хүч өгвөл их поршенийн хүч: a) 2000 Н b) 0,8 Н c) 200 Н d) 90 Н", "label": "hard", "why": "mc", "topic": "fluids", "grade": 8, "split": "train"}
+{"text": "Эргэж буй уран гулгагч гараа дэлгэхэд юу болох вэ? А) өнцөг хурд өснө Б) өнцөг хурд буурна В) импульсийн момент өснө Г) инерцийн момент буурна", "label": "hard", "why": "mc", "topic": "statics-rotation", "grade": 11, "split": "train"}
+{"text": "Аль тохиолдолд хүчний хийх ажил тэгтэй тэнцүү вэ? А) ачаа өргөх Б) тойргоор жигд хөдлөх үеийн төв рүү чиглэсэн хүч В) налуугаар гулсах үеийн хүндийн хүч Г) тоормослох хүч", "label": "hard", "why": "mc", "topic": "work-energy", "grade": 9, "split": "test"}
+{"text": "1 т масстай машин 72 км/ц хурдтай явна. Кинетик энерги нь: А) 200 кЖ Б) 2,6 МЖ В) 72 кЖ Г) 400 кЖ", "label": "hard", "why": "mc", "topic": "work-energy", "grade": 9, "split": "train"}
+{"text": "Ep = mgh tomyoond h n yu ve? A) hurd B) undur C) hugatsaa D) mass", "label": "hard", "why": "mc", "topic": "work-energy", "grade": 8, "split": "train"}
+{"text": "arhimediin huch ali hemjigdhuunees hamaarahgui ve? A) shingenii nyagt B) biyiin ezelhuun C) biyiin nyagt D) g", "label": "hard", "why": "mc", "topic": "fluids", "grade": 8, "split": "train"}
+{"text": "impuls hadgalagdah huuli ymar systemd biyeldeg ve? a) tusgaarlagdsan b) gadnii huch uilchilj bui c) urjiltei d) buh tohioldold", "label": "hard", "why": "mc", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "Which quantity is a vector? A) work B) kinetic energy C) momentum D) power", "label": "hard", "why": "mc", "topic": "work-energy", "grade": 10, "split": "test"}
+{"text": "A 2 m lever has its fulcrum 0.5 m from a 300 N load. What effort at the other end balances it? (a) 100 N (b) 150 N (c) 900 N (d) 75 N", "label": "hard", "why": "mc", "topic": "statics-rotation", "grade": 7, "split": "train"}
+{"text": "Water flows faster through the narrow part of a horizontal pipe. The pressure there is: A. higher B. lower C. the same D. zero", "label": "hard", "why": "mc", "topic": "fluids", "grade": 10, "split": "train"}
+{"text": "Кинетик энергийн E = mv²/2 томьёог ажлын тодорхойлолтоос гаргаж үзүүл.", "label": "hard", "why": "complex", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "Ижил масстай бөмбөгнүүд төвийн уян мөргөлдөөнд хурдаа солилцдогийг импульс ба энерги хадгалагдах хуулиар батал.", "label": "hard", "why": "complex", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "Бернуллийн тэгшитгэлийг энерги хадгалагдах хуулиас гарга.", "label": "hard", "why": "complex", "topic": "fluids", "grade": 10, "split": "test"}
+{"text": "Архимедийн хүчний F = ρgV томьёог биеийн дээд, доод талын даралтын ялгавраас гаргаж батал.", "label": "hard", "why": "complex", "topic": "fluids", "grade": 9, "split": "train"}
+{"text": "F(x) графикт хүч 0–4 м-т 0-ээс 20 Н хүртэл шугаман өсөж, 4–8 м-т 20 Н тогтмол байна. Графикаас нийт ажлыг олж, тайван байсан 2 кг биеийн эцсийн хурдыг тайлбарлан ол.", "label": "hard", "why": "complex", "topic": "work-energy", "grade": 10, "split": "train"}
+{"text": "Олимпиад: гөлгөр хагас бөмбөрцгийн оройгоос гулсаж эхэлсэн бие ямар өндөрт гадаргуугаас салахыг гарга.", "label": "hard", "why": "complex", "topic": "work-energy", "grade": 11, "split": "train"}
+{"text": "Цул цилиндр, цагираг, цул бөмбөрцгийг ижил налуугаас зэрэг өнхрүүлэхэд аль нь түрүүлж доош хүрэхийг батлан тайлбарла.", "label": "hard", "why": "complex", "topic": "statics-rotation", "grade": 11, "split": "train"}
+{"text": "Хана ба шалны үрэлтийн коэффициент μ₁, μ₂ байх үед шат гулсахгүй байх хамгийн бага өнцгийн ерөнхий томьёог гарга.", "label": "hard", "why": "complex", "topic": "statics-rotation", "grade": 11, "split": "test"}
+{"text": "Олимпиад: U хэлбэрийн хоолойд ус байна. Нэг талд нь 10 см өндөр тос (ρ = 800), нөгөө талд нь 10 см керосин нэмбэл түвшнүүд хэрхэн өөрчлөгдөхийг шинжил.", "label": "hard", "why": "complex", "topic": "fluids", "grade": 9, "split": "train"}
+{"text": "Импульсийн момент хадгалагдах хуулийг эргэлтийн хөдөлгөөний Ньютоны 2-р хуулиас гаргаж үзүүл.", "label": "hard", "why": "complex", "topic": "statics-rotation", "grade": 11, "split": "train"}
+{"text": "bernulliin tegshitgelees torrichelliin tomyog gargaj uguuch", "label": "hard", "why": "complex", "topic": "fluids", "grade": 10, "split": "train"}
+{"text": "olimpiad: hoyr ijil biye pushreer holbogdson, neg n hanand tulsan. nuguug n shahaad tavibal systemiin massiin tuviin hurdiig gargaj shinjil", "label": "hard", "why": "complex", "topic": "work-energy", "grade": 11, "split": "train"}
+{"text": "Derive the condition for a body to float and show that the submerged fraction equals ρ_body/ρ_fluid.", "label": "hard", "why": "complex", "topic": "fluids", "grade": 9, "split": "test"}
+{"text": "Prove that in a 2D elastic collision of two equal masses, one initially at rest, the balls move off at 90° to each other.", "label": "hard", "why": "complex", "topic": "work-energy", "grade": 11, "split": "train"}
+{"text": "жишээ өгөөч", "label": "easy", "why": "followup", "topic": "fluids", "grade": 7, "split": "train"}
+{"text": "энгийн үгээр хэлээд өгөөч", "label": "easy", "why": "followup", "topic": "fluids", "grade": 8, "split": "train"}
+{"text": "oilgoloo bayarlalaa", "label": "easy", "why": "followup", "topic": "work-energy", "grade": 8, "split": "train"}
+{"text": "can you explain that again more simply?", "label": "easy", "why": "followup", "topic": "statics-rotation", "grade": 10, "split": "train"}

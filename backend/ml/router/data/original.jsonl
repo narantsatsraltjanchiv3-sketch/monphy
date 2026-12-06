@@ -1,0 +1,256 @@
+{"text": "Хүч гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хурд гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хурдатгалын нэгж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Ньютоны хоёрдугаар хууль юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Ньютоны гуравдугаар хуулийг тайлбарла", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Масс ба жин хоёрын ялгаа юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Ом-ын хууль гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Чадлын томьёо юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Потенциал энергийн томьёо", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Даралт гэж юу вэ, нэгж нь юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Нягтын томьёог бичээд өг", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Гэрлийн хурд хэд вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Чөлөөт уналтын хурдатгал хэд вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "1 км/ц хэдэн м/с вэ?", "label": "easy", "why": "steps:1", "topic": "general", "grade": 9, "split": "train"}
+{"text": "72 км/ц-ийг м/с руу шилжүүл", "label": "easy", "why": "steps:1", "topic": "general", "grade": 9, "split": "train"}
+{"text": "5 кг масстай биеийн жин хэд вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Бие 10 м/с хурдтай 5 секунд явбал хэдэн метр явах вэ?", "label": "easy", "why": "steps:1", "topic": "general", "grade": 9, "split": "train"}
+{"text": "2 кг биед 6 Н хүч үйлчилбэл хурдатгал хэд вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хүчдэл 12 В, эсэргүүцэл 4 Ом бол гүйдэл хэд вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Масс 3 кг, хурд 4 м/с бол импульс хэд вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Ажил гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Үрэлтийн хүч гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Долгионы урт гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Давтамжийн нэгж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Цахилгаан гүйдэл гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Дулаан дамжуулалтын 3 төрлийг нэрлэ", "label": "easy", "why": "steps:1", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хагас задралын үе гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Атомын цөм юунаас тогтдог вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Линз гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Гэрлийн ойлтын хууль юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Температурыг Кельвин рүү яаж шилжүүлэх вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "25°C хэдэн Кельвин бэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хүндийн хүчний томьёо", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Скаляр ба вектор хэмжигдэхүүний ялгаа", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Механик хөдөлгөөн гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Жигд хөдөлгөөн гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Ачаа 20 Н жинтэй, 3 м өндөрт өргөхөд хийх ажил хэд вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Чадал 100 Вт, хугацаа 10 с бол ажил хэд вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Пүршний хөшүүн чанар гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Дууны хурд агаарт хэд вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Цахилгаан цэнэгийн нэгж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Соронзон орон гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Импульс хадгалагдах хууль юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Энерги хадгалагдах хууль гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Үелэх хугацаа ба давтамжийн холбоо юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хугарлын илтгэгч гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хурдатгал сөрөг байж болох уу?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Ус хэдэн градуст буцалдаг вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Шингэний даралтын томьёо юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Инерци гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Вольтметр юуг хэмждэг вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Масс 2 кг, өндөр 5 м бол потенциал энерги хэд вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Бие 4 м/с хурдтай, масс 2 кг. Кинетик энерги хэд вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хайлах дулаан гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хувийн дулаан багтаамж гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Цахилгаан чадлын нэгж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Гэрэл шулуун тархдаг уу?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Протон ямар цэнэгтэй вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Нейтрон гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хүндийн хүч ба жин ижил үү?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хөшүүрэг гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Ньютон гэдэг нэгж юуг хэмждэг вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Цуваа холболт гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Зэрэгцээ холболт гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Дамжуулагч ба тусгаарлагчийн ялгаа юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Талбай 2 м², хүч 100 Н бол даралт хэд вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Масс 600 г, эзэлхүүн 200 см³ бол нягт хэд вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Давтамж 50 Гц бол үе хэд вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хурдатгал гэдэг юу гэсэн үг вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Ойлт гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хугарал гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Дуу вакуумд тархах уу?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Атомын дугаар юуг заадаг вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Ачааллын хүч гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Шилжилт ба замын ялгаа юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Дундаж хурдны томьёо", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Ажлын нэгж Жоуль гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Цахилгаан эсэргүүцлийн нэгж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хэлбэлзэл гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Баярлалаа, ойлголоо", "label": "easy", "why": "followup", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Дахиад энгийнээр тайлбарлаач", "label": "easy", "why": "followup", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Энэ томьёонд g гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "What is force?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "State Newton's first law.", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "What is acceleration?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Convert 36 km/h to m/s.", "label": "easy", "why": "steps:1", "topic": "general", "grade": 9, "split": "train"}
+{"text": "A car travels 100 m in 5 s. What is its speed?", "label": "easy", "why": "steps:1", "topic": "general", "grade": 9, "split": "train"}
+{"text": "What is the formula for kinetic energy?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "What is the SI unit of pressure?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "What is the weight of a 2 kg mass on Earth?", "label": "easy", "why": "steps:1", "topic": "general", "grade": 9, "split": "train"}
+{"text": "What is Ohm's law?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Define half-life.", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "What is a vector?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "What is the speed of light?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "What does a voltmeter measure?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "What is density?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Find the current if V = 9 V and R = 3 ohm.", "label": "easy", "why": "steps:1", "topic": "general", "grade": 9, "split": "train"}
+{"text": "What is momentum?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "What is frequency?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Name the three states of matter.", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "What is the law of reflection?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "What is work in physics?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "What is 1 joule?", "label": "easy", "why": "steps:1", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Calculate the weight of a 10 kg object (g = 9.8).", "label": "easy", "why": "steps:1", "topic": "general", "grade": 9, "split": "train"}
+{"text": "What is inertia?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "What is an insulator?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "How many protons does carbon have?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "What is the unit of electric charge?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "A force of 10 N acts on a 5 kg mass. Find the acceleration.", "label": "easy", "why": "steps:1", "topic": "general", "grade": 9, "split": "train"}
+{"text": "What is the formula for power?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "What is a wavelength?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "What is friction?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Thanks, can you explain it more simply?", "label": "easy", "why": "followup", "topic": "general", "grade": 9, "split": "train"}
+{"text": "hurd gej yu ve?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "huch gej yu ve", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "omiin huuli yu ve", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "36 km/c-g m/s ruu horvuul", "label": "easy", "why": "steps:1", "topic": "general", "grade": 9, "split": "train"}
+{"text": "impuls gej yu ve", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "daraltiin negj yu ve", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "kinetic energiin tomyo", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "train"}
+{"text": "2 kg biyd 10 N huch uilchilvel hurdatgal hed ve", "label": "easy", "why": "steps:1", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Машин 20 м/с хурдтай явж байгаад тоормослоод 4 секундэд зогссон. Хурдатгал болон зогсох хүртэлх замыг ол.", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Биеийг 30° өнцгөөр 20 м/с хурдтай шидэв. Хамгийн их өндөр, нислэгийн хугацаа, тусах зайг ол.", "label": "hard", "why": "steps:5", "topic": "general", "grade": 9, "split": "train"}
+{"text": "5 кг масстай бие 30° налуу дээр байна. Үрэлтийн коэффициент 0.2 бол хурдатгалыг ол.", "label": "hard", "why": "steps:4", "topic": "general", "grade": 9, "split": "train"}
+{"text": "2 кг ба 3 кг ачааг утсаар холбож дамар дээгүүр өлгөв. Хурдатгал болон утасны татах хүчийг ол.", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "train"}
+{"text": "10 м өндрөөс унасан бөмбөг газарт хүрэх үеийн хурд болон хугацааг ол, агаарын эсэргүүцлийг тооцохгүй.", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "train"}
+{"text": "R1=4 Ом, R2=6 Ом зэрэгцээ, R3=2 Ом цуваа холбогдсон. Хүчдэл 12 В бол бүх гүйдлүүдийг ол.", "label": "hard", "why": "steps:6", "topic": "general", "grade": 9, "split": "train"}
+{"text": "1 кг мөсийг -10°C-аас 100°C-ийн уур болгоход хэр их дулаан хэрэгтэй вэ?", "label": "hard", "why": "steps:5", "topic": "general", "grade": 9, "split": "train"}
+{"text": "0.5 кг масстай бөмбөг 4 м/с хурдтай явж 1 кг тайван бөмбөгтэй уян мөргөлдөв. Мөргөлдсөний дараах хурдуудыг ол.", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хиймэл дагуул дэлхийн гадаргаас 300 км өндөрт тойрог замаар эргэж байна. Хурд болон эргэлтийн үеийг ол.", "label": "easy", "why": "steps:3", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Математик дүүжингийн урт 2 дахин нэмэгдвэл үе хэрхэн өөрчлөгдөх вэ, яагаад? Томьёог гаргаж тайлбарла.", "label": "hard", "why": "complex", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хагас задралын үе 8 хоног. 32 хоногийн дараа анхны 200 г-аас хэд үлдэх вэ, задарсан хэсгийн хувийг ол.", "label": "easy", "why": "steps:3", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Конденсаторууд 2 мкФ ба 3 мкФ цуваа холбогдож 10 В хүчдэлд залгагдсан. Цэнэг ба энергийг ол.", "label": "easy", "why": "steps:3", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Линзийн фокусын зай 10 см, бие линзээс 15 см зайд байна. Дүрсний байрлал, томруулалт, дүрсний төрлийг ол.", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Цахилгаан данх 2 кВт чадалтай, 1.5 л усыг 20°C-аас буцалгахад хэдэн минут шаардах вэ? ААК 80%.", "label": "easy", "why": "steps:3", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Пүршинд 0.2 кг ачаа өлгөхөд 4 см сунасан. Ачааг 2 см доош татаж тавихад хэлбэлзлийн үе ба хамгийн их хурдыг ол.", "label": "hard", "why": "steps:4", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Галт тэрэг эхний 10 с-д 0.5 м/с² хурдатгалтай явж, дараа нь 30 с жигд явж, сүүлд 5 с-д зогссон. Нийт зам ба дундаж хурдыг ол.", "label": "hard", "why": "steps:6", "topic": "general", "grade": 9, "split": "train"}
+{"text": "0.3 кг масстай бие 0.5 м радиустай тойрог дээр секундэд 2 эргэлт хийж байна. Төвд тэмүүлэх хурдатгал ба хүчийг ол.", "label": "easy", "why": "steps:3", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Ижил цэнэгтэй хоёр бөмбөлөг 1 м урт утсанд өлгөгдөж 60° өнцгөөр салсан. Масс 10 г бол цэнэгийг ол.", "label": "hard", "why": "steps:4", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хий изобар процессоор 300 К-ээс 600 К хүртэл халсан, эзэлхүүн 2 л байсан. Даралт 100 кПа бол хийсэн ажил ба шинэ эзэлхүүнийг ол.", "label": "easy", "why": "steps:3", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Масс нь 10 г сум 400 м/с хурдтай 2 кг модон хайрцагт тусаж шигдэв. Хайрцаг хэр өндөрт өргөгдөх вэ?", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Олимпиадын бодлого: тэргэнцэр дээр зогсож буй 60 кг хүн 2 кг чулууг 10 м/с хурдтай шидвэл 20 кг тэргэнцэр ямар хурдтай хөдлөх вэ?", "label": "easy", "why": "steps:1", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хоёр машин бие бие рүүгээ 60 км/ц ба 90 км/ц хурдтай явж байна. Хоорондын зай 300 км бол хэзээ, хаана уулзах вэ?", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хэлхээнд 3 эсэргүүцэл, 2 батарей байна. Кирхгофын дүрмээр гүйдлүүдийг ол.", "label": "hard", "why": "complex", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Энэ графикаас хурдатгал, 10 секундэд явсан зам, дундаж хурдыг ол.", "label": "hard", "why": "complex", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Цөм задрахад масс дутагдал 0.2 а.м.н. Ялгарах энергийг МэВ-ээр олж, 1 г түлшинд хувиргаад тооц.", "label": "easy", "why": "steps:3", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Ус 5 м/с хурдтай 4 см диаметртэй хоолойгоор урсаж, 2 см диаметртэй хэсэгт орно. Хурд ба даралтын ялгааг ол.", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Цахилгаан хөдөлгүүр 220 В-д 5 А гүйдэл авч, 50 кг ачааг 10 с-д 15 м өндөрт өргөнө. ААК-ийг ол.", "label": "hard", "why": "steps:4", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Бие 2 м өндөр налуугаас гулсаж буугаад хэвтээ гадаргуу дээр 5 м яваад зогссон. Үрэлт хоёр хэсэгт ижил бол коэффициентийг ол.", "label": "hard", "why": "steps:4", "topic": "general", "grade": 9, "split": "train"}
+{"text": "0.2 Тл соронзон оронд 0.5 м урттай дамжуулагч 3 м/с хурдтай хөдөлж байна, эсэргүүцэл 0.1 Ом. Индукцийн гүйдэл ба тоормослох хүчийг ол.", "label": "easy", "why": "steps:3", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Долгионы урт 300 нм гэрэл ажил гаргалт 2.3 эВ металл дээр тусав. Электроны хамгийн их хурд ба тормозлох хүчдэлийг ол.", "label": "hard", "why": "steps:4", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Яагаад ижил өндрөөс унасан өд ба чулуу агаарт өөр хугацаанд унадаг ч вакуумд ижил байдаг вэ? Хүчнүүдээр тайлбарлаж томьёогоор батал.", "label": "hard", "why": "complex", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Дэлхийн массыг таталцлын хууль ба g-ийн утгаас гаргаж тооц.", "label": "hard", "why": "complex", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Шидсэн биеийн траекторийн тэгшитгэлийг гаргаж парабол гэдгийг батал.", "label": "hard", "why": "complex", "topic": "general", "grade": 9, "split": "train"}
+{"text": "a) Бие 2 с-д хэдэн м унах вэ? b) Тэр үеийн хурд? c) 2 дахь секундэд хэдэн м унах вэ?", "label": "hard", "why": "steps:4", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Тэсэрсэн бие 3 хэсэгт хуваагдсан, 2 хэсгийн хурд мэдэгдэж байна. Гурав дахь хэсгийн хурд ба чиглэлийг ол.", "label": "hard", "why": "complex", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Лифт 2 м/с² хурдатгалтай дээшээ хөдөлж байхад 50 кг хүний жин хэд болох вэ? Доошоо 3 м/с² бол яах вэ?", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хоёр цэгэн цэнэг 3 мкКл ба -5 мкКл 20 см зайд байна. Тэдгээрийн дундах цэг дээрх орны хүчлэг ба потенциалыг ол.", "label": "hard", "why": "steps:6", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хоолойн нэг үзүүр хаалттай, урт 0.85 м. Үндсэн давтамж ба эхний хоёр обертоныг ол.", "label": "easy", "why": "steps:3", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хаалганы бариулыг 0.8 м зайд 20 Н хүчээр 60° өнцгөөр түлхэв. Хүчний моментийг олж, хамгийн их моментийн нөхцөлийг тайлбарла.", "label": "easy", "why": "steps:1", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хий адиабат процессоор 2 дахин шахагдвал температур ба даралт хэрхэн өөрчлөгдөх вэ? γ = 1.4", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Тэрэг 5 м өндөр толгодоос үрэлтгүй гулсаад 3 м өндөр дараагийн толгодыг давах уу? Давбал орой дээрх хурдыг ол.", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Дугуй 0.3 м радиустай, 4 с-д тайван байдлаас 20 рад/с хүртэл эргэлтээ нэмэв. Өнцгийн хурдатгал, эргэлтийн тоо, захын цэгийн шугаман хурдыг ол.", "label": "hard", "why": "steps:4", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Хэлбэлзлийн хэлхээнд L = 2 мГн, C = 50 пФ. Давтамж, долгионы урт, хамгийн их гүйдлийг ол, хамгийн их хүчдэл 10 В.", "label": "easy", "why": "steps:3", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Бодлого: 200 г устай аяганд 50 г 0°C мөс хийв. Усны анхны температур 40°C. Тэнцвэрийн температурыг ол.", "label": "hard", "why": "steps:4", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Энэ бодлогыг алхам алхмаар бодоод өгөөч: биеийг 25 м өндөр барилгаас 10 м/с хурдтай дээш шидэв. Газарт хэдэн секундын дараа унах вэ?", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "train"}
+{"text": "A ball is thrown at 25 m/s at 40° above horizontal. Find max height, time of flight and range.", "label": "hard", "why": "steps:5", "topic": "general", "grade": 9, "split": "train"}
+{"text": "A 4 kg block slides down a 35° incline with friction coefficient 0.25. Find its acceleration and speed after 3 m.", "label": "hard", "why": "steps:4", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Two blocks of 3 kg and 5 kg are connected over a frictionless pulley. Find the acceleration and the tension.", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "train"}
+{"text": "A 1200 kg car rounds a 50 m radius curve banked at 15°. What is the maximum speed without friction?", "label": "easy", "why": "steps:1", "topic": "general", "grade": 9, "split": "train"}
+{"text": "6 Ω and 3 Ω are in parallel, in series with 4 Ω, connected to an 18 V battery. Find the current in each resistor.", "label": "hard", "why": "steps:6", "topic": "general", "grade": 9, "split": "train"}
+{"text": "A 0.2 kg ball moving at 5 m/s collides elastically with a 0.3 kg ball at rest. Find the final velocities.", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "train"}
+{"text": "How much heat is needed to turn 500 g of ice at -20°C into steam at 110°C?", "label": "hard", "why": "steps:5", "topic": "general", "grade": 9, "split": "train"}
+{"text": "A satellite orbits at 500 km altitude. Find its orbital speed and period.", "label": "easy", "why": "steps:3", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Derive the formula for the period of a simple pendulum.", "label": "hard", "why": "complex", "topic": "general", "grade": 9, "split": "train"}
+{"text": "A spring with k = 200 N/m holds 0.5 kg with amplitude 0.1 m. Find the period, max speed, max acceleration and the energy at x = 0.05 m.", "label": "hard", "why": "steps:5", "topic": "general", "grade": 9, "split": "train"}
+{"text": "A 15 g bullet at 300 m/s embeds in a 1.5 kg block hanging on a string. How high does the block rise?", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "train"}
+{"text": "An electron enters a 0.01 T magnetic field at 2×10^6 m/s perpendicular to it. Find the radius and period of its circular motion.", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "train"}
+{"text": "A car accelerates from rest at 2 m/s² for 8 s, moves at constant speed for 20 s, then brakes to a stop in 5 s. Draw the v-t graph and find the total distance.", "label": "hard", "why": "steps:4", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Two trains start 200 km apart and move toward each other at 70 km/h and 50 km/h. When and where do they meet?", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Water flows through a pipe narrowing from 6 cm to 3 cm diameter. Initial speed 2 m/s, pressure 200 kPa. Find the speed and pressure in the narrow part.", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Light of 250 nm hits a metal with work function 4.2 eV. Find the stopping potential and max electron speed.", "label": "hard", "why": "steps:4", "topic": "general", "grade": 9, "split": "train"}
+{"text": "A 4 μF capacitor charged to 50 V is connected to an uncharged 6 μF capacitor. Find the final voltage and the energy lost.", "label": "hard", "why": "steps:5", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Explain with forces and energy why a skier going down a slope reaches a terminal speed, and estimate it.", "label": "hard", "why": "complex", "topic": "general", "grade": 9, "split": "train"}
+{"text": "A 60 kg person stands on a scale in an elevator accelerating up at 2 m/s² and then down at 3 m/s². What does the scale read in each case?", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Prove that the range of a projectile on level ground is maximum at 45°.", "label": "hard", "why": "complex", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Olympiad: a rope of length L lies on a table with part hanging over the edge. Find its speed when it leaves the table.", "label": "hard", "why": "complex", "topic": "general", "grade": 9, "split": "train"}
+{"text": "A uniform 5 m ladder leans against a smooth wall at 60°. Find the minimum friction coefficient on the floor.", "label": "hard", "why": "complex", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Using Kirchhoff's laws find the currents in a circuit with batteries of 12 V and 6 V and resistors of 2, 4 and 6 Ω.", "label": "hard", "why": "complex", "topic": "general", "grade": 9, "split": "train"}
+{"text": "The activity of a sample drops from 800 to 100 Bq in 30 days. Find the half-life, the decay constant and the activity after 50 days.", "label": "hard", "why": "steps:4", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Explain why the sky is blue and sunsets are red, using scattering and its dependence on wavelength.", "label": "easy", "why": "why", "topic": "general", "grade": 9, "split": "train"}
+{"text": "A projectile is fired from a 50 m cliff at 20 m/s at 30° above horizontal. Where does it land?", "label": "hard", "why": "steps:4", "topic": "general", "grade": 9, "split": "train"}
+{"text": "A 2 kg ball is dropped from 20 m and bounces back to 12 m. Find the impulse from the floor and the energy lost.", "label": "hard", "why": "steps:4", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Solve step by step: a block is pushed up a 25° ramp at 6 m/s, μ = 0.3. How far up does it go and does it slide back?", "label": "hard", "why": "steps:5", "topic": "general", "grade": 9, "split": "train"}
+{"text": "mashin 20 m/s hurdtai yavj baigaad 5 sekundiin daraa zogsson, zam bolon hurdatgaliig ol", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "train"}
+{"text": "2 kg ba 3 kg achaag damar deegur utsaar holbov, hurdatgal bolon tatah huchiig ol", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "train"}
+{"text": "biyg 30 gradusiin untsgaar 15 m/s hurdtai shidev, hamgiin ih undur bolon unah zaig ol", "label": "hard", "why": "steps:5", "topic": "general", "grade": 9, "split": "train"}
+{"text": "R1 R2 zeregtsee R3 tsuvaa holbogdson 12V, guidel bureer ol", "label": "hard", "why": "complex", "topic": "general", "grade": 9, "split": "train"}
+{"text": "musiig -5 gradusaas uur bolgohod heden J dulaan heregtei ve, 2 kg", "label": "hard", "why": "steps:5", "topic": "general", "grade": 9, "split": "train"}
+{"text": "hiimel daguul 400 km undurt tooroh hurd bolon uyiig ol", "label": "easy", "why": "steps:3", "topic": "general", "grade": 9, "split": "train"}
+{"text": "Цахилгаан эсэргүүцэл гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Ньютоны нэгдүгээр хууль юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Импульсийн нэгж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "54 км/ц-ийг м/с-д шилжүүл", "label": "easy", "why": "steps:1", "topic": "general", "grade": 9, "split": "test"}
+{"text": "4 кг масстай биед 20 Н хүч үйлчилбэл хурдатгал хэд вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Дуу гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Гүйдлийн хүч 2 А, хугацаа 5 с бол цэнэг хэд вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Ууршилт гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Электрон ямар цэнэгтэй вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Бие усанд хөвөх нөхцөл юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Хурдатгалын томьёог бич", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Ойлт ба хугарлын ялгаа юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "100 К хэдэн °C вэ?", "label": "easy", "why": "steps:1", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Чадал гэж юу вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Гэрэл вакуумд тархах уу?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Хүч 50 Н, зам 4 м бол ажил хэд вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Соронзон туйл хэд байдаг вэ?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Ойлгосонгүй, жишээ өгөөч", "label": "easy", "why": "followup", "topic": "general", "grade": 9, "split": "test"}
+{"text": "What is gravity?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "What is the unit of frequency?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "A runner covers 400 m in 50 s. Find the average speed.", "label": "easy", "why": "steps:1", "topic": "general", "grade": 9, "split": "test"}
+{"text": "What is potential energy?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Define resistance.", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "What is the formula for pressure?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "What is an isotope?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "What does an ammeter measure?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "What is the acceleration due to gravity on Earth?", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "dalgion gej yu ve", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "huchdel gej yu ve", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "nyagtiin tomyo yu ve", "label": "easy", "why": "concept", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Бөмбөгийг 15 м/с хурдтай босоо дээш шидэв. Хамгийн их өндөр, буцаж ирэх хугацаа, 1 с-ийн дараах хурдыг ол.", "label": "easy", "why": "steps:3", "topic": "general", "grade": 9, "split": "test"}
+{"text": "3 кг масстай бие 20° налуу дээр 12 Н хүчээр татагдаж байна, үрэлтийн коэффициент 0.1. Хурдатгалыг ол.", "label": "hard", "why": "steps:5", "topic": "general", "grade": 9, "split": "test"}
+{"text": "10 Ом ба 15 Ом зэрэгцээ, тэдгээрт 5 Ом цуваа холбогдсон. 24 В-д залгавал гүйдэл, хүчдэл бүрийг ол.", "label": "hard", "why": "steps:6", "topic": "general", "grade": 9, "split": "test"}
+{"text": "2 л усыг 15°C-аас 100°C хүртэл халааж, 10%-ийг ууршуулахад шаардах энергийг ол.", "label": "hard", "why": "steps:4", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Бие 80 м өндөр цамхгаас хэвтээ чиглэлд 15 м/с хурдтай шидэгдэв. Хэдэн секундэд унах, хэр хол очих, газарт хүрэх хурдыг ол.", "label": "hard", "why": "steps:4", "topic": "general", "grade": 9, "split": "test"}
+{"text": "6 кг ба 4 кг бие 3 м/с ба -2 м/с хурдтай уян бусаар мөргөлдөв. Дундын хурд ба алдагдсан кинетик энергийг ол.", "label": "hard", "why": "steps:4", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Сарны тойрог замын радиус 384000 км, үе 27.3 хоног. Дэлхийн массыг ол.", "label": "easy", "why": "steps:1", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Трансформаторын анхдагч ороомог 500 ороодостой, хоёрдогч 25, оролт 220 В, ачаалал 10 Ом. Гүйдлүүд ба чадлыг ол.", "label": "hard", "why": "steps:4", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Налуугаар өнхөрсөн цул цилиндр ба гулссан хайрцгийн доод цэг дээрх хурдыг харьцуул, яагаад өөр вэ?", "label": "hard", "why": "complex", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Хэлбэлзлийн тэгшитгэл x = 0.05 cos(4πt). Далайц, үе, хамгийн их хурд ба хурдатгалыг ол, t = 0.1 с-д байрлалыг ол.", "label": "hard", "why": "steps:5", "topic": "general", "grade": 9, "split": "test"}
+{"text": "k = 400 Н/м пүршийг 0.2 м шахаж 0.1 кг бөмбөг буудав. Босоо дээш хэр өндөрт хүрэх вэ?", "label": "easy", "why": "steps:1", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Рентген хоолойн 30 кВ хүчдэлд ялгарах хамгийн богино долгионы урт ба фотоны энергийг ол.", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "test"}
+{"text": "A 2 kg block on a table is connected over a pulley to a hanging 1 kg mass. Friction coefficient 0.2. Find the acceleration and tension.", "label": "easy", "why": "steps:3", "topic": "general", "grade": 9, "split": "test"}
+{"text": "A car moving at 25 m/s brakes at 5 m/s². The reaction time is 0.8 s. Find the total stopping distance.", "label": "easy", "why": "steps:3", "topic": "general", "grade": 9, "split": "test"}
+{"text": "A 500 W heater warms 2 kg of water from 20°C. If 20% of the heat is lost, how long does it take to reach 80°C?", "label": "easy", "why": "steps:3", "topic": "general", "grade": 9, "split": "test"}
+{"text": "A planet has twice Earth's mass and half its radius. Find g on that planet and the escape velocity.", "label": "easy", "why": "steps:3", "topic": "general", "grade": 9, "split": "test"}
+{"text": "A ball rolls off a 1.2 m high table and lands 1.6 m away. Find its launch speed and impact velocity.", "label": "hard", "why": "steps:4", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Charges of +2 μC, -3 μC and +4 μC sit at the corners of an equilateral triangle with side 0.1 m. Find the net force on the +4 μC charge.", "label": "hard", "why": "steps:5", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Derive the thin lens equation from similar triangles.", "label": "hard", "why": "complex", "topic": "general", "grade": 9, "split": "test"}
+{"text": "A 1000 kg rocket burns fuel at 10 kg/s with exhaust speed 2000 m/s. Find the thrust and initial acceleration.", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "test"}
+{"text": "Explain why a spinning skater speeds up when pulling the arms in, and find the new angular speed if the moment of inertia halves from 3 rad/s.", "label": "easy", "why": "steps:1", "topic": "general", "grade": 9, "split": "test"}
+{"text": "A 100-turn loop of area 0.04 m² rotates at 50 Hz in a 0.3 T field. Find the max emf and rms voltage.", "label": "easy", "why": "steps:3", "topic": "general", "grade": 9, "split": "test"}
+{"text": "An ideal gas at 2 atm and 300 K expands isothermally from 1 L to 4 L. Find the work done and the heat absorbed.", "label": "easy", "why": "steps:3", "topic": "general", "grade": 9, "split": "test"}
+{"text": "mashin 0-ees 100 km/c hurdend 8 sekundiin dotor hurdeh bol hurdatgal bolon yavsan zamiig ol", "label": "easy", "why": "steps:2", "topic": "general", "grade": 9, "split": "test"}
+{"text": "6 om 3 om zeregtsee holbogdson, 9V baigaa uyd salaa bureer guidel bolon niit chadliig ol", "label": "easy", "why": "steps:3", "topic": "general", "grade": 9, "split": "test"}
+{"text": "biyg 45 gradusaar 30 m/s hurdtai shidvel hed metr hol unah, hed sekund nisehiig ol", "label": "hard", "why": "steps:4", "topic": "general", "grade": 9, "split": "test"}

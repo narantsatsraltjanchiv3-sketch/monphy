@@ -408,8 +408,8 @@ describe('handleAi', () => {
 
   describe('backup model when the best one is overloaded or slow', () => {
     const proUser = () => ddb.on(GetCommand, { Key: { userId: '1234567', sk: 'plan' } }).resolves({ Item: { plan: 'pro', until: '2099-01-01T00:00:00Z' } })
-    // a hard question, so smart model choice picks the best model first
-    const body = JSON.stringify({ kind: 'chat', grade: 9, difficulty: 'medium', contents: [{ role: 'user', parts: [{ text: '2 кг ба 3 кг ачааг утсаар холбож дамар дээгүүр өлгөв. Хурдатгал болон утасны татах хүчийг ол.' }] }] })
+    // a hard question (4+ steps), so smart model choice picks the best model first
+    const body = JSON.stringify({ kind: 'chat', grade: 9, difficulty: 'medium', contents: [{ role: 'user', parts: [{ text: 'Биеийг 30° өнцгөөр 20 м/с хурдтай шидэв. Хамгийн их өндөр, нислэгийн хугацаа, тусах зай, газарт хүрэх хурдыг ол.' }] }] })
 
     test('best model overloaded (503) → answered by the standard model, best share given back', async () => {
       proUser()

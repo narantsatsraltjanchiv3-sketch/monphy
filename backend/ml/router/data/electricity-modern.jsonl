@@ -1,0 +1,209 @@
+{"text": "Цэнэгийн нэгж юу вэ, түүнийг ямар эрдэмтний нэрээр нэрлэсэн бэ?", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 8, "split": "train"}
+{"text": "Кулоны хуулийн томьёог бичиж, үсэг бүрийг тайлбарлаж өгөөч", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "Цахилгаан орны хүчлэг гэж юуг хэлдэг вэ?", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 10, "split": "test"}
+{"text": "Хүчдэлийг ямар багажаар хэмждэг вэ?", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 8, "split": "train"}
+{"text": "Амперметрийг хэлхээнд яаж залгадаг вэ?", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 8, "split": "train"}
+{"text": "Хувийн эсэргүүцэл гэж юу вэ, нэгж нь юу вэ?", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "Цуваа холболтын үед гүйдэл ямар байдаг вэ?", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 8, "split": "train"}
+{"text": "Зэрэгцээ холболтын нийт эсэргүүцлийн томьёо", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 8, "split": "test"}
+{"text": "Конденсаторын багтаамжийн нэгж фарад гэж юу вэ?", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "Хавтгай конденсаторын багтаамжийн томьёо юу вэ?", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "Джоуль-Ленцийн хууль", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "Лоренцын хүч гэж юу вэ?", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 11, "split": "train"}
+{"text": "Ампер хүчний томьёо", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 11, "split": "test"}
+{"text": "Цахилгаан соронзон индукцийн үзэгдлийг хэн нээсэн бэ?", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 11, "split": "train"}
+{"text": "Ленцийн дүрэм юу гэж заадаг вэ?", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 11, "split": "train"}
+{"text": "Соронзон урсгалын нэгж юу вэ?", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 11, "split": "train"}
+{"text": "Хувьсах гүйдлийн үйлчлэх утга гэж юу вэ?", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 12, "split": "train"}
+{"text": "Трансформаторын хувиргалтын коэффициент гэж юу вэ?", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 12, "split": "test"}
+{"text": "Цахилгаан дамжуулагч ба тусгаарлагчид жишээ хэлээрэй", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 7, "split": "train"}
+{"text": "Зүүн гарын дүрэм гэж юу вэ?", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 11, "split": "train"}
+{"text": "Потенциал гэж юу вэ, хүчдэлээс юугаараа ялгаатай вэ?", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "Цахилгааны тоолуур кВт·ц-аар хэмждэг нь юу гэсэн үг вэ?", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "kulonii huuli yu ve", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 9, "split": "test"}
+{"text": "tsahilgaan chadliin tomyo heregtei bn", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "induktsiin EMF gej yu ve", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 11, "split": "train"}
+{"text": "What is the unit of capacitance?", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "State Kirchhoff's current law", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "What is the formula for the magnetic field around a long straight wire?", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 11, "split": "test"}
+{"text": "What does EMF stand for?", "label": "easy", "why": "concept", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "Фотоэффект гэж юу вэ?", "label": "easy", "why": "concept", "topic": "quantum", "grade": 11, "split": "train"}
+{"text": "Эйнштейний фотоэффектийн тэгшитгэл", "label": "easy", "why": "concept", "topic": "quantum", "grade": 11, "split": "train"}
+{"text": "Гаралтын ажил гэж юу вэ?", "label": "easy", "why": "concept", "topic": "quantum", "grade": 11, "split": "train"}
+{"text": "Планкийн тогтмол хэд вэ?", "label": "easy", "why": "concept", "topic": "quantum", "grade": 11, "split": "test"}
+{"text": "Альфа, бета, гамма цацрагийн ялгаа юу вэ?", "label": "easy", "why": "concept", "topic": "quantum", "grade": 9, "split": "train"}
+{"text": "Изотоп гэж юу вэ?", "label": "easy", "why": "concept", "topic": "quantum", "grade": 11, "split": "train"}
+{"text": "Резерфордын атомын загвар", "label": "easy", "why": "concept", "topic": "quantum", "grade": 12, "split": "train"}
+{"text": "Борын постулатууд юу вэ?", "label": "easy", "why": "concept", "topic": "quantum", "grade": 12, "split": "train"}
+{"text": "Цөмийн холбоосын энерги гэж юу вэ?", "label": "easy", "why": "concept", "topic": "quantum", "grade": 12, "split": "test"}
+{"text": "fotonii energiin tomyo yu ve", "label": "easy", "why": "concept", "topic": "quantum", "grade": 11, "split": "train"}
+{"text": "radioidevhit zadraliin huuli bichij ugnu uu", "label": "easy", "why": "concept", "topic": "quantum", "grade": 12, "split": "train"}
+{"text": "What is the de Broglie wavelength?", "label": "easy", "why": "concept", "topic": "quantum", "grade": 12, "split": "train"}
+{"text": "What is nuclear fission?", "label": "easy", "why": "concept", "topic": "quantum", "grade": 12, "split": "train"}
+{"text": "Эйнштейний харьцангуйн тусгай онолын хоёр постулат", "label": "easy", "why": "concept", "topic": "relativity", "grade": 12, "split": "test"}
+{"text": "Хугацааны удаашрал гэж юу вэ?", "label": "easy", "why": "concept", "topic": "relativity", "grade": 12, "split": "train"}
+{"text": "What is E = mc² called and what does it mean?", "label": "easy", "why": "concept", "topic": "relativity", "grade": 12, "split": "train"}
+{"text": "urtiin bogino-sholt gej yu ve", "label": "easy", "why": "concept", "topic": "relativity", "grade": 12, "split": "train"}
+{"text": "Гэрлийн жил гэж юу вэ?", "label": "easy", "why": "concept", "topic": "astrophysics", "grade": 7, "split": "train"}
+{"text": "Нарны аймагт хэдэн гараг байдаг вэ?", "label": "easy", "why": "concept", "topic": "astrophysics", "grade": 6, "split": "test"}
+{"text": "Кеплерийн гуравдугаар хууль", "label": "easy", "why": "concept", "topic": "astrophysics", "grade": 10, "split": "train"}
+{"text": "What is an astronomical unit?", "label": "easy", "why": "concept", "topic": "astrophysics", "grade": 9, "split": "train"}
+{"text": "Хабблын хууль юу гэж заадаг вэ?", "label": "easy", "why": "concept", "topic": "astrophysics", "grade": 11, "split": "train"}
+{"text": "Яагаад шувуу цахилгааны утсан дээр суухад цохиулдаггүй вэ?", "label": "easy", "why": "why", "topic": "electromagnetism", "grade": 8, "split": "train"}
+{"text": "Яагаад үсээ самнасны дараа самнуур жижиг цаас татдаг вэ?", "label": "easy", "why": "why", "topic": "electromagnetism", "grade": 8, "split": "train"}
+{"text": "Яагаад гэрийн цахилгаан хэрэгслийг зэрэгцээ холбодог вэ?", "label": "easy", "why": "why", "topic": "electromagnetism", "grade": 9, "split": "test"}
+{"text": "Яагаад цахилгааны утсыг зэсээр хийдэг вэ?", "label": "easy", "why": "why", "topic": "electromagnetism", "grade": 8, "split": "train"}
+{"text": "Яагаад трансформатор тогтмол гүйдэл дээр ажилладаггүй вэ?", "label": "easy", "why": "why", "topic": "electromagnetism", "grade": 11, "split": "train"}
+{"text": "Халаагуурын утас яагаад халдаг вэ?", "label": "easy", "why": "why", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "Луужингийн зүү яагаад хойд зүг рүү заадаг вэ?", "label": "easy", "why": "why", "topic": "electromagnetism", "grade": 7, "split": "train"}
+{"text": "yagaad gal hamgaalagch hereglej baigaa yum be", "label": "easy", "why": "why", "topic": "electromagnetism", "grade": 9, "split": "test"}
+{"text": "Why does a metal's resistance increase when it gets hotter?", "label": "easy", "why": "why", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "Цахилгаан станцаас өндөр хүчдэлээр дамжуулдаг нь яагаад вэ?", "label": "easy", "why": "why", "topic": "electromagnetism", "grade": 11, "split": "train"}
+{"text": "Яагаад улаан гэрэл ямар ч эрчимтэй байсан фотоэффект үүсгэхгүй байж болдог вэ?", "label": "easy", "why": "why", "topic": "quantum", "grade": 11, "split": "train"}
+{"text": "Протонууд хоорондоо түлхэлцдэг шүү дээ, тэгвэл цөм яагаад задардаггүй вэ?", "label": "easy", "why": "why", "topic": "quantum", "grade": 12, "split": "train"}
+{"text": "gamma tsatsrag yagaad hamgiin nevtreltei ve", "label": "easy", "why": "why", "topic": "quantum", "grade": 12, "split": "test"}
+{"text": "Why can't an electron in an atom have any energy it wants?", "label": "easy", "why": "why", "topic": "quantum", "grade": 12, "split": "train"}
+{"text": "Яагаад ямар ч бие гэрлийн хурдаас хурдан явж чадахгүй вэ?", "label": "easy", "why": "why", "topic": "relativity", "grade": 12, "split": "train"}
+{"text": "Яагаад одод анивчиж харагддаг вэ?", "label": "easy", "why": "why", "topic": "astrophysics", "grade": 6, "split": "train"}
+{"text": "Сар өөрөө гэрэлтдэггүй мөртлөө яагаад гэрэлтэж харагддаг вэ?", "label": "easy", "why": "why", "topic": "astrophysics", "grade": 7, "split": "train"}
+{"text": "Why do we have seasons on Earth?", "label": "easy", "why": "why", "topic": "astrophysics", "grade": 8, "split": "test"}
+{"text": "Яагаад тойрог замд байгаа сансрын нисгэгч жингүйдэлд ордог вэ?", "label": "easy", "why": "why", "topic": "astrophysics", "grade": 10, "split": "train"}
+{"text": "Яагаад дамжуулагч бөмбөлгийн цэнэг гадаргуу дээрээ тархдаг вэ?", "label": "easy", "why": "why", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "Резистор дээрх хүчдэл 9 В, гүйдэл 0.3 А бол эсэргүүцлийг ол.", "label": "easy", "why": "steps:1", "topic": "electromagnetism", "grade": 8, "split": "train"}
+{"text": "Өгөгдсөн: U = 12 В, R = 24 Ом. Олох: I — ?", "label": "easy", "why": "steps:1", "topic": "electromagnetism", "grade": 8, "split": "train"}
+{"text": "Чийдэнгээр 2 минутад 48 Кл цэнэг гүйсэн бол гүйдлийн хүчийг ол", "label": "easy", "why": "steps:1", "topic": "electromagnetism", "grade": 8, "split": "test"}
+{"text": "Өгөгдсөн: R₁ = 4 Ом, R₂ = 6 Ом цуваа холбогдсон, U = 20 В. Олох: I — ?", "label": "easy", "why": "steps:2", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "4 Ом ба 6 Ом-ын резисторыг цуваа холбож 20 В-д залгасан. Гүйдэл болон 4 Ом-ын резистор дээрх хүчдэлийг ол", "label": "easy", "why": "steps:3", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "Хоёр 12 Ом-ын резисторыг зэрэгцээ холбосон. Нийт эсэргүүцлийг ол", "label": "easy", "why": "steps:1", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "Индүү 220 В-д 4.5 А гүйдэл авдаг. Чадал болон 10 минутад зарцуулах энергийг ол", "label": "easy", "why": "steps:2", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "1.5 кВт чадалтай цайны сав 220 В сүлжээнд ажилладаг. Түүгээр гүйх гүйдэл ба халаах элементийн эсэргүүцлийг ол", "label": "easy", "why": "steps:2", "topic": "electromagnetism", "grade": 9, "split": "test"}
+{"text": "100 Вт-ын чийдэн өдөрт 5 цаг асдаг. 30 хоногт хэдэн кВт·ц зарцуулах вэ, 1 кВт·ц нь 150 төгрөг бол хэдэн төгрөг төлөх вэ?", "label": "easy", "why": "steps:3", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "Хоёр цэг цэнэг q₁ = 2 мкКл, q₂ = 3 мкКл хоорондоо 0.3 м зайтай. Харилцан үйлчлэлийн хүчийг ол", "label": "easy", "why": "steps:1", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "Өгөгдсөн: q = 5 нКл, r = 10 см. Олох: цэг цэнэгийн орны хүчлэг E — ?", "label": "easy", "why": "steps:1", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "Конденсаторын багтаамж 20 мкФ, хүчдэл 100 В. Цэнэг болон хуримтлагдсан энергийг ол", "label": "easy", "why": "steps:2", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "Хоёр 6 мкФ-ын конденсаторыг цуваа холбоход нийт багтаамж хэд болох вэ?", "label": "easy", "why": "steps:1", "topic": "electromagnetism", "grade": 10, "split": "test"}
+{"text": "2 мкФ ба 3 мкФ-ын конденсаторыг цуваа холбож 100 В-д залгав. Нийт багтаамж ба цэнэгийг ол", "label": "easy", "why": "steps:2", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "q₁ = 4 нКл ба q₂ = −4 нКл цэнэгүүд 20 см зайтай. Тэдгээрийн яг дунд цэг дээрх орны хүчлэгийг ол", "label": "easy", "why": "steps:2", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "Соронзон индукц 0.4 Тл орон дотор 0.5 м урт дамжуулагчаар 2 А гүйдэл гүйж байна. Дамжуулагч шугамд перпендикуляр бол Ампер хүчийг ол.", "label": "easy", "why": "steps:1", "topic": "electromagnetism", "grade": 11, "split": "train"}
+{"text": "Электрон 2·10⁶ м/с хурдтай 0.01 Тл соронзон оронд перпендикуляр орсон. Лоренцын хүчийг ол", "label": "easy", "why": "steps:1", "topic": "electromagnetism", "grade": 11, "split": "train"}
+{"text": "Протон 0.2 Тл соронзон оронд 3·10⁵ м/с хурдтай перпендикуляр орсон. Түүний тойргийн радиусыг ол", "label": "easy", "why": "steps:1", "topic": "electromagnetism", "grade": 11, "split": "test"}
+{"text": "Ороомгоор гарах соронзон урсгал 0.2 с-д 0.06 Вб-аар өөрчлөгдсөн. Ороомог 100 ороодостой бол индукцийн ЭХХ-ийг ол", "label": "easy", "why": "steps:1", "topic": "electromagnetism", "grade": 11, "split": "train"}
+{"text": "Ороомгийн индукцлэл 0.5 Гн, гүйдэл 4 А. Соронзон орны энерги ба өөрийн урсгалыг ол", "label": "easy", "why": "steps:2", "topic": "electromagnetism", "grade": 11, "split": "train"}
+{"text": "Хувьсах хүчдэлийн далайц 311 В. Үйлчлэх утгыг ол", "label": "easy", "why": "steps:1", "topic": "electromagnetism", "grade": 12, "split": "train"}
+{"text": "Трансформаторын анхдагч ороомог 1000, хоёрдогч 50 ороодостой. Анхдагчид 220 В өгвөл хувиргалтын коэффициент ба хоёрдогчийн хүчдэлийг ол", "label": "easy", "why": "steps:2", "topic": "electromagnetism", "grade": 12, "split": "train"}
+{"text": "Конденсаторын багтаамж 10 мкФ, давтамж 50 Гц бол багтаамжийн эсэргүүцлийг ол", "label": "easy", "why": "steps:1", "topic": "electromagnetism", "grade": 12, "split": "test"}
+{"text": "Хэлбэлзлийн хүрээнд L = 0.1 Гн, C = 10 мкФ. Хэлбэлзлийн үеийг ол", "label": "easy", "why": "steps:1", "topic": "electromagnetism", "grade": 12, "split": "train"}
+{"text": "Зэс утас 100 м урт, хөндлөн огтлол 0.5 мм², ρ = 0.017 Ом·мм²/м. Утасны эсэргүүцэл ба 2 А гүйдэлтэй үеийн хүчдэлийн уналтыг ол", "label": "easy", "why": "steps:2", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "ЭХХ 12 В, дотоод эсэргүүцэл 1 Ом батарейд 5 Ом гадаад эсэргүүцэл холбосон. Гүйдэл болон клемм дээрх хүчдэлийг ол", "label": "easy", "why": "steps:2", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "Өгөгдсөн: I = 0.5 А, t = 10 мин. Олох: q — ?", "label": "easy", "why": "steps:1", "topic": "electromagnetism", "grade": 8, "split": "train"}
+{"text": "Гурван резистор 2 Ом, 3 Ом, 5 Ом цуваа холбогдож 30 В эх үүсвэрт залгагдсан. Нийт эсэргүүцэл, гүйдэл, 5 Ом дээрх чадлыг ол", "label": "easy", "why": "steps:3", "topic": "electromagnetism", "grade": 9, "split": "test"}
+{"text": "omiin huuli ashiglaad I ol. U=6V R=3 om", "label": "easy", "why": "steps:1", "topic": "electromagnetism", "grade": 8, "split": "train"}
+{"text": "2 resistor tsuvaa holbogdson 10 om 15 om U=50V bol guidel hed ve", "label": "easy", "why": "steps:2", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "60W chiidengiig 220V-d zalgaval guidel hed ve ol", "label": "easy", "why": "steps:1", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "kondensator C=4mkF U=50V bol tsenegiig ol", "label": "easy", "why": "steps:1", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "2 tsenegiin hoorondoh zai 2 dahin ihsehed huch hed dahin bagasah ve", "label": "easy", "why": "steps:1", "topic": "electromagnetism", "grade": 10, "split": "test"}
+{"text": "zeregtsee holbogdson 3 om 6 om, U=12V. niit R bolon niit guidel ol", "label": "easy", "why": "steps:2", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "A 9 V battery drives 0.45 A through a lamp. Find the lamp's resistance and power.", "label": "easy", "why": "steps:2", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "Given: Q = 6 μC, U = 3 V. Find C.", "label": "easy", "why": "steps:1", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "A 200-turn coil sees its flux change by 0.01 Wb in 0.05 s. Find the induced EMF and the current if the coil resistance is 4 Ω.", "label": "easy", "why": "steps:2", "topic": "electromagnetism", "grade": 11, "split": "train"}
+{"text": "A 2 kW heater runs for 3 hours. How much energy does it use in kWh and in joules?", "label": "easy", "why": "steps:1", "topic": "electromagnetism", "grade": 9, "split": "test"}
+{"text": "Долгионы урт 500 нм гэрлийн фотоны энергийг ол", "label": "easy", "why": "steps:1", "topic": "quantum", "grade": 11, "split": "train"}
+{"text": "Металлын гаралтын ажил 2.0 эВ. 3.5 эВ энергитэй фотон тусахад ялгарах электроны хамгийн их кинетик энерги ба хоригдох хүчдэлийг ол", "label": "easy", "why": "steps:2", "topic": "quantum", "grade": 11, "split": "train"}
+{"text": "Цезийн гаралтын ажил 1.9 эВ бол фотоэффектийн улаан хилийн давтамжийг ол", "label": "easy", "why": "steps:1", "topic": "quantum", "grade": 11, "split": "train"}
+{"text": "Радиоидэвхт бодисын хагас задралын хугацаа 8 хоног. 24 хоногийн дараа анхны массын хэдэн хувь үлдэх вэ?", "label": "easy", "why": "steps:1", "topic": "quantum", "grade": 12, "split": "train"}
+{"text": "Өгөгдсөн: N₀ = 800 цөм, T½ = 5 мин, t = 15 мин. Олох: задраагүй цөм N — ?, задарсан цөм ΔN — ?", "label": "easy", "why": "steps:2", "topic": "quantum", "grade": 12, "split": "test"}
+{"text": "Уран-238 цөмд хэдэн протон, хэдэн нейтрон байдаг вэ?", "label": "easy", "why": "steps:1", "topic": "quantum", "grade": 12, "split": "train"}
+{"text": "Устөрөгчийн атомд электрон 3-р түвшнээс 2-р түвшинд шилжихэд 1.89 эВ энерги ялгарсан. Цацруулсан фотоны давтамжийг ол", "label": "easy", "why": "steps:1", "topic": "quantum", "grade": 12, "split": "train"}
+{"text": "foton energi 3.3*10^-19 J bol dolgionii urtiig ol", "label": "easy", "why": "steps:1", "topic": "quantum", "grade": 11, "split": "train"}
+{"text": "Carbon-14 has a half-life of 5730 years. How much of a 40 g sample is left after 11460 years?", "label": "easy", "why": "steps:2", "topic": "quantum", "grade": 12, "split": "train"}
+{"text": "Find the energy released when 1 g of mass is converted completely into energy.", "label": "easy", "why": "steps:1", "topic": "relativity", "grade": 12, "split": "test"}
+{"text": "Бие 0.6c хурдтай хөдөлж байна. Лоренцын хүчин зүйл γ-г ол", "label": "easy", "why": "steps:1", "topic": "relativity", "grade": 12, "split": "train"}
+{"text": "Сансрын хөлөг 0.8c хурдтай нисэж байна. Хөлөг дээр 3 жил өнгөрөхөд Дэлхий дээр хэдэн жил өнгөрөх вэ?", "label": "easy", "why": "steps:2", "topic": "relativity", "grade": 12, "split": "train"}
+{"text": "Нарнаас Дэлхий хүртэл 1.5·10¹¹ м. Нарны гэрэл Дэлхийд хүрэх хугацааг ол", "label": "easy", "why": "steps:1", "topic": "astrophysics", "grade": 8, "split": "train"}
+{"text": "Галактик 7000 км/с хурдтай холдож байна. Хабблын тогтмол 70 км/с/Мпк бол хүртэлх зайг ол", "label": "easy", "why": "steps:1", "topic": "astrophysics", "grade": 10, "split": "train"}
+{"text": "A planet orbits its star at 4 AU. Using Kepler's third law, find its period in years.", "label": "easy", "why": "steps:1", "topic": "astrophysics", "grade": 10, "split": "test"}
+{"text": "Дэлхийн масс 6·10²⁴ кг, радиус 6400 км. Гадаргуу дээрх чөлөөт уналтын хурдатгал болон анхны сансрын хурдыг ол", "label": "easy", "why": "steps:2", "topic": "astrophysics", "grade": 11, "split": "train"}
+{"text": "A star has a parallax of 0.05 arcsec and apparent magnitude 8. Find its distance in parsecs and its absolute magnitude.", "label": "easy", "why": "steps:2", "topic": "astrophysics", "grade": 11, "split": "train"}
+{"text": "4 Ом ба 6 Ом-ын резисторыг цуваа холбож 20 В-д залгав. Гүйдэл, резистор тус бүр дээрх хүчдэл, нийт чадлыг ол", "label": "hard", "why": "steps:5", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "ЭХХ 12 В, дотоод эсэргүүцэл 1 Ом батарейд 5 Ом ачаалал холбов. Гүйдэл, клеммийн хүчдэл, ачааллын чадал, АҮК-ийг ол", "label": "hard", "why": "steps:4", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "R₁ = 6 Ом ба R₂ = 3 Ом зэрэгцээ, тэдгээрт R₃ = 4 Ом цуваа холбогдсон, U = 12 В. Салаа бүрийн гүйдлийг ол", "label": "hard", "why": "steps:6", "topic": "electromagnetism", "grade": 9, "split": "test"}
+{"text": "Өгөгдсөн: R₁ = 10 Ом, R₂ = 15 Ом зэрэгцээ, нийт гүйдэл I = 5 А. Олох: U, I₁, I₂, P — ?", "label": "hard", "why": "steps:5", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "2 мкФ ба 3 мкФ-ын конденсаторыг цуваа холбож 100 В-д залгав. Конденсатор бүр дээрх хүчдэлийг ол", "label": "hard", "why": "steps:4", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "Цахилгаан данх 2 л усыг 20°C-аас буцалтал 7 минутад халаадаг. Хүчдэл 220 В, АҮК 80%. Халаагчийн эсэргүүцлийг ол", "label": "hard", "why": "steps:4", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "Хоёр ижил бөмбөлөг +6 нКл ба −2 нКл цэнэгтэй, 10 см зайтай. Шүргэлцүүлээд дахин 10 см зайд салгав. Өмнөх ба дараах хүчийг олж, хүч хэд дахин өөрчлөгдсөнийг ол", "label": "hard", "why": "steps:4", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "Электрон 200 В потенциалын ялгавраар хурдсаад 0.01 Тл соронзон оронд перпендикуляр орсон. Хурд, Лоренцын хүч, тойргийн радиус, эргэлтийн үеийг ол", "label": "hard", "why": "steps:4", "topic": "electromagnetism", "grade": 11, "split": "test"}
+{"text": "50 см урт дамжуулагч 0.2 Тл оронд 4 м/с хурдтай гулсаж байна, хэлхээний эсэргүүцэл 0.5 Ом. ЭХХ, гүйдэл, Ампер хүч, хурдыг тогтмол барих чадлыг ол", "label": "hard", "why": "steps:4", "topic": "electromagnetism", "grade": 11, "split": "train"}
+{"text": "R = 30 Ом, L = 0.1 Гн, C = 100 мкФ цуваа холбогдож 120 В, 50 Гц хүчдэлд залгагдсан. Гүйдлийн үйлчлэх утгыг ол", "label": "hard", "why": "steps:4", "topic": "electromagnetism", "grade": 12, "split": "train"}
+{"text": "Трансформатор 220 В-ийг 12 В болгоно, хоёрдогчид 24 Ом ачаалал. АҮК 90%. Анхдагч ороомгийн гүйдлийг ол", "label": "hard", "why": "steps:4", "topic": "electromagnetism", "grade": 12, "split": "train"}
+{"text": "Станц 100 кВт чадлыг 10 кВ хүчдэлээр 2 Ом эсэргүүцэлтэй шугамаар дамжуулдаг. Шугамын гүйдэл, алдагдал, алдагдлын хувь, хэрэглэгчид хүрэх хүчдэлийг ол", "label": "hard", "why": "steps:5", "topic": "electromagnetism", "grade": 12, "split": "train"}
+{"text": "Гэрт 100 Вт-ын 5 чийдэн, 1.2 кВт индүү, 2 кВт зуух зэрэгцээ 220 В-д залгагдсан. Нийт чадал, гүйдэл, 16 А-ын гал хамгаалагч тэсвэрлэх эсэх, 2 цагт зарцуулах энергийг ол", "label": "hard", "why": "steps:4", "topic": "electromagnetism", "grade": 9, "split": "test"}
+{"text": "Хавтгай конденсаторын хавтангийн талбай 200 см², зай 2 мм, агаар. 300 В-д цэнэглэв. Багтаамж, цэнэг, орны хүчлэг, энергийг ол", "label": "hard", "why": "steps:4", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "Өгөгдсөн: ε = 4.5 В, r = 0.5 Ом, R₁ = 2 Ом ба R₂ = 3 Ом зэрэгцээ. Олох: нийт гүйдэл, R₁ дэх гүйдэл — ?", "label": "hard", "why": "steps:4", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "2 м урт, 0.2 мм² огтлолтой нихром утас (ρ = 1.1 Ом·мм²/м) 4.4 В-д залгав. Эсэргүүцэл, гүйдэл, чадал, 5 минутад ялгарах дулааныг ол", "label": "hard", "why": "steps:4", "topic": "electromagnetism", "grade": 8, "split": "train"}
+{"text": "Өгөгдсөн: C₁ = 4 мкФ, C₂ = 6 мкФ зэрэгцээ, тэдгээрт C₃ = 5 мкФ цуваа, U = 50 В. Олох: C₃ дээрх цэнэг ба хүчдэл — ?", "label": "hard", "why": "steps:4", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "500 ороодостой, 20 см² талбайтай ороомог 0.5 Тл оронд секундэд 50 эргэлт хийнэ. Өнцөг хурд, ЭХХ-ийн далайц, үйлчлэх утга, 100 Ом ачаалалд ялгарах чадлыг ол", "label": "hard", "why": "steps:4", "topic": "electromagnetism", "grade": 11, "split": "test"}
+{"text": "Гурван резистор 2 Ом, 3 Ом, 5 Ом цуваа холбогдож 30 В-д залгагдсан. Нийт эсэргүүцэл, гүйдэл, резистор бүр дээрх хүчдэлийг ол", "label": "hard", "why": "steps:5", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "3 resistor 2om 4om 4om, suuliin 2 ni zeregtsee, ehniih ni tsuvaa, U=8V. salaa bolgonii guidel bolon niit chadal ol", "label": "hard", "why": "steps:5", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "chiideng deer 220V 100W gej bichsen. 110V-d zalgaval chadal hed bolox ve, guidel hed, 1 tsagt hed energi zartsuulah ve", "label": "hard", "why": "steps:4", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "2 kondensator 3mkF 6mkF tsuvaa, U=90V. niit C, tseneg, kondensator bolgon deerh huchdel, niit energi ol", "label": "hard", "why": "steps:5", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "kondensator 5mkF-g 200V-d tsenegleed tseneggui 5mkF kondensatort zeregtsee holbov. etssiin huchdel ol, hed J energi aldagdsan ve", "label": "hard", "why": "steps:5", "topic": "electromagnetism", "grade": 11, "split": "test"}
+{"text": "A 12 V battery with 0.5 Ω internal resistance powers two 6 Ω resistors in parallel. Find the terminal voltage and the power in each resistor.", "label": "hard", "why": "steps:4", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "A 0.4 m rod moves at 5 m/s across a 0.5 T field on rails closed by a 2 Ω resistor. Find the EMF, current, magnetic force and heat produced in 3 s.", "label": "hard", "why": "steps:4", "topic": "electromagnetism", "grade": 11, "split": "train"}
+{"text": "A 60 W bulb and a 40 W bulb, both rated 220 V, are connected in series to 220 V. Find the power of each and say which glows brighter.", "label": "hard", "why": "steps:5", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "A house uses a 2 kW kettle for 15 min, a 150 W TV for 4 h and ten 10 W LEDs for 6 h every day. Find the daily energy in kWh and the 30-day bill at 180 ₮ per kWh.", "label": "hard", "why": "steps:5", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "fotoeffekt: lambda=200nm, A=4.5eV. foton energi, Ek, electron hurd, zogsooh huchdel ol", "label": "hard", "why": "steps:4", "topic": "quantum", "grade": 11, "split": "test"}
+{"text": "An electron is accelerated from rest through 1500 V. Find its kinetic energy, speed, momentum and de Broglie wavelength.", "label": "hard", "why": "steps:4", "topic": "quantum", "grade": 12, "split": "train"}
+{"text": "Хагас задралын хугацаа 8 хоног. 24 хоногийн дараа хэдэн хувь үлдэх, хэдэн хувь задрах, задралын тогтмол λ болон дундаж амьдралын хугацааг ол", "label": "hard", "why": "steps:5", "topic": "quantum", "grade": 12, "split": "train"}
+{"text": "Гелий-4 цөмийн масс 4.0015 а.м.н, протон 1.00728, нейтрон 1.00866 а.м.н. Массын дутагдал, холбоосын энерги, нэг нуклонд ногдох холбоосын энергийг ол", "label": "hard", "why": "steps:4", "topic": "quantum", "grade": 12, "split": "train"}
+{"text": "Чийдэнгийн чадал 10 Вт, долгионы урт 600 нм. Нэг фотоны энерги, импульс, секундэд болон минутад цацруулах фотоны тоог ол", "label": "hard", "why": "steps:4", "topic": "quantum", "grade": 11, "split": "train"}
+{"text": "Устөрөгчийн атомд электрон n = 4-өөс n = 2 руу шилжив. Хоёр түвшний энерги, ялгарах энерги, долгионы уртыг ол", "label": "hard", "why": "steps:4", "topic": "quantum", "grade": 12, "split": "test"}
+{"text": "Уран-235-ын нэг задралаар 200 МэВ ялгардаг. 1 кг уран бүрэн задрахад ялгарах энергийг олоод, АҮК 30% бол 500 МВт-ын станц хэдэн хоног ажиллахыг ол", "label": "hard", "why": "steps:5", "topic": "quantum", "grade": 12, "split": "train"}
+{"text": "Мюон 0.99c хурдтай, өөрийн амьдралын хугацаа 2.2 мкс. γ, Дэлхийгээс харахад амьдрах хугацаа, туулах зай, удаашралгүй тооцсон зайг ол", "label": "hard", "why": "steps:4", "topic": "relativity", "grade": 12, "split": "train"}
+{"text": "A proton moves at 0.8c. Find γ, its relativistic momentum, total energy and kinetic energy.", "label": "hard", "why": "steps:4", "topic": "relativity", "grade": 12, "split": "train"}
+{"text": "sansriin hulug 0.6c hurdtai, urt ni 100m. delhiigees harahad urt ni hed, hulug deer 1 jil ungursun bol delhii deer hed jil, ene hugatsaand hed gerliin jil yavsan ol", "label": "hard", "why": "steps:4", "topic": "relativity", "grade": 12, "split": "train"}
+{"text": "Хиймэл дагуул Дэлхийн гадаргаас 600 км өндөрт тойрог замаар эргэж байна (M = 6·10²⁴ кг). Тойрог замын радиус, хурд, эргэлтийн үе, хурдатгалыг ол", "label": "hard", "why": "steps:4", "topic": "astrophysics", "grade": 11, "split": "test"}
+{"text": "Сарны масс 7.3·10²² кг, радиус 1740 км. Сарны гадарга дээрх g, 60 кг хүний жин, хоёр дахь сансрын хурдыг олж, Дэлхийнхтэй харьцуул", "label": "hard", "why": "steps:4", "topic": "astrophysics", "grade": 11, "split": "train"}
+{"text": "Ангараг Нарнаас 1.52 а.н зайд. Кеплерийн 3-р хуулиар эргэлтийн үе, тойрог замын урт, дундаж хурдыг олж, Дэлхийн хурдтай харьцуул", "label": "hard", "why": "steps:4", "topic": "astrophysics", "grade": 10, "split": "train"}
+{"text": "Цахилгаан гүйдлийн нэгж аль нь вэ? А) Вольт Б) Ампер В) Ом Г) Ватт", "label": "hard", "why": "mc", "topic": "electromagnetism", "grade": 8, "split": "train"}
+{"text": "Резисторуудыг зэрэгцээ холбоход аль хэмжигдэхүүн бүгд дээр ижил байх вэ? А) гүйдэл Б) хүчдэл В) чадал Г) цэнэг", "label": "hard", "why": "mc", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "Хоёр цэнэгийн хоорондох зайг 3 дахин багасгавал Кулоны хүч хэрхэн өөрчлөгдөх вэ? A. 3 дахин ихэснэ B. 3 дахин багасна C. 9 дахин ихэснэ D. 9 дахин багасна", "label": "hard", "why": "mc", "topic": "electromagnetism", "grade": 10, "split": "test"}
+{"text": "ЭЕШ: 6 Ом ба 3 Ом-ын резисторыг зэрэгцээ холбов. Нийт эсэргүүцэл хэд вэ? а) 9 Ом б) 2 Ом в) 4.5 Ом г) 18 Ом д) 0.5 Ом", "label": "hard", "why": "mc", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "Соронзон индукцийн нэгж аль нь вэ? А) Вебер Б) Генри В) Тесла Г) Фарад", "label": "hard", "why": "mc", "topic": "electromagnetism", "grade": 11, "split": "train"}
+{"text": "ЭЕШ маягийн: Трансформаторын анхдагч ороомог 400, хоёрдогч 2000 ороодостой. Анхдагчид 36 В өгвөл хоёрдогчийн хүчдэл: A) 7.2 В B) 180 В C) 72 В D) 360 В E) 18 В", "label": "hard", "why": "mc", "topic": "electromagnetism", "grade": 12, "split": "train"}
+{"text": "Конденсаторын хавтан хоорондын зайг 2 дахин ихэсгэвэл багтаамж: А) 2 дахин ихэснэ Б) 2 дахин багасна В) 4 дахин багасна Г) өөрчлөгдөхгүй", "label": "hard", "why": "mc", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "Ленцийн дүрмийн дагуу индукцийн гүйдэл: a) үргэлж цагийн зүүний дагуу урсана b) өөрийг нь үүсгэсэн урсгалын өөрчлөлтийг эсэргүүцнэ c) соронзон урсгалыг үргэлж ихэсгэнэ d) тогтмол байна", "label": "hard", "why": "mc", "topic": "electromagnetism", "grade": 11, "split": "test"}
+{"text": "Аль нь хэлхээнд цуваа холбогддог вэ? 1) вольтметр 2) амперметр 3) хоёулаа 4) аль нь ч биш", "label": "hard", "why": "mc", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "test: chadliin negj ali ni ve? A) J B) W C) V D) Om", "label": "hard", "why": "mc", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "1 Om, 2 Om, 3 Om tsuvaa, U = 12V. guidel ali ni ve: a) 1A b) 2A c) 3A d) 6A", "label": "hard", "why": "mc", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "Which of these does NOT produce a magnetic field? A) a moving charge B) a current-carrying wire C) a stationary charge D) a bar magnet", "label": "hard", "why": "mc", "topic": "electromagnetism", "grade": 11, "split": "train"}
+{"text": "In a series circuit, if one bulb burns out, the others: A. get brighter B. stay the same C. go out D. get dimmer", "label": "hard", "why": "mc", "topic": "electromagnetism", "grade": 10, "split": "test"}
+{"text": "Фотоэффектийн үед электроны кинетик энерги юунаас хамаардаг вэ? А) гэрлийн эрчим Б) гэрлийн давтамж В) гэрэлтүүлэх хугацаа Г) металлын хэмжээ", "label": "hard", "why": "mc", "topic": "quantum", "grade": 11, "split": "train"}
+{"text": "Альфа задралын үед цөмийн массын тоо: A) 4-өөр багасна B) 2-оор багасна C) 1-ээр ихэснэ D) өөрчлөгдөхгүй", "label": "hard", "why": "mc", "topic": "quantum", "grade": 12, "split": "train"}
+{"text": "ЭЕШ: Хагас задралын хугацаа 2 цаг. 6 цагийн дараа 80 г бодисоос хэд үлдэх вэ? А) 40 г Б) 20 г В) 10 г Г) 26.7 г Д) 5 г", "label": "hard", "why": "mc", "topic": "quantum", "grade": 12, "split": "train"}
+{"text": "beta zadraliin ued yu yalgardag ve? a) proton b) electron c) neitron d) gelii tsum", "label": "hard", "why": "mc", "topic": "quantum", "grade": 12, "split": "train"}
+{"text": "Which particle has no electric charge? a) proton b) electron c) neutron d) alpha particle", "label": "hard", "why": "mc", "topic": "quantum", "grade": 12, "split": "test"}
+{"text": "Хөдөлж буй биеийн урт хөдөлгөөний чиглэлд ажиглагчийн хувьд: А) уртасна Б) богиносно В) өөрчлөгдөхгүй Г) тэг болно", "label": "hard", "why": "mc", "topic": "relativity", "grade": 12, "split": "train"}
+{"text": "Нарнаас хамгийн ойр гараг аль нь вэ? А) Сугар Б) Ангараг В) Буд Г) Дэлхий", "label": "hard", "why": "mc", "topic": "astrophysics", "grade": 8, "split": "train"}
+{"text": "What powers the Sun? A) chemical burning B) nuclear fission C) nuclear fusion D) gravitational collapse only", "label": "hard", "why": "mc", "topic": "astrophysics", "grade": 10, "split": "train"}
+{"text": "Цуваа ба зэрэгцээ холболтын нийт эсэргүүцлийн томьёог Омын хууль болон цэнэг хадгалагдах хуулиас гаргаж ир", "label": "hard", "why": "complex", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "Кирхгофын дүрмээр хоёр эх үүсвэртэй хэлхээний салаа бүрийн гүйдлийг ол: ε₁ = 10 В, ε₂ = 6 В, R₁ = 2 Ом, R₂ = 4 Ом, R₃ = 6 Ом", "label": "hard", "why": "complex", "topic": "electromagnetism", "grade": 11, "split": "train"}
+{"text": "Соронзон оронд хөдлөх цэнэгт бөөмийн эргэлтийн үе хурднаас хамаарахгүй гэдгийг батал", "label": "hard", "why": "complex", "topic": "electromagnetism", "grade": 11, "split": "test"}
+{"text": "LC хүрээний хэлбэлзлийн үеийн Томсоны томьёог энерги хадгалагдах хуулиар гарга", "label": "hard", "why": "complex", "topic": "electromagnetism", "grade": 12, "split": "train"}
+{"text": "Олимпиад: бүх резистор нь R байх хязгааргүй шат хэлхээний оролтын эсэргүүцлийг ол", "label": "hard", "why": "complex", "topic": "electromagnetism", "grade": 12, "split": "train"}
+{"text": "Уитстоны гүүр: R₁ = 2, R₂ = 4, R₃ = 3, R₄ = 6 Ом, голд нь гальванометр. Гальванометрээр гүйдэл гүйх эсэхийг шинжилж тайлбарла", "label": "hard", "why": "complex", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "Олимпиад: Жигд цэнэгтэй бөмбөрцгийн дотор ба гадна орны хүчлэгийг Гауссын теоремоор олж, E(r) графикийг зур", "label": "hard", "why": "complex", "topic": "electromagnetism", "grade": 12, "split": "train"}
+{"text": "kirhgofiin durmeer 3 salaatai helhee bodoh, zurag bii, 2 batareitai", "label": "hard", "why": "complex", "topic": "electromagnetism", "grade": 11, "split": "test"}
+{"text": "Derive the expression for the energy stored in a capacitor by integrating the work done while charging it.", "label": "hard", "why": "complex", "topic": "electromagnetism", "grade": 12, "split": "train"}
+{"text": "Explain using both Faraday's law and Lenz's law why a magnet falls slowly through a copper tube.", "label": "hard", "why": "complex", "topic": "electromagnetism", "grade": 11, "split": "train"}
+{"text": "Борын загвараар устөрөгчийн атомын электроны тойргийн радиус ба энергийн түвшний томьёог гарга", "label": "hard", "why": "complex", "topic": "quantum", "grade": 12, "split": "train"}
+{"text": "Комптоны эффектийн долгионы уртын шилжилтийн томьёог импульс ба энерги хадгалагдах хуулиар гарга", "label": "hard", "why": "complex", "topic": "quantum", "grade": 12, "split": "train"}
+{"text": "radioidevhit zadraliin huuliig dN/dt = -λN-ees gargaj, λ bolon T1/2 hoorondoh holboog haruul", "label": "hard", "why": "complex", "topic": "quantum", "grade": 12, "split": "test"}
+{"text": "Лоренцын хувиргалтаас хурд нэмэх релятивист томьёог гаргаж, үр дүн нь гэрлийн хурдаас хэтрэхгүйг батал", "label": "hard", "why": "complex", "topic": "relativity", "grade": 12, "split": "train"}
+{"text": "Кеплерийн 3-р хуулийг Ньютоны бүх дэлхийн таталцлын хууль ба төвд тэмүүлэх хүчнээс гарга", "label": "hard", "why": "complex", "topic": "astrophysics", "grade": 11, "split": "train"}
+{"text": "ойлгосонгүй, дахиад тайлбарлаач", "label": "easy", "why": "followup", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "өөр жишээ өгөөч", "label": "easy", "why": "followup", "topic": "electromagnetism", "grade": 8, "split": "train"}
+{"text": "баярлалаа!", "label": "easy", "why": "followup", "topic": "quantum", "grade": 11, "split": "test"}
+{"text": "энгийнээр хэлээд өгөөч", "label": "easy", "why": "followup", "topic": "electromagnetism", "grade": 10, "split": "train"}
+{"text": "ойлголоо, гоё байна", "label": "easy", "why": "followup", "topic": "astrophysics", "grade": 8, "split": "train"}
+{"text": "ahiad neg jishee", "label": "easy", "why": "followup", "topic": "electromagnetism", "grade": 9, "split": "train"}
+{"text": "thanks, got it", "label": "easy", "why": "followup", "topic": "quantum", "grade": 12, "split": "train"}

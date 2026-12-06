@@ -1,0 +1,203 @@
+{"text": "Скаляр ба вектор хэмжигдэхүүний ялгаа юу вэ?", "label": "easy", "why": "concept", "topic": "vectors", "grade": 9, "split": "train"}
+{"text": "Нэгж вектор гэж юу вэ?", "label": "easy", "why": "concept", "topic": "vectors", "grade": 10, "split": "train"}
+{"text": "Векторын модуль гэж юуг хэлэх вэ?", "label": "easy", "why": "concept", "topic": "vectors", "grade": 9, "split": "test"}
+{"text": "Хоёр векторын скаляр үржвэрийн томьёог бичээч", "label": "easy", "why": "concept", "topic": "vectors", "grade": 10, "split": "train"}
+{"text": "Вектор үржвэрийн чиглэлийг ямар дүрмээр тодорхойлдог вэ?", "label": "easy", "why": "concept", "topic": "vectors", "grade": 11, "split": "train"}
+{"text": "Векторын проекц гэж юу вэ?", "label": "easy", "why": "concept", "topic": "vectors", "grade": 10, "split": "train"}
+{"text": "Векторуудыг гурвалжны дүрмээр нэмэх гэж юу вэ?", "label": "easy", "why": "concept", "topic": "vectors", "grade": 9, "split": "train"}
+{"text": "Параллелограммын дүрэм гэж юу вэ", "label": "easy", "why": "concept", "topic": "vectors", "grade": 9, "split": "test"}
+{"text": "Эсрэг вектор гэж юу вэ?", "label": "easy", "why": "concept", "topic": "vectors", "grade": 9, "split": "train"}
+{"text": "Шилжилт ба туулсан замын ялгаа юу вэ?", "label": "easy", "why": "concept", "topic": "kinematics", "grade": 7, "split": "train"}
+{"text": "Агшин зуурын хурд гэж юу вэ", "label": "easy", "why": "concept", "topic": "kinematics", "grade": 9, "split": "train"}
+{"text": "Жигд хувьсах хөдөлгөөний замын томьёо ямар вэ?", "label": "easy", "why": "concept", "topic": "kinematics", "grade": 9, "split": "train"}
+{"text": "Чөлөөт уналтын хурдатгал хэдтэй тэнцүү вэ?", "label": "easy", "why": "concept", "topic": "kinematics", "grade": 8, "split": "test"}
+{"text": "Тойргоор жигд хөдлөх үеийн төвд тэмүүлэх хурдатгалын томьёо", "label": "easy", "why": "concept", "topic": "kinematics", "grade": 10, "split": "train"}
+{"text": "Үе ба давтамж хоёр хоорондоо ямар холбоотой вэ?", "label": "easy", "why": "concept", "topic": "kinematics", "grade": 9, "split": "train"}
+{"text": "Хэвтээ шидэлтийн нислэгийн хугацааны томьёог хэлээч", "label": "easy", "why": "concept", "topic": "kinematics", "grade": 10, "split": "train"}
+{"text": "Харьцангуй хурд гэж юу вэ?", "label": "easy", "why": "concept", "topic": "kinematics", "grade": 9, "split": "test"}
+{"text": "Дундаж хурдыг яаж олдог вэ?", "label": "easy", "why": "concept", "topic": "kinematics", "grade": 7, "split": "train"}
+{"text": "Хурдатгал сөрөг байна гэдэг юу гэсэн үг вэ?", "label": "easy", "why": "concept", "topic": "kinematics", "grade": 9, "split": "train"}
+{"text": "Жигд хөдөлгөөн гэж ямар хөдөлгөөнийг хэлэх вэ?", "label": "easy", "why": "concept", "topic": "kinematics", "grade": 8, "split": "train"}
+{"text": "Шугаман хурд ба өнцөг хурдны холбоо ямар томьёогоор илэрхийлэгддэг вэ?", "label": "easy", "why": "concept", "topic": "kinematics", "grade": 10, "split": "train"}
+{"text": "Инерцийн хууль гэж юу вэ?", "label": "easy", "why": "concept", "topic": "dynamics", "grade": 8, "split": "test"}
+{"text": "Масс ба жингийн ялгаа юу вэ?", "label": "easy", "why": "concept", "topic": "dynamics", "grade": 7, "split": "train"}
+{"text": "Гулсалтын үрэлтийн хүчний томьёо ямар вэ?", "label": "easy", "why": "concept", "topic": "dynamics", "grade": 8, "split": "train"}
+{"text": "Үрэлтийн коэффициент нэгжтэй юу?", "label": "easy", "why": "concept", "topic": "dynamics", "grade": 9, "split": "train"}
+{"text": "Бүх ертөнцийн таталцлын хуулийн томьёо", "label": "easy", "why": "concept", "topic": "dynamics", "grade": 9, "split": "train"}
+{"text": "Таталцлын тогтмол G хэдтэй тэнцүү вэ?", "label": "easy", "why": "concept", "topic": "dynamics", "grade": 10, "split": "test"}
+{"text": "Хукийн хууль юу гэж заадаг вэ?", "label": "easy", "why": "concept", "topic": "dynamics", "grade": 8, "split": "train"}
+{"text": "Пүршний хатуулгийн нэгж юу вэ?", "label": "easy", "why": "concept", "topic": "dynamics", "grade": 8, "split": "train"}
+{"text": "Тулгуурын урвалын хүч гэж юу вэ?", "label": "easy", "why": "concept", "topic": "dynamics", "grade": 9, "split": "train"}
+{"text": "Жингүйдэл гэж юу вэ", "label": "easy", "why": "concept", "topic": "dynamics", "grade": 9, "split": "train"}
+{"text": "Нэгдүгээр сансрын хурд гэж юу вэ?", "label": "easy", "why": "concept", "topic": "dynamics", "grade": 10, "split": "test"}
+{"text": "Инерциал тооллын систем гэж юу вэ?", "label": "easy", "why": "concept", "topic": "dynamics", "grade": 10, "split": "train"}
+{"text": "Ньютон гэсэн нэгжийг СИ-ийн үндсэн нэгжээр илэрхийлээч", "label": "easy", "why": "concept", "topic": "dynamics", "grade": 9, "split": "train"}
+{"text": "Кеплерийн гуравдугаар хууль юу вэ?", "label": "easy", "why": "concept", "topic": "dynamics", "grade": 11, "split": "train"}
+{"text": "vektor gej yu ve", "label": "easy", "why": "concept", "topic": "vectors", "grade": 9, "split": "train"}
+{"text": "shiljilt gej yu ve", "label": "easy", "why": "concept", "topic": "kinematics", "grade": 7, "split": "test"}
+{"text": "hurdatgal gej yu ve tom'yog ni bichij ugnu uu", "label": "easy", "why": "concept", "topic": "kinematics", "grade": 8, "split": "train"}
+{"text": "urheltiin huch gej yu ve", "label": "easy", "why": "concept", "topic": "dynamics", "grade": 8, "split": "train"}
+{"text": "tataltsliin huuli yu gej helsen be", "label": "easy", "why": "concept", "topic": "dynamics", "grade": 9, "split": "train"}
+{"text": "skalyar urjver gej yu ve", "label": "easy", "why": "concept", "topic": "vectors", "grade": 10, "split": "train"}
+{"text": "chuluut unaltiin hurdatgal hed bdag bilee", "label": "easy", "why": "concept", "topic": "kinematics", "grade": 8, "split": "test"}
+{"text": "What is the difference between speed and velocity?", "label": "easy", "why": "concept", "topic": "kinematics", "grade": 8, "split": "train"}
+{"text": "What does the dot product of two vectors tell you?", "label": "easy", "why": "concept", "topic": "vectors", "grade": 10, "split": "train"}
+{"text": "State Newton's law of universal gravitation.", "label": "easy", "why": "concept", "topic": "dynamics", "grade": 9, "split": "train"}
+{"text": "What is centripetal acceleration?", "label": "easy", "why": "concept", "topic": "kinematics", "grade": 10, "split": "train"}
+{"text": "What is the formula for kinetic friction?", "label": "easy", "why": "concept", "topic": "dynamics", "grade": 8, "split": "test"}
+{"text": "What are the SI units of the spring constant?", "label": "easy", "why": "concept", "topic": "dynamics", "grade": 9, "split": "train"}
+{"text": "What is a resultant vector?", "label": "easy", "why": "concept", "topic": "vectors", "grade": 9, "split": "train"}
+{"text": "Define projectile motion.", "label": "easy", "why": "concept", "topic": "kinematics", "grade": 10, "split": "train"}
+{"text": "Яагаад автобус гэнэт тоормослоход зорчигчид урагшаа савлаад байдаг вэ?", "label": "easy", "why": "why", "topic": "dynamics", "grade": 7, "split": "train"}
+{"text": "Яагаад сансрын станцад сансрын нисгэгчид хөвж байгаа юм шиг харагддаг вэ?", "label": "easy", "why": "why", "topic": "dynamics", "grade": 10, "split": "train"}
+{"text": "Яагаад мөсөн дээр алхахад амархан хальтирдаг вэ?", "label": "easy", "why": "why", "topic": "dynamics", "grade": 7, "split": "test"}
+{"text": "Агаарын эсэргүүцэлгүй бол яагаад хүнд, хөнгөн биеүд зэрэг унадаг вэ?", "label": "easy", "why": "why", "topic": "kinematics", "grade": 8, "split": "train"}
+{"text": "Сар яагаад дэлхий рүү унахгүй байгаа юм бэ?", "label": "easy", "why": "why", "topic": "dynamics", "grade": 9, "split": "train"}
+{"text": "Яагаад машины дугуйнд хээ гаргадаг вэ?", "label": "easy", "why": "why", "topic": "dynamics", "grade": 7, "split": "train"}
+{"text": "Хурд ба хурдатгал яагаад эсрэг чиглэлтэй байж болдог вэ?", "label": "easy", "why": "why", "topic": "kinematics", "grade": 9, "split": "train"}
+{"text": "Скаляр үржвэр 0 бол яагаад векторууд перпендикуляр байдаг вэ?", "label": "easy", "why": "why", "topic": "vectors", "grade": 10, "split": "test"}
+{"text": "Жинг яагаад кг-аар биш Н-оор хэмжих ёстой вэ?", "label": "easy", "why": "why", "topic": "dynamics", "grade": 8, "split": "train"}
+{"text": "Огцом эргэлтэнд машин доторх хүн яагаад гадагшаа шахагдах шиг болдог вэ?", "label": "easy", "why": "why", "topic": "dynamics", "grade": 10, "split": "train"}
+{"text": "Пуужин яагаад агааргүй сансарт хөдөлж чаддаг вэ?", "label": "easy", "why": "why", "topic": "dynamics", "grade": 9, "split": "train"}
+{"text": "Хоёр хүчний нийлбэр яагаад тэдний модулийн нийлбэрээс бага байж болдог вэ?", "label": "easy", "why": "why", "topic": "vectors", "grade": 9, "split": "train"}
+{"text": "Яагаад хурдны хэмжүүр дундаж биш агшин зуурын хурдыг заадаг вэ?", "label": "easy", "why": "why", "topic": "kinematics", "grade": 8, "split": "test"}
+{"text": "Яагаад хүнд шүүгээг түлхэж хөдөлгөхөд хөдөлгөсний дараа түлхэх амар болдог вэ?", "label": "easy", "why": "why", "topic": "dynamics", "grade": 8, "split": "train"}
+{"text": "yagaad ondor uulan deer jin bagasdag ve", "label": "easy", "why": "why", "topic": "dynamics", "grade": 9, "split": "train"}
+{"text": "yagaad shidsen bombog muruy zamaar nisdeg ve", "label": "easy", "why": "why", "topic": "kinematics", "grade": 9, "split": "train"}
+{"text": "Why does a car need friction to turn a corner?", "label": "easy", "why": "why", "topic": "dynamics", "grade": 10, "split": "train"}
+{"text": "Why is the acceleration at the top of a ball's flight not zero?", "label": "easy", "why": "why", "topic": "kinematics", "grade": 9, "split": "test"}
+{"text": "Why do heavier objects need more force to speed up?", "label": "easy", "why": "why", "topic": "dynamics", "grade": 7, "split": "train"}
+{"text": "Машин 72 км/ц хурдтай 15 минут явжээ. Туулсан замыг ол.", "label": "easy", "why": "steps:1", "topic": "kinematics", "grade": 7, "split": "train"}
+{"text": "Өгөгдсөн: m = 2 кг, F = 10 Н. Олох: a — ?", "label": "easy", "why": "steps:1", "topic": "dynamics", "grade": 8, "split": "train"}
+{"text": "Өгөгдсөн: v₀ = 0, a = 2 м/с², t = 5 с. Олох: v — ?, s — ?", "label": "easy", "why": "steps:2", "topic": "kinematics", "grade": 9, "split": "test"}
+{"text": "Биеийг 45 м өндрөөс чөлөөтэй унагав. Унах хугацааг ол (g = 10 м/с²).", "label": "easy", "why": "steps:1", "topic": "kinematics", "grade": 9, "split": "train"}
+{"text": "Ā = (3; 4) векторын модулийг ол.", "label": "easy", "why": "steps:1", "topic": "vectors", "grade": 9, "split": "train"}
+{"text": "A = (2; −1; 2) векторын модуль ба нэгж векторыг ол.", "label": "easy", "why": "steps:2", "topic": "vectors", "grade": 10, "split": "train"}
+{"text": "ā = (1; 3), b̄ = (4; −2) бол ā + b̄ векторыг олоод түүний модулийг ол.", "label": "easy", "why": "steps:2", "topic": "vectors", "grade": 9, "split": "train"}
+{"text": "ā = (2; 3), b̄ = (−3; 2) векторуудын скаляр үржвэрийг ол. Тэд перпендикуляр уу?", "label": "easy", "why": "steps:1", "topic": "vectors", "grade": 10, "split": "test"}
+{"text": "50 Н хүч хэвтээ тэнхлэгтэй 30° өнцөг үүсгэнэ. Хүчний x ба y байгуулагчийг ол.", "label": "easy", "why": "steps:2", "topic": "vectors", "grade": 9, "split": "train"}
+{"text": "Пүршний хатуулаг 200 Н/м. Түүнийг 5 см сунгахад шаардагдах хүчийг ол.", "label": "easy", "why": "steps:1", "topic": "dynamics", "grade": 8, "split": "train"}
+{"text": "5 кг масстай биеийн жинг ол (g = 9.8 м/с²).", "label": "easy", "why": "steps:1", "topic": "dynamics", "grade": 7, "split": "train"}
+{"text": "3 кг хайрцгийг шалан дээр чирж байна. Үрэлтийн коэффициент 0.2 бол үрэлтийн хүчийг ол.", "label": "easy", "why": "steps:2", "topic": "dynamics", "grade": 8, "split": "train"}
+{"text": "10 кг биеийг 50 Н хүчээр хэвтээ татаж байна, үрэлтийн хүч 20 Н. Хурдатгалыг ол.", "label": "easy", "why": "steps:2", "topic": "dynamics", "grade": 9, "split": "test"}
+{"text": "Галт тэрэг 20 м/с хурдтай явж байгаад 40 с-д жигд удааширч зогсов. Хурдатгал ба тоормосны замыг ол.", "label": "easy", "why": "steps:2", "topic": "kinematics", "grade": 9, "split": "train"}
+{"text": "Дугуй 0.5 с-д нэг бүтэн эргэлт хийдэг. Давтамж ба өнцөг хурдыг ол.", "label": "easy", "why": "steps:2", "topic": "kinematics", "grade": 10, "split": "train"}
+{"text": "Машин 20 м радиустай тойргоор 10 м/с хурдтай явж байна. Төвд тэмүүлэх хурдатгалыг ол.", "label": "easy", "why": "steps:1", "topic": "kinematics", "grade": 10, "split": "train"}
+{"text": "1000 кг машин 25 м радиустай эргэлтээр 10 м/с хурдтай явахад шаардагдах төвд тэмүүлэх хүчийг ол.", "label": "easy", "why": "steps:1", "topic": "dynamics", "grade": 10, "split": "train"}
+{"text": "Тус бүр 1000 кг масстай хоёр бие хоорондоо 10 м зайтай байна. Тэдний таталцлын хүчийг ол.", "label": "easy", "why": "steps:1", "topic": "dynamics", "grade": 9, "split": "test"}
+{"text": "Бөмбөгийг 20 м/с хурдтай босоо дээш шидэв. Хамгийн их өндөр ба түүнд хүрэх хугацааг ол.", "label": "easy", "why": "steps:2", "topic": "kinematics", "grade": 9, "split": "train"}
+{"text": "Бөмбөгийг 20 м өндрөөс хэвтээ 15 м/с хурдтай шидэв. Нислэгийн хугацаа ба хэвтээ зайг ол.", "label": "easy", "why": "steps:2", "topic": "kinematics", "grade": 10, "split": "train"}
+{"text": "Хоёр машин бие бие рүүгээ 60 км/ц ба 40 км/ц хурдтай явж байна. Тэдний харьцангуй хурдыг ол.", "label": "easy", "why": "steps:1", "topic": "kinematics", "grade": 8, "split": "train"}
+{"text": "Хүн эхний 2 цагт 10 км, дараагийн 3 цагт 15 км алхсан. Нийт замын дундаж хурдыг ол.", "label": "easy", "why": "steps:2", "topic": "kinematics", "grade": 7, "split": "train"}
+{"text": "Өгөгдсөн: F₁ = 3 Н, F₂ = 4 Н, хүчнүүд хоорондоо перпендикуляр. Олох: R — ?", "label": "easy", "why": "steps:1", "topic": "vectors", "grade": 9, "split": "test"}
+{"text": "Өгөгдсөн: m = 60 кг, лифт 2 м/с² хурдатгалтай дээшээ хөдөлж байна, g = 10 м/с². Олох: P — ?", "label": "easy", "why": "steps:1", "topic": "dynamics", "grade": 9, "split": "train"}
+{"text": "0.5 кг бөмбөгт 2 м/с² хурдатгал өгөхөд ямар хүч хэрэгтэй вэ?", "label": "easy", "why": "steps:1", "topic": "dynamics", "grade": 7, "split": "train"}
+{"text": "Мотоцикл тайван байдлаас 3 м/с² хурдатгалтай хөдөлж 150 м явжээ. Эцсийн хурдыг ол.", "label": "easy", "why": "steps:1", "topic": "kinematics", "grade": 9, "split": "train"}
+{"text": "Ā = (4; −2), B̄ = (1; 5) бол 2Ā − B̄ векторыг ол.", "label": "easy", "why": "steps:1", "topic": "vectors", "grade": 9, "split": "train"}
+{"text": "ā·b̄ = 6, |ā| = 3, |b̄| = 4 бол векторуудын хоорондох өнцгийг ол.", "label": "easy", "why": "steps:1", "topic": "vectors", "grade": 10, "split": "test"}
+{"text": "Пүршинд 400 г ачаа өлгөхөд 2 см сунажээ. Пүршний хатуулгийг ол (g = 10 м/с²).", "label": "easy", "why": "steps:2", "topic": "dynamics", "grade": 8, "split": "train"}
+{"text": "Онгоц хөөрөхийн өмнө 1.2 км зурвас дээр тайван байдлаас 60 м/с хурд авчээ. Хурдатгал ба хугацааг ол.", "label": "easy", "why": "steps:2", "topic": "kinematics", "grade": 10, "split": "train"}
+{"text": "Сарны масс 7.35·10²² кг, радиус 1.74·10⁶ м. Сарны гадарга дээрх чөлөөт уналтын хурдатгалыг ол.", "label": "easy", "why": "steps:1", "topic": "dynamics", "grade": 10, "split": "train"}
+{"text": "Машин 15 м/с-ээс 25 м/с хүртэл 5 с-д жигд хурдсав. Хурдатгал, туулсан зам, дундаж хурдыг ол.", "label": "easy", "why": "steps:3", "topic": "kinematics", "grade": 9, "split": "train"}
+{"text": "2 кг ба 3 кг биеийг утсаар холбоод гөлгөр гадаргуу дээр 10 Н хүчээр татав. Системийн хурдатгал ба утасны таталтыг ол.", "label": "easy", "why": "steps:2", "topic": "dynamics", "grade": 9, "split": "test"}
+{"text": "Бие (1; 2) цэгээс (7; 10) цэг рүү шилжсэн. Шилжилтийн векторыг олоод модулийг ол (м).", "label": "easy", "why": "steps:2", "topic": "vectors", "grade": 9, "split": "train"}
+{"text": "ā = (2; 0; 1), b̄ = (1; 3; 0) векторуудын вектор үржвэрийг ол.", "label": "easy", "why": "steps:1", "topic": "vectors", "grade": 11, "split": "train"}
+{"text": "4 кг хайрцгийг хэвтээ шалан дээр 30 Н хэвтээ хүчээр татаж байна, μ = 0.25. Хурдатгалыг ол (g = 10 м/с²).", "label": "easy", "why": "steps:3", "topic": "dynamics", "grade": 9, "split": "train"}
+{"text": "Чулууг 80 м өндөр хадан цохионоос хэвтээ 12 м/с хурдтай шидэв. Унах хугацаа, хэвтээ зай, газарт хүрэх агшин дахь босоо хурдыг ол.", "label": "easy", "why": "steps:3", "topic": "kinematics", "grade": 10, "split": "train"}
+{"text": "Бие 30° налуутай гөлгөр (үрэлтгүй) налуу хавтгайгаар гулсаж байна. Хурдатгалыг ол.", "label": "easy", "why": "steps:1", "topic": "dynamics", "grade": 10, "split": "test"}
+{"text": "1200 кг машин тайван байдлаас 4 с-д 20 м/с хурд авсан. Хурдатгал, үйлчилсэн хүч, туулсан замыг ол.", "label": "easy", "why": "steps:3", "topic": "dynamics", "grade": 9, "split": "train"}
+{"text": "ā = (3; 4), b̄ = (−1; 2). ā + b̄ векторыг ол, түүний модуль болон x тэнхлэгтэй үүсгэх өнцгийг ол.", "label": "easy", "why": "steps:3", "topic": "vectors", "grade": 10, "split": "train"}
+{"text": "Машин 40 м радиустай хэвтээ эргэлтэнд явна, μ = 0.5. Хамгийн их аюулгүй хурд, тэр хурдаар нэг тойрох хугацаа ба өнцөг хурдыг ол.", "label": "easy", "why": "steps:3", "topic": "dynamics", "grade": 10, "split": "train"}
+{"text": "mashin 20 m/s hurdtai 5 s yavsan. yavsan zamiig ol", "label": "easy", "why": "steps:1", "topic": "kinematics", "grade": 7, "split": "train"}
+{"text": "2 kg biyed 8 N huch uilchilj bn. hurdatgaliig ol", "label": "easy", "why": "steps:1", "topic": "dynamics", "grade": 8, "split": "test"}
+{"text": "vektor a=(6;8) moduliig ol", "label": "easy", "why": "steps:1", "topic": "vectors", "grade": 9, "split": "train"}
+{"text": "30 m ondroos chuluu unagaasan. hed sekundiin daraa gazart unah ve, gazart hureh hurdiig ol (g=10)", "label": "easy", "why": "steps:2", "topic": "kinematics", "grade": 9, "split": "train"}
+{"text": "1500 kg mashin 72 km/ts hurdnaas 5 s-d zogsson. hurdatgal ba toormosnii huchiig ol", "label": "easy", "why": "steps:2", "topic": "dynamics", "grade": 9, "split": "train"}
+{"text": "purshnii k=100 N/m, 0.3 m sunasan bol uyan harimhai huchiig ol", "label": "easy", "why": "steps:1", "topic": "dynamics", "grade": 8, "split": "train"}
+{"text": "dugui 2 sekundend 10 ergelt hiideg. davtamj, uyiig ol", "label": "easy", "why": "steps:2", "topic": "kinematics", "grade": 9, "split": "test"}
+{"text": "a=(2;-3) b=(4;1) skalyar urjveriig ol", "label": "easy", "why": "steps:1", "topic": "vectors", "grade": 10, "split": "train"}
+{"text": "liftend 70 kg hun jinluur deer zogsoj bn. lift ehleed 2 m/s2 hurdatgaltai deesh, daraa ni jigd, suuld ni 3 m/s2-aar udaashirsan. 3 uyiin jinluuriin zaaltiig ol (g=10)", "label": "easy", "why": "steps:3", "topic": "dynamics", "grade": 9, "split": "train"}
+{"text": "A car accelerates from rest at 4 m/s² for 6 s. Find its final speed and the distance covered.", "label": "easy", "why": "steps:2", "topic": "kinematics", "grade": 9, "split": "train"}
+{"text": "Find the magnitude of the vector (5, 12).", "label": "easy", "why": "steps:1", "topic": "vectors", "grade": 9, "split": "train"}
+{"text": "A 70 kg person stands on a scale on Earth. Find their weight.", "label": "easy", "why": "steps:1", "topic": "dynamics", "grade": 7, "split": "test"}
+{"text": "A 3 kg block on a frictionless table is pushed with 12 N. Find the acceleration and the speed after 2 s.", "label": "easy", "why": "steps:2", "topic": "dynamics", "grade": 8, "split": "train"}
+{"text": "A stone is dropped from a bridge and hits the water after 3 s. Find the height of the bridge.", "label": "easy", "why": "steps:1", "topic": "kinematics", "grade": 9, "split": "train"}
+{"text": "A 20 N force acts at 37° above the horizontal. Find its horizontal and vertical components.", "label": "easy", "why": "steps:2", "topic": "vectors", "grade": 9, "split": "train"}
+{"text": "Find the gravitational force between Earth (6×10²⁴ kg) and a 1000 kg satellite 7×10⁶ m from Earth's center.", "label": "easy", "why": "steps:1", "topic": "dynamics", "grade": 10, "split": "train"}
+{"text": "A 5 kg box is pushed by a horizontal 40 N force on a floor with μk = 0.3. Find the acceleration (g = 10 m/s²).", "label": "easy", "why": "steps:3", "topic": "dynamics", "grade": 9, "split": "test"}
+{"text": "4 кг хайрцгийг хэвтээтэй 30° өнцөг үүсгэсэн 30 Н хүчээр татаж байна, μ = 0.25. Хурдатгалыг ол (g = 10 м/с²).", "label": "hard", "why": "steps:5", "topic": "dynamics", "grade": 10, "split": "train"}
+{"text": "Чулууг 80 м өндөр хадан цохионоос хэвтээ 12 м/с хурдтай шидэв. Унах хугацаа, хэвтээ зай, газарт хүрэх хурдны модуль ба чиглэлийг ол.", "label": "hard", "why": "steps:5", "topic": "kinematics", "grade": 10, "split": "train"}
+{"text": "Бие 30° налуу хавтгайгаар гулсаж байна, μ = 0.2. Хурдатгалыг ол.", "label": "hard", "why": "steps:4", "topic": "dynamics", "grade": 10, "split": "test"}
+{"text": "1200 кг машин тайван байдлаас 4 с-д 20 м/с хурд авсан, үрэлтийн хүч 600 Н. Хөдөлгүүрийн татах хүч ба туулсан замыг ол.", "label": "hard", "why": "steps:4", "topic": "dynamics", "grade": 10, "split": "train"}
+{"text": "ā = (1; 2; 2), b̄ = (2; 0; 1) векторуудын хоорондох өнцгийг ол.", "label": "hard", "why": "steps:4", "topic": "vectors", "grade": 11, "split": "train"}
+{"text": "Бөмбөгийг хэвтээтэй 37° өнцгөөр 25 м/с хурдтай шидэв. Хамгийн их өндөр, нислэгийн хугацаа, ойчих зайг ол.", "label": "hard", "why": "steps:5", "topic": "kinematics", "grade": 10, "split": "train"}
+{"text": "Блокоор дамжуулсан утасны үзүүрт 3 кг ба 5 кг ачаа өлгөв. Хурдатгал, утасны таталт, 2 с-д туулах зам ба хурдыг ол.", "label": "hard", "why": "steps:4", "topic": "dynamics", "grade": 10, "split": "train"}
+{"text": "Ширээн дээрх 2 кг биеийг (μ = 0.1) блокоор дамжуулан өлгөөтэй 1 кг ачаатай холбосон. Хурдатгал ба утасны таталтыг ол.", "label": "hard", "why": "steps:5", "topic": "dynamics", "grade": 10, "split": "test"}
+{"text": "Лифт тайван байдлаас 2 м/с² хурдатгалаар 3 с дээш хөдөлж, дараа нь 5 с жигд яваад, 4 с-д жигд удааширч зогсов. Нийт өргөгдсөн өндрийг ол.", "label": "hard", "why": "steps:5", "topic": "kinematics", "grade": 10, "split": "train"}
+{"text": "Машин эхний 10 с-д тайван байдлаас 2 м/с² хурдатгалтай, дараа нь 20 с жигд явж, сүүлд 5 с-д зогсов. Бүх замын дундаж хурдыг ол.", "label": "hard", "why": "steps:5", "topic": "kinematics", "grade": 10, "split": "train"}
+{"text": "Хиймэл дагуул дэлхийн гадаргаас 600 км өндөрт тойрог замаар эргэлдэнэ. Хурд, эргэлтийн үе, тэр өндөр дэх чөлөөт уналтын хурдатгалыг ол.", "label": "hard", "why": "steps:4", "topic": "dynamics", "grade": 11, "split": "train"}
+{"text": "Өгөгдсөн: m = 5 кг, α = 30°, μ = 0.1, налуугийн дагуу дээш 50 Н хүчээр татна. Олох: a — ?, 3 с дахь хурд v — ?", "label": "hard", "why": "steps:5", "topic": "dynamics", "grade": 10, "split": "train"}
+{"text": "Өгөгдсөн: m₁ = 2 кг, m₂ = 3 кг утсаар холбогдсон, F = 20 Н, хоёуланд μ = 0.2. Олох: a — ?, T — ?", "label": "hard", "why": "steps:4", "topic": "dynamics", "grade": 10, "split": "test"}
+{"text": "ā = 3î + 4ĵ, b̄ = −2î + ĵ. ā-ийн b̄ чиглэл дэх проекц ба хоёр векторын хоорондох өнцгийг ол.", "label": "hard", "why": "steps:5", "topic": "vectors", "grade": 11, "split": "train"}
+{"text": "Завь голын урсгалд перпендикуляр 4 м/с хурдтай явна, урсгалын хурд 3 м/с, голын өргөн 120 м. Үр дүнгийн хурд, гатлах хугацаа, урсгалаар зөөгдөх зай, эргээс хазайх өнцгийг ол.", "label": "hard", "why": "steps:4", "topic": "kinematics", "grade": 10, "split": "train"}
+{"text": "Онгоц хойд зүг рүү 200 км/ц хурдтай нисэх ба баруунаас 50 км/ц салхи үлээнэ. Газартай харьцангуй хурдны модуль, чиглэл, 2 цагийн дараах шилжилтийн хойд ба зүүн байгуулагчийг ол.", "label": "hard", "why": "steps:4", "topic": "vectors", "grade": 10, "split": "train"}
+{"text": "Бөмбөгийг 30 м өндөр барилгын оройгоос 10 м/с хурдтай босоо дээш шидэв. Хамгийн их өндөр, түүнд хүрэх хугацаа, нийт нислэгийн хугацаа, газарт хүрэх хурдыг ол.", "label": "hard", "why": "steps:5", "topic": "kinematics", "grade": 10, "split": "train"}
+{"text": "2 кг бие 1 м урт утсанд уягдаж босоо тойргоор эргэнэ. Дээд цэгт 4 м/с, доод цэгт 7 м/с хурдтай. Хоёр цэг дэх утасны таталтыг ол.", "label": "hard", "why": "steps:4", "topic": "dynamics", "grade": 10, "split": "test"}
+{"text": "Ангарагийн масс дэлхийнхээс 0.11, радиус 0.53 дахин. Ангараг дээрх g, 60 кг хүний жин, 2 м өндрөөс унах хугацаа ба нэгдүгээр сансрын хурдыг ол.", "label": "hard", "why": "steps:4", "topic": "dynamics", "grade": 10, "split": "train"}
+{"text": "Цагдаагийн машин тайван байдлаас 4 м/с² хурдатгалтай хөдлөн, хажуугаар нь 20 м/с жигд хурдтай өнгөрсөн машиныг хөөв. Хэдэн секундэд гүйцэх, тэр хүртэлх зам, гүйцэх үеийн хурд, хоорондох хамгийн их зайг ол.", "label": "hard", "why": "steps:5", "topic": "kinematics", "grade": 10, "split": "train"}
+{"text": "Өгөгдсөн: F₁ = 10 Н (0°), F₂ = 15 Н (60°), F₃ = 8 Н (210°). Олох: тэнцүү үйлчлэгч R — ?, чиглэл θ — ?", "label": "hard", "why": "steps:4", "topic": "vectors", "grade": 10, "split": "train"}
+{"text": "Чөлөөтэй унаж буй бие сүүлийн 1 секундэд нийт замынхаа хагасыг туулсан. Унасан өндөр ба хугацааг ол.", "label": "hard", "why": "steps:4", "topic": "kinematics", "grade": 10, "split": "train"}
+{"text": "30° налуу дээрх 4 кг биеийг (μ = 0.1) налуугийн оройн блокоор дамжуулан өлгөөтэй 3 кг ачаатай холбов. Хурдатгал ба таталтыг ол.", "label": "hard", "why": "steps:6", "topic": "dynamics", "grade": 11, "split": "test"}
+{"text": "Унадаг дугуйчин 18 км/ц хурдтайгаар 10 мин, дараа нь 36 км/ц хурдтайгаар 5 км явсан. Нийт зам, нийт хугацаа, дундаж хурдыг ол.", "label": "hard", "why": "steps:4", "topic": "kinematics", "grade": 9, "split": "train"}
+{"text": "Өгөгдсөн: m = 800 кг, v₀ = 54 км/ц, тоормосны зам s = 25 м. Олох: a — ?, t — ?, F_т — ?, μ — ?", "label": "hard", "why": "steps:4", "topic": "dynamics", "grade": 9, "split": "train"}
+{"text": "Хүн зүүн тийш 300 м, дараа нь хойд зүгт 400 м, дараа нь баруун тийш 600 м алхав. Нийт зам, шилжилтийн модуль ба чиглэлийг ол.", "label": "hard", "why": "steps:4", "topic": "vectors", "grade": 10, "split": "train"}
+{"text": "2 kg biye 37 gradusiin naluu deer bn. urheltiin koef 0.3. hurdatgal, 2 s-iin daraah hurd, yavsan zamiig ol", "label": "hard", "why": "steps:6", "topic": "dynamics", "grade": 10, "split": "train"}
+{"text": "bombog 20 m/s hurdtai 45 gradus ontsgoor shidsen. hamgiin ih ondor, nisleg hugatsaa, hol zaig ol", "label": "hard", "why": "steps:5", "topic": "kinematics", "grade": 10, "split": "test"}
+{"text": "mashin 0-ees 100 km/ts hurdand 8 s-d hursen, mass 1500 kg, esergutsel 500 N. hodolguuriin huch, yavsan zam, dundaj hurdiig ol", "label": "hard", "why": "steps:5", "topic": "dynamics", "grade": 10, "split": "train"}
+{"text": "a=(2;3), b=(-4;1), c=(1;-5). a+b+c niilberiin modul, x tenhlegtei uusgeh untsug ol, mun a-g c deer proektsol", "label": "hard", "why": "steps:6", "topic": "vectors", "grade": 10, "split": "train"}
+{"text": "delhiin gadargaas 2R ondort g hed boloh ve? tend 100 kg biyiin jin, toirog zamiin hurd, ergeltiin uyiig ol", "label": "hard", "why": "steps:5", "topic": "dynamics", "grade": 11, "split": "train"}
+{"text": "A 5 kg box is pulled across a floor by a rope with 40 N at 30° above the horizontal. μk = 0.3. Find the normal force, the friction force, and the acceleration.", "label": "hard", "why": "steps:5", "topic": "dynamics", "grade": 10, "split": "train"}
+{"text": "A ball is kicked at 18 m/s at 53° above the ground. Find the time of flight, the range, and the maximum height.", "label": "hard", "why": "steps:5", "topic": "kinematics", "grade": 10, "split": "test"}
+{"text": "In an Atwood machine, 4 kg and 6 kg masses hang over a frictionless pulley. Find the acceleration, the tension, how far each mass moves in 1.5 s, and its speed then.", "label": "hard", "why": "steps:4", "topic": "dynamics", "grade": 10, "split": "train"}
+{"text": "A car at 30 m/s sees an obstacle 100 m ahead. Reaction time is 0.8 s and braking deceleration is 6 m/s². Does it stop in time, and with how much room to spare?", "label": "hard", "why": "steps:4", "topic": "kinematics", "grade": 10, "split": "train"}
+{"text": "A = 3i − 2j + k and B = i + 4j − 2k. Find A·B, A×B, and the angle between them.", "label": "hard", "why": "steps:5", "topic": "vectors", "grade": 11, "split": "train"}
+{"text": "A 500 kg satellite orbits Earth at 400 km altitude. Find its orbital speed, its period, and the gravitational force on it.", "label": "hard", "why": "steps:4", "topic": "dynamics", "grade": 11, "split": "train"}
+{"text": "Хурдатгалын нэгжийг заа. А) м/с Б) м/с² В) Н·с Г) км/ц", "label": "hard", "why": "mc", "topic": "kinematics", "grade": 8, "split": "train"}
+{"text": "Дараахаас аль нь вектор хэмжигдэхүүн бэ? A. масс B. хугацаа C. шилжилт D. температур", "label": "hard", "why": "mc", "topic": "vectors", "grade": 8, "split": "train"}
+{"text": "Бие 80 м өндрөөс чөлөөтэй унав. Унах хугацаа хэд вэ? (g = 10 м/с²) а) 2 с б) 4 с в) 8 с г) 16 с", "label": "hard", "why": "mc", "topic": "kinematics", "grade": 9, "split": "test"}
+{"text": "ЭЕШ-ийн жишиг даалгавар. 2 кг масстай биед 3 Н ба 4 Н хүчнүүд перпендикуляр үйлчилж байна. Биеийн хурдатгал хэд вэ? A) 1 м/с² B) 2.5 м/с² C) 3.5 м/с² D) 5 м/с² E) 7 м/с²", "label": "hard", "why": "mc", "topic": "dynamics", "grade": 10, "split": "train"}
+{"text": "Ньютоны гуравдугаар хуулиар үйлчлэх ба эсрэг үйлчлэх хүч: А) нэг биед үйлчилнэ Б) өөр өөр биед үйлчилнэ В) нэг чиглэлтэй Г) модуль нь ялгаатай", "label": "hard", "why": "mc", "topic": "dynamics", "grade": 8, "split": "train"}
+{"text": "Хоёр биеийн хоорондох зайг 2 дахин ихэсгэхэд таталцлын хүч хэрхэн өөрчлөгдөх вэ? А) 2 дахин ихсэнэ Б) 2 дахин багасна В) 4 дахин багасна Г) өөрчлөгдөхгүй", "label": "hard", "why": "mc", "topic": "dynamics", "grade": 9, "split": "train"}
+{"text": "ā = (1; 2), b̄ = (3; −1) бол ā·b̄ = ? a) 1 b) 5 c) −1 d) 7", "label": "hard", "why": "mc", "topic": "vectors", "grade": 10, "split": "train"}
+{"text": "Тойргоор жигд хөдөлж буй биеийн хурдатгал хаашаа чиглэсэн бэ? 1) хурдны дагуу 2) тойргийн төв рүү 3) төвөөс гадагш 4) хурдатгал байхгүй", "label": "hard", "why": "mc", "topic": "kinematics", "grade": 9, "split": "test"}
+{"text": "Хэвтээ шидсэн биеийн хурдны хэвтээ байгуулагч хөдөлгөөний явцад: А) ихэснэ Б) багасна В) тогтмол байна Г) эхлээд ихсээд дараа нь багасна", "label": "hard", "why": "mc", "topic": "kinematics", "grade": 10, "split": "train"}
+{"text": "50 кг хүн 2 м/с² хурдатгалаар доошоо хөдөлж буй лифтэнд жинлүүр дээр зогсож байна. Жинлүүрийн заалт хэд вэ? (g = 10) A. 600 Н B. 500 Н C. 400 Н D. 100 Н", "label": "hard", "why": "mc", "topic": "dynamics", "grade": 9, "split": "train"}
+{"text": "Пүршийг 4 см сунгахад 8 Н хүч шаардлагатай. Хатуулаг нь: а) 2 Н/м б) 20 Н/м в) 200 Н/м г) 0.5 Н/м", "label": "hard", "why": "mc", "topic": "dynamics", "grade": 8, "split": "train"}
+{"text": "ЭЕШ. Бие тайван байдлаас жигд хурдсан хөдөлгөөн хийж 3-р секундэд 10 м зам туулсан. Хурдатгал нь хэд вэ? A) 2 м/с² B) 4 м/с² C) 5 м/с² D) 10/3 м/с² E) 6 м/с²", "label": "hard", "why": "mc", "topic": "kinematics", "grade": 10, "split": "train"}
+{"text": "Аль нь скаляр хэмжигдэхүүн бэ? А) хурд Б) хүч В) зам Г) хурдатгал", "label": "hard", "why": "mc", "topic": "vectors", "grade": 7, "split": "test"}
+{"text": "Хурд–хугацааны графикийн доорх талбай юуг илэрхийлэх вэ? А) хурдатгал Б) туулсан зам В) хүч Г) масс", "label": "hard", "why": "mc", "topic": "kinematics", "grade": 9, "split": "train"}
+{"text": "jingiin negj ali ni ve? A) kg B) N C) J D) Pa", "label": "hard", "why": "mc", "topic": "dynamics", "grade": 7, "split": "train"}
+{"text": "10 m/s hurdtai deesh shidsen bombog hed m ondort hureh ve? a) 5 m b) 10 m c) 20 m d) 1 m", "label": "hard", "why": "mc", "topic": "kinematics", "grade": 9, "split": "train"}
+{"text": "vektor (6; 8)-iin modul: A. 10 B. 14 C. 48 D. 2", "label": "hard", "why": "mc", "topic": "vectors", "grade": 9, "split": "train"}
+{"text": "Which of these is NOT a vector? A. velocity B. force C. mass D. acceleration", "label": "hard", "why": "mc", "topic": "vectors", "grade": 8, "split": "test"}
+{"text": "An object in free fall near Earth's surface (no air resistance) has: (a) constant velocity (b) constant acceleration (c) increasing acceleration (d) zero acceleration", "label": "hard", "why": "mc", "topic": "kinematics", "grade": 8, "split": "train"}
+{"text": "If the net force on an object is zero, the object: A) must be at rest B) moves at constant velocity or stays at rest C) slows down D) speeds up", "label": "hard", "why": "mc", "topic": "dynamics", "grade": 8, "split": "train"}
+{"text": "Жигд хувьсах хөдөлгөөний s = v₀t + at²/2 томьёог хурд–хугацааны графикаас гаргаж үзүүлээч", "label": "hard", "why": "complex", "topic": "kinematics", "grade": 9, "split": "train"}
+{"text": "v² − v₀² = 2as томьёог баталж гарга", "label": "hard", "why": "complex", "topic": "kinematics", "grade": 10, "split": "train"}
+{"text": "Хэвтээтэй өнцгөөр шидсэн биеийн траектори парабол болохыг батал", "label": "hard", "why": "complex", "topic": "kinematics", "grade": 10, "split": "test"}
+{"text": "Ямар өнцгөөр шидэхэд бие хамгийн хол ойчих вэ? Томьёогоор баталж харуул", "label": "hard", "why": "complex", "topic": "kinematics", "grade": 10, "split": "train"}
+{"text": "Кеплерийн гуравдугаар хуулийг Ньютоны таталцлын хуулиас гаргаж үзүүл", "label": "hard", "why": "complex", "topic": "dynamics", "grade": 11, "split": "train"}
+{"text": "Нэгдүгээр сансрын хурдны томьёог Ньютоны 2-р хууль ба таталцлын хуулиас гаргаж, тоон утгыг тооцоол", "label": "hard", "why": "complex", "topic": "dynamics", "grade": 10, "split": "train"}
+{"text": "Олимпиадын бодлого: гөлгөр шаантаг хэвтээ гөлгөр гадаргуу дээр чөлөөтэй гулсах боломжтой, түүний налуугаар бие гулсаж байна. Шаантагийн хурдатгалыг ол.", "label": "hard", "why": "complex", "topic": "dynamics", "grade": 11, "split": "train"}
+{"text": "Хурд–хугацааны график: 0–4 с-д 0-ээс 8 м/с хүртэл шугаман өснө, 4–10 с-д тогтмол, 10–12 с-д 0 хүртэл буурна. Үе шат бүрийг шинжилж, хурдатгал–хугацааны графикийг байгуул.", "label": "hard", "why": "complex", "topic": "kinematics", "grade": 9, "split": "test"}
+{"text": "Скаляр үржвэрийн координатын томьёо a·b = aₓbₓ + a_yb_y-г косинусын теоремоос гарга", "label": "hard", "why": "complex", "topic": "vectors", "grade": 11, "split": "train"}
+{"text": "Дэлхийн гадаргаас h өндөр дэх g-ийн томьёог гаргаж, h ≪ R үед ойролцоолон бич", "label": "hard", "why": "complex", "topic": "dynamics", "grade": 11, "split": "train"}
+{"text": "x(t) grafik ogogdson, 3 heseg shuluunaas togtson. hurd-hugatsaanii grafikiig baiguulj, heseg bureer hodolgooniig tailbarla", "label": "hard", "why": "complex", "topic": "kinematics", "grade": 9, "split": "train"}
+{"text": "toirog zamiin hurdnii tom'yog nyutonii 2r huuli bolon tataltsliin huuliig hamt ashiglaj gargaj ugooch", "label": "hard", "why": "complex", "topic": "dynamics", "grade": 10, "split": "train"}
+{"text": "Derive the range formula R = v₀² sin2θ / g for a projectile launched from level ground.", "label": "hard", "why": "complex", "topic": "kinematics", "grade": 10, "split": "test"}
+{"text": "Olympiad: a uniform rope of length L hangs over a small frictionless peg. Find its acceleration as a function of the length x hanging on one side.", "label": "hard", "why": "complex", "topic": "dynamics", "grade": 12, "split": "train"}
+{"text": "Арай энгийнээр хэлээд өгөөч", "label": "easy", "why": "followup", "topic": "dynamics", "grade": 9, "split": "train"}
+{"text": "Баярлалаа, ойлголоо!", "label": "easy", "why": "followup", "topic": "vectors", "grade": 9, "split": "test"}
+{"text": "oilgosongui ee", "label": "easy", "why": "followup", "topic": "dynamics", "grade": 9, "split": "train"}
+{"text": "bayrlalaa", "label": "easy", "why": "followup", "topic": "kinematics", "grade": 9, "split": "train"}
+{"text": "Can you explain that more simply?", "label": "easy", "why": "followup", "topic": "vectors", "grade": 9, "split": "train"}

@@ -20,7 +20,9 @@ cheaper model hurts the student, while an easy one on the best model only costs 
 
 ## Consequences
 - Cheaper for MonPhy, and Pro/Max students get Gemini 3.8 for more hard problems.
-- Some hard problems (about 4% in testing) get the standard model. The student can still ask again or use
-  "Тайлбар" for more detail.
+- Labels follow the author's rules in `backend/ml/router/LABELING.md` (version 2, 2026-12-06): 1–3 calculation
+  steps easy, 4+ hard, A/B/C/D tests always hard (a fixed rule, not the model).
+- In testing no hard problem went to the standard model, but about 2 in 3 easy 1–3 step problems still go to
+  the best model (safe side: costs money, not quality).
 - The model must be retrained when the labelled data grows (`npm run train:router`). A test fails if its
-  accuracy drops below 90%.
+  accuracy drops below 78% or hard-problem recall below 95%.

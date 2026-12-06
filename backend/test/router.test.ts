@@ -1,7 +1,7 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { features, N_FEATURES, tokens } from '../src/ai/router/features'
 import model from '../src/ai/router/model.json'
-import { predict, routeChat } from '../src/ai/router/router'
+import { isMultipleChoice, routeChat } from '../src/ai/router/router'
 import type { Content } from '../src/ai/gemini'
 
 const user = (text: string): Content => ({ role: 'user', parts: [{ text }] })
@@ -19,16 +19,29 @@ describe('features', () => {
 })
 
 describe('easy or hard model', () => {
-  test('on the held-out test set it is right at least 90% of the time and catches 90% of hard questions', () => {
-    const rows = readFileSync(new URL('../ml/router/test.jsonl', import.meta.url), 'utf8')
-      .split('\n')
-      .filter(Boolean)
-      .map((l) => JSON.parse(l) as { text: string; label: string })
-    const right = rows.filter((r) => (predict(r.text) >= model.threshold ? 'hard' : 'easy') === r.label).length
+  test('on the held-out test questions it is right at least 78% of the time and catches 95% of hard ones', () => {
+    const dir = new URL('../ml/router/data/', import.meta.url)
+    const rows = readdirSync(dir)
+      .filter((f) => f.endsWith('.jsonl'))
+      .flatMap((f) => readFileSync(new URL(f, dir), 'utf8').split('\n').filter(Boolean))
+      .map((l) => JSON.parse(l) as { text: string; label: string; split: string })
+      .filter((r) => r.split === 'test')
+    const route = (text: string) => (routeChat([user(text)]).hard ? 'hard' : 'easy')
+    const right = rows.filter((r) => route(r.text) === r.label).length
     const hard = rows.filter((r) => r.label === 'hard')
-    const caught = hard.filter((r) => predict(r.text) >= model.threshold).length
-    expect(right / rows.length).toBeGreaterThanOrEqual(0.9)
-    expect(caught / hard.length).toBeGreaterThanOrEqual(0.9)
+    const caught = hard.filter((r) => route(r.text) === 'hard').length
+    expect(rows.length).toBeGreaterThan(100)
+    expect(right / rows.length).toBeGreaterThanOrEqual(0.78)
+    expect(caught / hard.length).toBeGreaterThanOrEqual(0.95)
+  })
+
+  test('test questions with choices are always hard (rule 4)', () => {
+    expect(isMultipleChoice('Хүчний нэгж аль нь вэ? А) Н Б) Ж В) Вт Г) Па')).toBe(true)
+    expect(isMultipleChoice('Which is a vector? A. mass B. speed C. velocity D. time')).toBe(true)
+    expect(isMultipleChoice('huchnii negj ali ve? a) N b) J c) W d) Pa')).toBe(true)
+    expect(isMultipleChoice('R1 = 4 Ом, R2 = 6 Ом. а) нийт эсэргүүцэл')).toBe(false)
+    expect(isMultipleChoice('Хүч гэж юу вэ?')).toBe(false)
+    expect(routeChat([user('Хүчний нэгж аль нь вэ? А) Н Б) Ж В) Вт Г) Па')])).toEqual({ hard: true, p: 1, why: 'test' })
   })
 
   test('typical questions', () => {
@@ -43,7 +56,7 @@ describe('easy or hard model', () => {
   })
 
   test('a short follow-up after a hard problem stays hard; an old hard problem (4+ messages ago) no longer counts', () => {
-    const hard = user('Хоёр машин бие бие рүүгээ 60 км/ц ба 90 км/ц хурдтай явж байна. Хоорондын зай 300 км бол хэзээ, хаана уулзах вэ?')
+    const hard = user('Биеийг 30° өнцгөөр 20 м/с хурдтай шидэв. Хамгийн их өндөр, нислэгийн хугацаа, тусах зай, газарт хүрэх хурдыг ол.')
     expect(routeChat([hard, reply, user('ойлгосонгүй')]).hard).toBe(true)
     expect(routeChat([hard, reply, user('баярлалаа'), reply, user('Хүч гэж юу вэ?'), reply, user('Ажил гэж юу вэ?'), reply, user('Масс гэж юу вэ?')]).hard).toBe(false)
   })

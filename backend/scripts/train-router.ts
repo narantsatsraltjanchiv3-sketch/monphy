@@ -3,33 +3,72 @@
  *
  *   npm run train:router
  *
- * 1. Reads ml/router/train.jsonl (questions labelled easy/hard).
+ * 1. Reads every ml/router/data/*.jsonl (questions labelled by the rules in ml/router/LABELING.md) and
+ *    refuses a line whose label disagrees with its reason (e.g. steps:4 marked easy).
  * 2. 5-fold cross-validation on the training set → picks the threshold: as accurate as possible while
  *    catching at least 95% of hard questions (a hard question sent to the cheap model hurts quality; an
  *    easy one sent to the best model only costs a little money).
- * 3. Trains on all training questions, then tests on ml/router/test.jsonl, which it never saw.
+ * 3. Trains on all split=train questions, then tests on the split=test ones, which it never saw.
  * 4. Writes src/ai/router/model.json and ml/router/report.md.
  *
  * Logistic regression, trained with plain gradient descent: no ML library needed, same result every run.
  */
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { features, N_FEATURES, SHAPE, type Features } from '../src/ai/router/features'
 import { costMicros } from '../src/ai/pricing'
+import { isMultipleChoice } from '../src/ai/router/rules'
 
-type Row = { text: string; label: 'easy' | 'hard' }
-type Sample = { x: Features; y: 0 | 1; text: string }
+type Row = { text: string; label: 'easy' | 'hard'; why: string; topic: string; grade: number; split: 'train' | 'test' }
+type Sample = { x: Features; y: 0 | 1; text: string; why: string; file: string }
 
 const root = new URL('..', import.meta.url)
-const load = (f: string): Sample[] =>
-  readFileSync(new URL(f, root), 'utf8')
-    .split('\n')
-    .filter((l) => l.trim())
-    .map((l) => JSON.parse(l) as Row)
-    .map((r) => ({ x: features(r.text), y: r.label === 'hard' ? 1 : 0, text: r.text }))
+const dataDir = new URL('ml/router/data/', root)
 
-const EPOCHS = 1500
+/** The label each reason must have (LABELING.md). */
+function expectedLabel(why: string): 'easy' | 'hard' | null {
+  const steps = /^steps:(\d+)$/.exec(why)
+  if (steps) return Number(steps[1]) >= 4 ? 'hard' : 'easy'
+  if (why === 'mc' || why === 'complex') return 'hard'
+  if (why === 'concept' || why === 'why' || why === 'followup') return 'easy'
+  return null
+}
+
+const rows: (Row & { file: string })[] = []
+const problems: string[] = []
+const seen = new Set<string>()
+for (const file of readdirSync(dataDir).filter((f) => f.endsWith('.jsonl')).sort()) {
+  readFileSync(new URL(file, dataDir), 'utf8')
+    .split('\n')
+    .forEach((line, i) => {
+      if (!line.trim()) return
+      const where = `${file}:${i + 1}`
+      let r: Row
+      try {
+        r = JSON.parse(line)
+      } catch {
+        return problems.push(`${where} is not JSON`)
+      }
+      if (typeof r.text !== 'string' || !r.text.trim()) return problems.push(`${where} has no text`)
+      if (r.split !== 'train' && r.split !== 'test') return problems.push(`${where} split must be train or test`)
+      const want = expectedLabel(r.why)
+      if (!want) return problems.push(`${where} unknown why "${r.why}"`)
+      if (r.label !== want) return problems.push(`${where} why ${r.why} means ${want}, but label is ${r.label}`)
+      const key = r.text.trim().toLowerCase()
+      if (seen.has(key)) return problems.push(`${where} duplicate question`)
+      seen.add(key)
+      rows.push({ ...r, file })
+    })
+}
+if (problems.length) {
+  console.error(problems.join('\n'))
+  process.exit(1)
+}
+const toSample = (r: Row & { file: string }): Sample => ({ x: features(r.text), y: r.label === 'hard' ? 1 : 0, text: r.text, why: r.why, file: r.file })
+
+const pct = (n: number) => `${(n * 100).toFixed(1)}%`
+const EPOCHS = 4000
 const RATE = 0.5
-const L2 = 0.0005
+const L2 = 0.0001
 const MIN_HARD_RECALL = 0.95
 
 function train(data: Sample[]) {
@@ -84,8 +123,8 @@ function shuffled<T>(a: T[], seed = 42) {
   return r
 }
 
-const trainSet = load('ml/router/train.jsonl')
-const testSet = load('ml/router/test.jsonl')
+const trainSet = rows.filter((r) => r.split === 'train').map(toSample)
+const testSet = rows.filter((r) => r.split === 'test').map(toSample)
 
 // 1. cross-validation → threshold
 const K = 5
@@ -110,11 +149,29 @@ for (let t = 0.15; t <= 0.851; t += 0.01) {
   }
 }
 const cv = score(oofP, oofY, threshold)
+if (process.argv.includes('--curve'))
+  for (let t = 0.1; t <= 0.71; t += 0.05) {
+    const r = score(oofP, oofY, t)
+    const easyRight = r.tn / (r.tn + r.fp)
+    console.log(`t=${t.toFixed(2)} accuracy ${pct(r.accuracy)} hard caught ${pct(r.hardRecall)} easy kept cheap ${pct(easyRight)}`)
+  }
 
 // 2. final model on everything, tested on questions it never saw
 const final = train(trainSet)
 const testP = testSet.map((s) => prob(final, s.x))
 const test = score(testP, testSet.map((s) => s.y), threshold)
+const kindOf = (why: string) => (why.startsWith('steps:') ? (Number(why.slice(6)) >= 4 ? 'steps 4+' : 'steps 1–3') : why)
+const byKind = new Map<string, { right: number; total: number }>()
+testSet.forEach((s, i) => {
+  const k = kindOf(s.why)
+  const e = byKind.get(k) ?? { right: 0, total: 0 }
+  e.total++
+  if ((testP[i] >= threshold ? 1 : 0) === s.y) e.right++
+  byKind.set(k, e)
+})
+// what the app really does: the A/B/C/D rule first, then the model
+const appRight = testSet.filter((s, i) => ((isMultipleChoice(s.text) || testP[i] >= threshold) ? 1 : 0) === s.y).length
+const files = [...new Set(rows.map((r) => r.file))]
 const mistakes = testSet
   .map((s, i) => ({ text: s.text, want: s.y ? 'hard' : 'easy', p: testP[i] }))
   .filter((m) => (m.p >= threshold ? 'hard' : 'easy') !== m.want)
@@ -125,7 +182,6 @@ const bestCost = costMicros('gemini-3.8-flash', typical) / 1e6
 const stdCost = costMicros('gemini-3.5-flash-lite', typical) / 1e6
 
 const round = (n: number) => Math.round(n * 10000) / 10000
-const pct = (n: number) => `${(n * 100).toFixed(1)}%`
 writeFileSync(
   new URL('src/ai/router/model.json', root),
   JSON.stringify({
@@ -145,6 +201,7 @@ Generated by \`npm run train:router\`, do not edit by hand.
 
 | | |
 |---|---|
+| Data files | ${files.join(', ')} |
 | Training questions | ${trainSet.length} (${trainSet.filter((s) => s.y).length} hard, ${trainSet.filter((s) => !s.y).length} easy) |
 | Test questions (never seen in training) | ${testSet.length} (${testSet.filter((s) => s.y).length} hard, ${testSet.filter((s) => !s.y).length} easy) |
 | Model | Logistic regression, ${N_FEATURES - SHAPE.length} hashed word features + ${SHAPE.length} shape features |
@@ -158,7 +215,15 @@ Generated by \`npm run train:router\`, do not edit by hand.
 | Hard questions caught (recall) | ${pct(cv.hardRecall)} | **${pct(test.hardRecall)}** |
 | "Hard" answers that really were hard (precision) | ${pct(cv.hardPrecision)} | ${pct(test.hardPrecision)} |
 
-Test set confusion matrix:
+With the fixed A/B/C/D test rule in front of the model (what the app really does): **${pct(appRight / testSet.length)}** of the test set right.
+
+Test set by kind of question (LABELING.md):
+
+| Kind | Right | Accuracy |
+|---|---|---|
+${[...byKind].sort().map(([k, e]) => `| ${k} | ${e.right} of ${e.total} | ${pct(e.right / e.total)} |`).join('\n')}
+
+Test set confusion matrix (model alone):
 
 | | Predicted easy | Predicted hard |
 |---|---|---|
@@ -187,4 +252,6 @@ console.log(`threshold ${threshold}`)
 console.log(`cross-validation: accuracy ${pct(cv.accuracy)}, hard recall ${pct(cv.hardRecall)}`)
 console.log(`test (${testSet.length}): accuracy ${pct(test.accuracy)}, hard recall ${pct(test.hardRecall)}, precision ${pct(test.hardPrecision)}`)
 for (const m of mistakes) console.log(`  wrong: (${m.want}, p=${m.p.toFixed(2)}) ${m.text}`)
+console.log(`with the A/B/C/D rule: ${pct(appRight / testSet.length)}`)
+for (const [k, e] of [...byKind].sort()) console.log(`  ${k}: ${e.right}/${e.total}`)
 console.log(`saving per easy question: ${pct(1 - stdCost / bestCost)}`)

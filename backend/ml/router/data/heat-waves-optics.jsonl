@@ -1,0 +1,202 @@
+{"text": "Дулаан багтаамж гэж юу вэ?", "label": "easy", "why": "concept", "topic": "thermodynamics", "grade": 8, "split": "train"}
+{"text": "Хувийн дулаан багтаамжийн нэгжийг хэлж өгөөч", "label": "easy", "why": "concept", "topic": "thermodynamics", "grade": 8, "split": "train"}
+{"text": "Хайлалтын хувийн дулаан гэж юуг хэлэх вэ", "label": "easy", "why": "concept", "topic": "thermodynamics", "grade": 8, "split": "test"}
+{"text": "Уурших хувийн дулааны томьёо ямар билээ?", "label": "easy", "why": "concept", "topic": "thermodynamics", "grade": 8, "split": "train"}
+{"text": "Цельсийн хэмийг Кельвин рүү яаж шилжүүлдэг вэ?", "label": "easy", "why": "concept", "topic": "thermodynamics", "grade": 8, "split": "train"}
+{"text": "Бойль-Мариоттын хуулийг томьёолж бич", "label": "easy", "why": "concept", "topic": "thermodynamics", "grade": 10, "split": "train"}
+{"text": "Менделеев-Клапейроны тэгшитгэл гэж юу вэ", "label": "easy", "why": "concept", "topic": "thermodynamics", "grade": 10, "split": "train"}
+{"text": "Термодинамикийн I хууль юу гэж заадаг вэ?", "label": "easy", "why": "concept", "topic": "thermodynamics", "grade": 10, "split": "test"}
+{"text": "Дулааны хөдөлгүүрийн ашигт үйлийн коэффициент гэж юу вэ", "label": "easy", "why": "concept", "topic": "thermodynamics", "grade": 10, "split": "train"}
+{"text": "Изобар, изохор, изотерм процессуудын ялгаа юу вэ?", "label": "easy", "why": "concept", "topic": "thermodynamics", "grade": 10, "split": "train"}
+{"text": "Дулаан дамжих ямар ямар аргууд байдаг вэ?", "label": "easy", "why": "concept", "topic": "thermodynamics", "grade": 8, "split": "train"}
+{"text": "Абсолют тэг температур хэдэн градус вэ?", "label": "easy", "why": "concept", "topic": "thermodynamics", "grade": 8, "split": "train"}
+{"text": "dulaan bagtaamj gej yu ve", "label": "easy", "why": "concept", "topic": "thermodynamics", "grade": 8, "split": "test"}
+{"text": "boil mariottiin huuli yu ve tomyog n bichij ogooch", "label": "easy", "why": "concept", "topic": "thermodynamics", "grade": 10, "split": "train"}
+{"text": "karnogiin mashinii AUK-iin tomyo ymar ve", "label": "easy", "why": "concept", "topic": "thermodynamics", "grade": 11, "split": "train"}
+{"text": "What is latent heat of fusion?", "label": "easy", "why": "concept", "topic": "thermodynamics", "grade": 8, "split": "train"}
+{"text": "State Charles's law.", "label": "easy", "why": "concept", "topic": "thermodynamics", "grade": 10, "split": "train"}
+{"text": "Хэлбэлзлийн үе гэж юу вэ?", "label": "easy", "why": "concept", "topic": "waves", "grade": 9, "split": "test"}
+{"text": "Давтамжийн нэгж юу вэ", "label": "easy", "why": "concept", "topic": "waves", "grade": 9, "split": "train"}
+{"text": "Математик дүүжингийн үеийн томьёог хэлээч", "label": "easy", "why": "concept", "topic": "waves", "grade": 10, "split": "train"}
+{"text": "Пүршин дүүжингийн хэлбэлзлийн үе юунаас хамаардаг вэ?", "label": "easy", "why": "concept", "topic": "waves", "grade": 10, "split": "train"}
+{"text": "Долгионы урт гэж юу вэ", "label": "easy", "why": "concept", "topic": "waves", "grade": 9, "split": "train"}
+{"text": "Агаар дахь дууны хурд ойролцоогоор хэд вэ?", "label": "easy", "why": "concept", "topic": "waves", "grade": 8, "split": "test"}
+{"text": "Хөндлөн ба дагуу долгионы ялгааг хэлж өгнө үү", "label": "easy", "why": "concept", "topic": "waves", "grade": 9, "split": "train"}
+{"text": "Резонанс гэж юу вэ?", "label": "easy", "why": "concept", "topic": "waves", "grade": 10, "split": "train"}
+{"text": "Доплерийн үзэгдэл гэж юу вэ", "label": "easy", "why": "concept", "topic": "waves", "grade": 11, "split": "train"}
+{"text": "Хэлбэлзлийн амплитуд гэж юу вэ", "label": "easy", "why": "concept", "topic": "waves", "grade": 9, "split": "train"}
+{"text": "Хукийн хуулийг томьёогоор бич", "label": "easy", "why": "concept", "topic": "waves", "grade": 7, "split": "test"}
+{"text": "Зогсонги долгион гэж юу вэ?", "label": "easy", "why": "concept", "topic": "waves", "grade": 11, "split": "train"}
+{"text": "Хэт авиа гэж ямар дууг хэлдэг вэ", "label": "easy", "why": "concept", "topic": "waves", "grade": 8, "split": "train"}
+{"text": "dolgionii hurd, urt, davtamjiin holboo tomyo", "label": "easy", "why": "concept", "topic": "waves", "grade": 9, "split": "train"}
+{"text": "purshin duujingiin uye oloh tomyo yu bilee", "label": "easy", "why": "concept", "topic": "waves", "grade": 10, "split": "train"}
+{"text": "What is the difference between frequency and period?", "label": "easy", "why": "concept", "topic": "waves", "grade": 9, "split": "test"}
+{"text": "What is simple harmonic motion?", "label": "easy", "why": "concept", "topic": "waves", "grade": 11, "split": "train"}
+{"text": "Гэрлийн ойлтын хуулийг хэлээч", "label": "easy", "why": "concept", "topic": "optics", "grade": 8, "split": "train"}
+{"text": "Снеллиусын хугарлын хууль юу вэ?", "label": "easy", "why": "concept", "topic": "optics", "grade": 9, "split": "train"}
+{"text": "Хугарлын илтгэгч гэж юу вэ", "label": "easy", "why": "concept", "topic": "optics", "grade": 9, "split": "train"}
+{"text": "Нимгэн линзийн томьёог бич", "label": "easy", "why": "concept", "topic": "optics", "grade": 9, "split": "test"}
+{"text": "Линзийн оптик хүч гэж юу вэ, нэгж нь юу вэ?", "label": "easy", "why": "concept", "topic": "optics", "grade": 9, "split": "train"}
+{"text": "Бүрэн дотоод ойлт гэж юу вэ", "label": "easy", "why": "concept", "topic": "optics", "grade": 11, "split": "train"}
+{"text": "Цуглуулагч ба сарниулагч линзийн ялгаа юу вэ?", "label": "easy", "why": "concept", "topic": "optics", "grade": 9, "split": "train"}
+{"text": "Вакуум дахь гэрлийн хурд хэд вэ", "label": "easy", "why": "concept", "topic": "optics", "grade": 8, "split": "train"}
+{"text": "Гэрлийн дисперс гэж юу вэ?", "label": "easy", "why": "concept", "topic": "optics", "grade": 11, "split": "test"}
+{"text": "Гэрлийн интерференц гэж юу вэ", "label": "easy", "why": "concept", "topic": "optics", "grade": 11, "split": "train"}
+{"text": "Хавтгай толинд үүсэх дүрс ямар шинжтэй вэ?", "label": "easy", "why": "concept", "topic": "optics", "grade": 8, "split": "train"}
+{"text": "Дифракцийн торны томьёо ямар вэ", "label": "easy", "why": "concept", "topic": "optics", "grade": 12, "split": "train"}
+{"text": "gerliin oiltiin huuli yu ve", "label": "easy", "why": "concept", "topic": "optics", "grade": 8, "split": "train"}
+{"text": "linziin optik huch gej yu ve negj n yu", "label": "easy", "why": "concept", "topic": "optics", "grade": 9, "split": "test"}
+{"text": "What is the focal length of a lens?", "label": "easy", "why": "concept", "topic": "optics", "grade": 9, "split": "train"}
+{"text": "What is total internal reflection?", "label": "easy", "why": "concept", "topic": "optics", "grade": 11, "split": "train"}
+{"text": "Яагаад мөс хайлж байх үед температур нь өсдөггүй вэ?", "label": "easy", "why": "why", "topic": "thermodynamics", "grade": 8, "split": "train"}
+{"text": "Яагаад төмөр бариул модон бариулаас хүйтэн санагддаг вэ?", "label": "easy", "why": "why", "topic": "thermodynamics", "grade": 8, "split": "train"}
+{"text": "Яагаад өндөр ууланд ус 100°С хүрэхгүй буцалдаг вэ?", "label": "easy", "why": "why", "topic": "thermodynamics", "grade": 9, "split": "test"}
+{"text": "Яагаад зуны халуунд дугуйн даралт ихэсдэг вэ", "label": "easy", "why": "why", "topic": "thermodynamics", "grade": 10, "split": "train"}
+{"text": "yaagaad noiton huvtsas hurdan hordog ve", "label": "easy", "why": "why", "topic": "thermodynamics", "grade": 8, "split": "train"}
+{"text": "Why does a gas cool down when it expands quickly?", "label": "easy", "why": "why", "topic": "thermodynamics", "grade": 11, "split": "train"}
+{"text": "Яагаад ямар ч дулааны хөдөлгүүрийн АҮК 100% байж болдоггүй вэ?", "label": "easy", "why": "why", "topic": "thermodynamics", "grade": 11, "split": "train"}
+{"text": "Яагаад сансарт дуу сонсогддоггүй вэ?", "label": "easy", "why": "why", "topic": "waves", "grade": 8, "split": "test"}
+{"text": "Аянга цахисны дараа яагаад нүргээн хожуу сонсогддог вэ", "label": "easy", "why": "why", "topic": "waves", "grade": 8, "split": "train"}
+{"text": "Яагаад урт дүүжин богино дүүжингээс удаан савладаг вэ?", "label": "easy", "why": "why", "topic": "waves", "grade": 10, "split": "train"}
+{"text": "Яагаад цэргүүд гүүр дээгүүр хөлөө нийлүүлж алхдаггүй вэ", "label": "easy", "why": "why", "topic": "waves", "grade": 10, "split": "train"}
+{"text": "yagaad us dotor duu agaaraas hurdan tarhdag ve", "label": "easy", "why": "why", "topic": "waves", "grade": 8, "split": "train"}
+{"text": "Why can we hear someone talking around a corner?", "label": "easy", "why": "why", "topic": "waves", "grade": 9, "split": "test"}
+{"text": "Яагаад усанд хийсэн халбага хугарсан мэт харагддаг вэ?", "label": "easy", "why": "why", "topic": "optics", "grade": 8, "split": "train"}
+{"text": "Яагаад нуурын ёроол жинхэнэ гүнээсээ гүехэн харагддаг вэ", "label": "easy", "why": "why", "topic": "optics", "grade": 9, "split": "train"}
+{"text": "Солонго яагаад үүсдэг вэ?", "label": "easy", "why": "why", "topic": "optics", "grade": 11, "split": "train"}
+{"text": "Алмаз яагаад тийм их гялалздаг вэ", "label": "easy", "why": "why", "topic": "optics", "grade": 11, "split": "train"}
+{"text": "yagaad tolind baruun gar zuun gar shig haragddag ve", "label": "easy", "why": "why", "topic": "optics", "grade": 8, "split": "test"}
+{"text": "Why is the sky blue?", "label": "easy", "why": "why", "topic": "optics", "grade": 11, "split": "train"}
+{"text": "Яагаад халуун замын гадаргуу дээр заримдаа ус байгаа мэт (миераж) харагддаг вэ?", "label": "easy", "why": "why", "topic": "optics", "grade": 10, "split": "train"}
+{"text": "Өгөгдсөн: m = 2 кг, c = 4200 Ж/(кг·°С), Δt = 30°С. Олох: Q — ?", "label": "easy", "why": "steps:1", "topic": "thermodynamics", "grade": 8, "split": "train"}
+{"text": "0°С-тэй 500 г мөсийг бүрэн хайлуулахад хэдэн Ж дулаан шаардлагатай вэ? λ = 3.4·10⁵ Ж/кг гэж аваад ол", "label": "easy", "why": "steps:1", "topic": "thermodynamics", "grade": 8, "split": "train"}
+{"text": "3 кг усыг 20°С-ээс буцалтал халааж, дараа нь 1 кг-ыг нь ууршуулсан. Нийт зарцуулсан дулааныг ол. c = 4200 Ж/(кг·°С), L = 2.3·10⁶ Ж/кг", "label": "easy", "why": "steps:3", "topic": "thermodynamics", "grade": 8, "split": "test"}
+{"text": "−10°С-тэй 2 кг мөсийг хайлуулж ус болгоход хэр их дулаан хэрэгтэй вэ? c_мөс = 2100 Ж/(кг·°С), λ = 3.4·10⁵ Ж/кг", "label": "easy", "why": "steps:3", "topic": "thermodynamics", "grade": 8, "split": "train"}
+{"text": "Битүү саванд 300 К-д 2 атм даралттай хий байна. 450 К хүртэл халаахад даралт хэд болох вэ, ол", "label": "easy", "why": "steps:1", "topic": "thermodynamics", "grade": 10, "split": "train"}
+{"text": "Өгөгдсөн: p₁ = 100 кПа, V₁ = 6 л, V₂ = 2 л, T = const. Олох: p₂ — ?", "label": "easy", "why": "steps:1", "topic": "thermodynamics", "grade": 10, "split": "train"}
+{"text": "27°С температуртай 2 моль идеал хий 0.05 м³ эзэлхүүнтэй. Хийн даралтыг ол", "label": "easy", "why": "steps:1", "topic": "thermodynamics", "grade": 10, "split": "train"}
+{"text": "Хөдөлгүүр халаагуураас 1000 Ж дулаан авч 300 Ж ажил хийжээ. АҮК болон хөргөгчид өгсөн дулааныг ол", "label": "easy", "why": "steps:2", "topic": "thermodynamics", "grade": 10, "split": "test"}
+{"text": "Карногийн идеал машины халаагуур 527°С, хөргөгч 27°С. Хамгийн их АҮК-ийг ол", "label": "easy", "why": "steps:1", "topic": "thermodynamics", "grade": 11, "split": "train"}
+{"text": "Хий 500 Ж дулаан аваад 200 Ж ажил хийсэн бол дотоод энерги нь хэдээр өөрчлөгдсөн бэ?", "label": "easy", "why": "steps:1", "topic": "thermodynamics", "grade": 10, "split": "train"}
+{"text": "Бензин хөдөлгүүрийн АҮК 25%. 2 кг бензин шатаахад хийгдэх ашигтай ажлыг ол (q = 4.6·10⁷ Ж/кг)", "label": "easy", "why": "steps:2", "topic": "thermodynamics", "grade": 10, "split": "train"}
+{"text": "1 моль нэг атомт идеал хийг изобараар 300 К-ээс 600 К хүртэл халаав. Хийн хийсэн ажил, дотоод энергийн өөрчлөлт, авсан дулааныг ол", "label": "easy", "why": "steps:3", "topic": "thermodynamics", "grade": 11, "split": "train"}
+{"text": "2 кВт чадалтай цахилгаан данх 2 кг 20°С-ийн усыг 7 минутад буцалгажээ. Данхны АҮК-ийг ол", "label": "easy", "why": "steps:3", "topic": "thermodynamics", "grade": 9, "split": "test"}
+{"text": "Өгөгдсөн: m = 0.5 кг мөс, t₁ = 0°С, t₂ = 40°С, λ = 3.4·10⁵ Ж/кг, c_ус = 4200 Ж/(кг·°С). Олох: мөсийг 40°С-ийн ус болгох Q — ?", "label": "easy", "why": "steps:3", "topic": "thermodynamics", "grade": 8, "split": "train"}
+{"text": "3 kg usiig 10 gradusaas 60 gradus hurtel halaahad heden J dulaan heregtei ve c=4200 ol", "label": "easy", "why": "steps:1", "topic": "thermodynamics", "grade": 8, "split": "train"}
+{"text": "2 kg 30 gradus us bolon 3 kg 80 gradus usiig holivol temperatur hed boloh ve", "label": "easy", "why": "steps:1", "topic": "thermodynamics", "grade": 8, "split": "train"}
+{"text": "ballon 20 l, 15 gradus, 4 MPa daralttai hichiltorogch bn M=0.032 kg/mol. hiin massiig ol", "label": "easy", "why": "steps:1", "topic": "thermodynamics", "grade": 11, "split": "train"}
+{"text": "How much heat is needed to warm 4 kg of aluminium from 20°C to 70°C? c = 900 J/(kg·°C)", "label": "easy", "why": "steps:1", "topic": "thermodynamics", "grade": 8, "split": "test"}
+{"text": "An ideal gas at 2 atm and 300 K is heated at constant volume to 600 K, then expands isothermally to twice its volume. Find the final pressure.", "label": "easy", "why": "steps:2", "topic": "thermodynamics", "grade": 10, "split": "train"}
+{"text": "Дүүжин 20 секундэд 40 бүтэн хэлбэлзэл хийжээ. Хэлбэлзлийн үе ба давтамжийг ол", "label": "easy", "why": "steps:2", "topic": "waves", "grade": 9, "split": "train"}
+{"text": "Утасны урт нь 1 м математик дүүжингийн үеийг ол. g = 9.8 м/с²", "label": "easy", "why": "steps:1", "topic": "waves", "grade": 10, "split": "train"}
+{"text": "Өгөгдсөн: k = 200 Н/м, m = 0.5 кг. Олох: пүршин дүүжингийн үе T — ?", "label": "easy", "why": "steps:1", "topic": "waves", "grade": 10, "split": "train"}
+{"text": "Долгионы давтамж 50 Гц, долгионы урт 4 м бол тархах хурдыг ол", "label": "easy", "why": "steps:1", "topic": "waves", "grade": 9, "split": "test"}
+{"text": "Цахилгаан цахиснаас 3 с-ийн дараа аянга дуугарсан. Аянга хэр хол буусан бэ? Дууны хурд 340 м/с", "label": "easy", "why": "steps:1", "topic": "waves", "grade": 8, "split": "train"}
+{"text": "Хадан цохио руу хашгирахад цуурай 2 с-ийн дараа сонсогдсон. Хад хүртэлх зайг ол (v = 340 м/с)", "label": "easy", "why": "steps:1", "topic": "waves", "grade": 8, "split": "train"}
+{"text": "Пүршийг 5 см сунгахад 10 Н хүч шаардсан. Пүршний хатуулгийг олоод, 8 см сунгахад ямар хүч хэрэгтэйг ол", "label": "easy", "why": "steps:2", "topic": "waves", "grade": 7, "split": "train"}
+{"text": "Хэлбэлзлийн тэгшитгэл x = 0.05·cos(4πt) (м). Амплитуд, давтамж, үеийг ол", "label": "easy", "why": "steps:2", "topic": "waves", "grade": 11, "split": "train"}
+{"text": "Пүршин дүүжин: m = 0.2 кг, k = 80 Н/м, амплитуд 5 см. Цикл давтамж, хамгийн их хурд, хамгийн их хурдатгалыг ол", "label": "easy", "why": "steps:3", "topic": "waves", "grade": 11, "split": "test"}
+{"text": "Дүүжингийн утсыг 4 дахин уртасгавал үе нь хэрхэн өөрчлөгдөх вэ? Тооцоолж ол", "label": "easy", "why": "steps:1", "topic": "waves", "grade": 10, "split": "train"}
+{"text": "680 Гц давтамжтай дохио өгч буй машин 20 м/с хурдтай танд ойртож байна. Сонсогдох давтамжийг ол (v = 340 м/с)", "label": "easy", "why": "steps:1", "topic": "waves", "grade": 11, "split": "train"}
+{"text": "Нэг үзүүр нь битүү 0.85 м урт хоолойн үндсэн давтамжийг ол. Дууны хурд 340 м/с", "label": "easy", "why": "steps:2", "topic": "waves", "grade": 11, "split": "train"}
+{"text": "Дэлхий дээр 1 с үетэй дүүжинг Саран дээр аваачив. g_Сар = 1.6 м/с². Дүүжингийн урт, Саран дээрх үе, 1 минутад хийх хэлбэлзлийн тоог ол", "label": "easy", "why": "steps:3", "topic": "waves", "grade": 10, "split": "train"}
+{"text": "80 т масстай вагон 4 пүрштэй, пүрш тус бүрийн хатуулаг 1.6·10⁶ Н/м. Рельсийн нэг хэсгийн урт 12.5 м. Ямар хурдтай явахад резонанс үүсэх вэ?", "label": "easy", "why": "steps:3", "topic": "waves", "grade": 11, "split": "test"}
+{"text": "Математик дүүжин 2 с үетэй. Утсыг нь 21 см-ээр уртасгахад үе 2.2 с болжээ. Анхны урт болон g-г ол", "label": "easy", "why": "steps:3", "topic": "waves", "grade": 10, "split": "train"}
+{"text": "dolgionii urt 2 m, hurd n 340 m/s bol davtamjiig ol", "label": "easy", "why": "steps:1", "topic": "waves", "grade": 9, "split": "train"}
+{"text": "duujin 1 minutad 30 helbelzel hiisen. uye bolon davtamj ol", "label": "easy", "why": "steps:2", "topic": "waves", "grade": 9, "split": "train"}
+{"text": "A 0.4 kg mass on a spring with k = 160 N/m oscillates. Find the period.", "label": "easy", "why": "steps:1", "topic": "waves", "grade": 10, "split": "train"}
+{"text": "A spring stretches 4 cm when a 2 kg mass hangs on it. Find the spring constant and the period of oscillation.", "label": "easy", "why": "steps:2", "topic": "waves", "grade": 10, "split": "test"}
+{"text": "Гэрлийн туяа толинд 35° өнцгөөр тусчээ. Ойлтын өнцгийг ол", "label": "easy", "why": "steps:1", "topic": "optics", "grade": 8, "split": "train"}
+{"text": "Өгөгдсөн: F = 10 см, d = 30 см (цуглуулагч линз). Олох: f — ?", "label": "easy", "why": "steps:1", "topic": "optics", "grade": 9, "split": "train"}
+{"text": "Цуглуулагч линзийн фокусын зай 15 см, биет линзээс 45 см зайд байна. Дүрсний зай болон томруулалтыг ол", "label": "easy", "why": "steps:2", "topic": "optics", "grade": 9, "split": "train"}
+{"text": "Оптик хүч нь 4 дптр линзийн фокусын зайг ол", "label": "easy", "why": "steps:1", "topic": "optics", "grade": 9, "split": "train"}
+{"text": "Гэрэл агаараас шилэнд (n = 1.5) 45°-ийн өнцгөөр тусав. Хугарлын өнцгийг ол", "label": "easy", "why": "steps:1", "topic": "optics", "grade": 9, "split": "test"}
+{"text": "Хугарлын илтгэгч нь 1.5 шилэн дэх гэрлийн хурдыг ол", "label": "easy", "why": "steps:1", "topic": "optics", "grade": 9, "split": "train"}
+{"text": "Усны хугарлын илтгэгч 1.33 бол бүрэн дотоод ойлтын хязгаар өнцгийг ол", "label": "easy", "why": "steps:1", "topic": "optics", "grade": 11, "split": "train"}
+{"text": "Хотгор толины муруйлтын радиус 40 см. Биетийг тольноос 30 см зайд тавьсан бол дүрс хаана үүсэхийг ол", "label": "easy", "why": "steps:2", "topic": "optics", "grade": 10, "split": "train"}
+{"text": "Цуглуулагч линзээс 20 см зайд 4 см өндөр биет байна. F = 12 см. Дүрсний зай, томруулалт, дүрсний өндрийг ол", "label": "easy", "why": "steps:3", "topic": "optics", "grade": 9, "split": "train"}
+{"text": "1 мм-т 500 зураастай дифракцийн торон дээр 600 нм гэрэл тусав. 2-р эрэмбийн максимумын өнцгийг ол", "label": "easy", "why": "steps:2", "topic": "optics", "grade": 12, "split": "test"}
+{"text": "Юнгийн туршилтад ангархайн хоорондох зай 0.5 мм, дэлгэц хүртэл 2 м, λ = 500 нм. Интерференцийн зурвасын өргөнийг ол", "label": "easy", "why": "steps:1", "topic": "optics", "grade": 12, "split": "train"}
+{"text": "linziin fokus 10 sm, yum 25 sm-t bairlaj bna. durs hed sm-t garah ve ol", "label": "easy", "why": "steps:1", "topic": "optics", "grade": 9, "split": "train"}
+{"text": "hotgor toli R=60sm, yum 20 sm-t bga. durs haana garah, tomruulalt hed ve ol, durs bodit uu hiisvel uu", "label": "easy", "why": "steps:3", "topic": "optics", "grade": 10, "split": "train"}
+{"text": "havtgai toliny omno 1.5 m zaid zogsoj bna. minii durs nadaas hed m zaid baih ve", "label": "easy", "why": "steps:1", "topic": "optics", "grade": 8, "split": "train"}
+{"text": "A converging lens has f = 20 cm. An object is placed 60 cm from it. Find the image distance.", "label": "easy", "why": "steps:1", "topic": "optics", "grade": 9, "split": "test"}
+{"text": "Light goes from water (n = 1.33) into air at 30°. Find the refraction angle and the speed of light in water.", "label": "easy", "why": "steps:2", "topic": "optics", "grade": 9, "split": "train"}
+{"text": "−20°С-тэй 1 кг мөсийг 100°С-ийн уур болгоход шаардах дулааныг ол. c_мөс = 2100, c_ус = 4200 Ж/(кг·°С), λ = 3.4·10⁵, L = 2.3·10⁶ Ж/кг", "label": "hard", "why": "steps:5", "topic": "thermodynamics", "grade": 8, "split": "train"}
+{"text": "Өгөгдсөн: m = 1 кг мөс, t₁ = −5°С, t₂ = 20°С, c_мөс = 2100, c_ус = 4200, λ = 3.4·10⁵. Олох: мөсийг 20°С-ийн ус болгох Q — ?", "label": "hard", "why": "steps:4", "topic": "thermodynamics", "grade": 8, "split": "train"}
+{"text": "Машин 72 км/ц хурдтай 100 км замыг туулахад 6 кг бензин зарцуулсан. АҮК 30%, q = 4.6·10⁷ Ж/кг. Хөдөлгүүрийн чадлыг ол", "label": "hard", "why": "steps:4", "topic": "thermodynamics", "grade": 10, "split": "test"}
+{"text": "1 моль нэг атомт хийг изобараар 300 К-ээс 600 К хүртэл халаагаад, дараа нь изохороор даралтыг нь хоёр дахин бууруулав. Процесс тус бүрийн ажил, дотоод энергийн өөрчлөлт, дулааныг ол", "label": "hard", "why": "steps:5", "topic": "thermodynamics", "grade": 11, "split": "train"}
+{"text": "40°С-тэй 1 кг усанд −10°С-тэй 0.5 кг мөс хийв. Бүх мөс хайлах уу? Хайлахгүй бол хэдэн грамм мөс үлдэхийг ол", "label": "hard", "why": "steps:5", "topic": "thermodynamics", "grade": 8, "split": "train"}
+{"text": "Өгөгдсөн: V = 20 л, p = 4 МПа, t = 15°С, M = 0.032 кг/моль. Олох: хийн масс, нягт, молекулын тоо, молекулын дундаж квадрат хурд — ?", "label": "hard", "why": "steps:4", "topic": "thermodynamics", "grade": 11, "split": "train"}
+{"text": "2 кВт данх 2 кг 20°С-ийн усыг 10 минутад буцалгажээ. Усны авсан дулаан, зарцуулсан цахилгаан энерги, АҮК, алдагдсан дулааныг ол", "label": "hard", "why": "steps:4", "topic": "thermodynamics", "grade": 9, "split": "train"}
+{"text": "1 kg mosiig -10 gradusaas 100 gradusiin us bolgoh dulaan ol, ene dulaaniig 40% AUKtai zuuhaar avbal heden gram tulsh shatah ve q=4.6*10^7", "label": "hard", "why": "steps:6", "topic": "thermodynamics", "grade": 11, "split": "test"}
+{"text": "A heat engine works between 500 K and 300 K at 60% of the Carnot efficiency. It absorbs 2000 J per cycle and runs 10 cycles per second. Find the work per cycle, the heat rejected per cycle and the power.", "label": "hard", "why": "steps:5", "topic": "thermodynamics", "grade": 11, "split": "train"}
+{"text": "2 моль хий 2·10⁵ Па тогтмол даралтад 0.01 м³-ээс 0.03 м³ хүртэл тэлж 5 кЖ дулаан авчээ. Хийн хийсэн ажил, дотоод энергийн өөрчлөлт, эхний ба эцсийн температурыг ол", "label": "hard", "why": "steps:4", "topic": "thermodynamics", "grade": 10, "split": "train"}
+{"text": "800 Вт-ын цахилгаан зуухны АҮК 70%. 1.5 кг 20°С-ийн усыг буцалгаад 100 г-ыг нь ууршуулахад хэдэн минут хэрэгтэй вэ?", "label": "hard", "why": "steps:5", "topic": "thermodynamics", "grade": 8, "split": "train"}
+{"text": "Карногийн машин 400 К ба 300 К-ийн хооронд ажиллаж нэг циклд 600 Ж ажил хийнэ. Халаагуураас авах дулаан, хөргөгчид өгөх дулааныг олоод, хөргөгчийг 250 К болговол АҮК хэд болохыг ол", "label": "hard", "why": "steps:4", "topic": "thermodynamics", "grade": 11, "split": "train"}
+{"text": "2 mol hii 27 gradus, 100 kPa daralttai. izotermeer ezelhuuniig 3 dahin bagasgasan. ehnii ezelhuun, etssiin daralt, etssiin ezelhuun, nyagt hed dahin ossoniig ol", "label": "hard", "why": "steps:4", "topic": "thermodynamics", "grade": 10, "split": "test"}
+{"text": "A monatomic gas goes round a rectangular cycle on a p–V diagram between p = 100 kPa and 300 kPa and V = 1 L and 4 L. Find the net work, the heat absorbed and the efficiency.", "label": "hard", "why": "steps:5", "topic": "thermodynamics", "grade": 12, "split": "train"}
+{"text": "1.2 м урт, 6 г масстай утсыг 80 Н хүчээр татжээ. Гурав дахь гармоникийн давтамжийг ол", "label": "hard", "why": "steps:4", "topic": "waves", "grade": 12, "split": "train"}
+{"text": "Пүршин дүүжин: m = 0.2 кг, k = 80 Н/м, A = 5 см. Цикл давтамж, хамгийн их хурд, хамгийн их хурдатгал, бүрэн энергийг ол", "label": "hard", "why": "steps:4", "topic": "waves", "grade": 11, "split": "train"}
+{"text": "Машин 30 м/с хурдтай хананд ойртож 500 Гц дуу гаргаж байна. Хананд хүрэх давтамж, жолоочийн сонсох ойсон дууны давтамж, цохилтын давтамж, ойсон дууны долгионы уртыг ол", "label": "hard", "why": "steps:4", "topic": "waves", "grade": 11, "split": "train"}
+{"text": "k = 50 Н/м, m = 0.5 кг пүршин дүүжинг 10 см татаж суллав. t = T/6 агшин дахь байрлал, хурд, хурдатгал, кинетик энергийг ол", "label": "hard", "why": "steps:5", "topic": "waves", "grade": 11, "split": "test"}
+{"text": "10 м зайд нэг чанга яригчийн дууны түвшин 80 дБ. Ийм 3 чанга яригчийг 40 м зайнаас сонсоход дууны түвшин хэд болох вэ?", "label": "hard", "why": "steps:4", "topic": "waves", "grade": 11, "split": "train"}
+{"text": "1 m urttai duujin 40 s-d 20 helbelzel hiisen. g-g ol, ter g-eer 4 m duujingiin uye, davtamj, 2 minutad hed helbelzehiig ol", "label": "hard", "why": "steps:5", "topic": "waves", "grade": 9, "split": "train"}
+{"text": "Пүршинд 400 г ачаа өлгөхөд 2 см сунажээ. Ачааг 3 см татаж суллав. Хатуулаг, үе, хамгийн их хурд, бүрэн энергийг ол", "label": "hard", "why": "steps:4", "topic": "waves", "grade": 10, "split": "train"}
+{"text": "A 0.25 kg block on a spring (k = 100 N/m) oscillates with amplitude 8 cm. Find the angular frequency, the maximum speed, the speed at x = 4 cm and the total energy.", "label": "hard", "why": "steps:4", "topic": "waves", "grade": 11, "split": "train"}
+{"text": "A string 0.8 m long has a mass of 4 g and a tension of 50 N. Find the wave speed and the frequencies of the first three harmonics.", "label": "hard", "why": "steps:5", "topic": "waves", "grade": 12, "split": "test"}
+{"text": "680 Гц дуу агаарт 340 м/с, усанд 1450 м/с хурдтай тархана. Хоёр орчин дахь долгионы уртыг олоод, 1 км замыг туулах хугацааны зөрүүг ол", "label": "hard", "why": "steps:5", "topic": "waves", "grade": 10, "split": "train"}
+{"text": "Галт тэрэг 25 м/с хурдтай гүүр рүү ойртож, гүүрнээс 1 км зайд 600 Гц дуут дохио өгөв. Гүүрэн дээрх хүн дохиог хэдэн секундын дараа, ямар давтамжтай сонсох вэ? Тэрэг өнгөрсний дараах давтамж ба хоёр давтамжийн зөрүүг ол", "label": "hard", "why": "steps:4", "topic": "waves", "grade": 11, "split": "train"}
+{"text": "purshind 2 kg achaa olgohod 10 sm sunasan. 0.5 kg achaa olgovol uye ni hed ve, davtamj, 1 minutad hed helbelzehiig ol", "label": "hard", "why": "steps:4", "topic": "waves", "grade": 9, "split": "train"}
+{"text": "F₁ = 10 см ба F₂ = 15 см фокустай хоёр цуглуулагч линз 40 см зайтай. Биетийг эхний линзээс 15 см зайд тавив. Эцсийн дүрсний байрлал ба нийт томруулалтыг ол", "label": "hard", "why": "steps:6", "topic": "optics", "grade": 11, "split": "train"}
+{"text": "Цуглуулагч линзээс 20 см зайд 4 см өндөр биет байна. F = 12 см. Линзийн оптик хүч, дүрсний зай, томруулалт, дүрсний өндрийг ол", "label": "hard", "why": "steps:4", "topic": "optics", "grade": 9, "split": "test"}
+{"text": "Өгөгдсөн: F = 15 см, d = 45 см, h = 3 см. Олох: f, Γ, H, D — ?", "label": "hard", "why": "steps:4", "topic": "optics", "grade": 9, "split": "train"}
+{"text": "1 мм-т 400 зураастай торон дээр 500 нм гэрэл тусав. Торны тогтмол, хамгийн их эрэмбэ, нийт максимумын тоо, 1-р эрэмбийн өнцөг, 1.5 м зайтай дэлгэц дээрх 1-р максимумын байрлалыг ол", "label": "hard", "why": "steps:5", "topic": "optics", "grade": 12, "split": "train"}
+{"text": "3 см зузаантай шилэн хавтан (n = 1.5) дээр гэрэл 60° өнцгөөр тусав. Хугарлын өнцөг, шилэн доторх замын урт, гэрлийн хурд, шилээр дамжих хугацааг ол", "label": "hard", "why": "steps:4", "topic": "optics", "grade": 10, "split": "train"}
+{"text": "2 м гүн усан сангийн ёроолд жижиг чийдэн байна (n = 1.33). Гэрэл усны гадаргуугаар гарч чадах тойргийн радиус ба талбайг ол", "label": "hard", "why": "steps:4", "topic": "optics", "grade": 10, "split": "train"}
+{"text": "Призмийн хугалах өнцөг 60°, n = 1.5. Гэрэл эхний талд 45° өнцгөөр тусав. Эхний хугарлын өнцөг, хоёр дахь талд тусах өнцөг, гарах өнцөг, хазайлтын өнцгийг ол", "label": "hard", "why": "steps:4", "topic": "optics", "grade": 11, "split": "test"}
+{"text": "sarniulagch linz F = -20 sm, yum 30 sm-t, undur n 6 sm. durs hed sm-t, tomruulalt, dursnii undur, optik huch ol", "label": "hard", "why": "steps:4", "topic": "optics", "grade": 10, "split": "train"}
+{"text": "Two thin lenses, f₁ = +20 cm and f₂ = −10 cm, are 15 cm apart. An object is 30 cm in front of the first lens. Find the position and magnification of the final image.", "label": "hard", "why": "steps:6", "topic": "optics", "grade": 11, "split": "train"}
+{"text": "Юнгийн туршилтад λ = 600 нм, ангархайн зай 0.3 мм, дэлгэц 1.5 м. Зурвасын өргөнийг олоод, системийг усанд (n = 1.33) оруулбал зурвасын өргөн хэд болох, 3-р гэрэл зурвас хэдээр шилжихийг ол", "label": "hard", "why": "steps:4", "topic": "optics", "grade": 12, "split": "train"}
+{"text": "Хотгор толины фокус 20 см. Биетийг 30 см-ээс 15 см хүртэл ойртуулав. Хоёр байрлал дахь дүрсний зай ба томруулалтыг ол", "label": "hard", "why": "steps:4", "topic": "optics", "grade": 10, "split": "train"}
+{"text": "gerel agaaraas shilend 60 gradusaar tusav n=1.6. hugarliin untsug, shilen dahi hurd, dolgionii urt (agaart 600 nm), davtamj ol", "label": "hard", "why": "steps:4", "topic": "optics", "grade": 9, "split": "test"}
+{"text": "A diffraction grating has 300 lines/mm. White light (400–700 nm) falls on it. Find the angular width of the first-order spectrum and the highest order in which the whole spectrum is visible.", "label": "hard", "why": "steps:5", "topic": "optics", "grade": 12, "split": "train"}
+{"text": "Линзийн фокусын зай 10 см. 2 дахин томруулсан бодит дүрс авахын тулд биетийг хаана тавих, дүрс хаана гарахыг олоод, 2 дахин томруулсан хуурмаг дүрсний хувьд мөн адил ол", "label": "hard", "why": "steps:4", "topic": "optics", "grade": 10, "split": "train"}
+{"text": "Хувийн дулаан багтаамжийн нэгж аль нь вэ? А) Ж Б) Ж/(кг·°С) В) Вт Г) Ж/кг", "label": "hard", "why": "mc", "topic": "thermodynamics", "grade": 8, "split": "train"}
+{"text": "Изотерм процесст аль хэмжигдэхүүн тогтмол байх вэ? A. Даралт B. Эзэлхүүн C. Температур D. Нягт", "label": "hard", "why": "mc", "topic": "thermodynamics", "grade": 10, "split": "train"}
+{"text": "ЭЕШ: Идеал хийн абсолют температурыг 2 дахин ихэсгэж, эзэлхүүнийг 4 дахин багасгавал даралт нь хэрхэн өөрчлөгдөх вэ? A) 2 дахин ихэснэ B) 4 дахин ихэснэ C) 8 дахин ихэснэ D) 2 дахин багасна E) өөрчлөгдөхгүй", "label": "hard", "why": "mc", "topic": "thermodynamics", "grade": 11, "split": "test"}
+{"text": "mos hailah ued temperatur n a) osno b) buurna c) oorchlogdohgui d) ehleed osood daraa n buurna", "label": "hard", "why": "mc", "topic": "thermodynamics", "grade": 8, "split": "train"}
+{"text": "The efficiency of a Carnot engine operating between 600 K and 300 K is: A) 25% B) 50% C) 75% D) 100%", "label": "hard", "why": "mc", "topic": "thermodynamics", "grade": 11, "split": "train"}
+{"text": "Хийд 300 Ж дулаан өгөхөд 100 Ж ажил хийсэн бол дотоод энерги нь: а) 400 Ж-аар ихэссэн б) 200 Ж-аар ихэссэн в) 200 Ж-аар багассан г) өөрчлөгдөөгүй", "label": "hard", "why": "mc", "topic": "thermodynamics", "grade": 10, "split": "train"}
+{"text": "Дулаан дамжуулалтын аль төрөл нь вакуумаар явагдаж чадах вэ? А. Дулаан дамжуулал Б. Конвекц В. Цацраг Г. Аль нь ч биш", "label": "hard", "why": "mc", "topic": "thermodynamics", "grade": 9, "split": "train"}
+{"text": "Давтамжийн нэгж аль нь вэ? А) с Б) Гц В) м/с Г) Н", "label": "hard", "why": "mc", "topic": "waves", "grade": 9, "split": "test"}
+{"text": "ЭЕШ 2022. Математик дүүжингийн уртыг 9 дахин ихэсгэвэл үе нь: A) 3 дахин ихэснэ B) 9 дахин ихэснэ C) 3 дахин багасна D) өөрчлөгдөхгүй", "label": "hard", "why": "mc", "topic": "waves", "grade": 10, "split": "train"}
+{"text": "Дуу аль орчинд тархаж чадахгүй вэ? а) ус б) төмөр в) агаар г) вакуум", "label": "hard", "why": "mc", "topic": "waves", "grade": 9, "split": "train"}
+{"text": "Пүршин дүүжингийн ачааны массыг 4 дахин ихэсгэж, хатуулгийг 4 дахин багасгавал үе нь хэрхэн өөрчлөгдөх вэ? A. 16 дахин ихэснэ B. 4 дахин ихэснэ C. 2 дахин ихэснэ D. өөрчлөгдөхгүй", "label": "hard", "why": "mc", "topic": "waves", "grade": 11, "split": "train"}
+{"text": "davtamj 5 Gc bol uye ni hed ve? A) 0.2 s B) 5 s C) 0.5 s D) 2 s", "label": "hard", "why": "mc", "topic": "waves", "grade": 10, "split": "train"}
+{"text": "A sound source moves toward a stationary listener. The frequency heard is: (a) lower (b) higher (c) the same (d) zero", "label": "hard", "why": "mc", "topic": "waves", "grade": 11, "split": "test"}
+{"text": "ЭЕШ-ийн бодлого: Хэлбэлзлийн тэгшитгэл x = 0.1·sin(2πt + π/4). Хэлбэлзлийн үе хэд вэ? A) 0.5 с B) 1 с C) 2 с D) π с E) 4 с", "label": "hard", "why": "mc", "topic": "waves", "grade": 12, "split": "train"}
+{"text": "Ойлтын өнцөг тусгалын өнцгөөс: А) их Б) бага В) тэнцүү Г) хоёр дахин их", "label": "hard", "why": "mc", "topic": "optics", "grade": 8, "split": "train"}
+{"text": "Оптик хүч нь −2 дптр линз ямар линз, фокус нь хэд вэ? A) цуглуулагч, 50 см B) сарниулагч, 50 см C) цуглуулагч, 2 м D) сарниулагч, 2 м", "label": "hard", "why": "mc", "topic": "optics", "grade": 9, "split": "train"}
+{"text": "ЭЕШ: Аль тохиолдолд бүрэн дотоод ойлт үүсэх боломжтой вэ? A) агаараас ус руу B) уснаас шил рүү C) шилнээс агаар руу D) агаараас шил рүү E) аль ч тохиолдолд", "label": "hard", "why": "mc", "topic": "optics", "grade": 11, "split": "train"}
+{"text": "oir haraatai humuust ymar linz heregtei ve a) tsugluulagch b) sarniulagch c) havtgai shil d) prizm", "label": "hard", "why": "mc", "topic": "optics", "grade": 9, "split": "test"}
+{"text": "An object is placed at 2F in front of a convex lens. The image is: A. virtual and upright B. real, inverted, same size C. real, inverted, enlarged D. no image is formed", "label": "hard", "why": "mc", "topic": "optics", "grade": 10, "split": "train"}
+{"text": "Дифракцийн торны тогтмол 2 мкм, λ = 500 нм бол харагдах хамгийн их эрэмбэ хэд вэ? а) 2 б) 3 в) 4 г) 5", "label": "hard", "why": "mc", "topic": "optics", "grade": 12, "split": "train"}
+{"text": "Адиабат процессийн pV^γ = const тэгшитгэлийг термодинамикийн I хуулиас гарга", "label": "hard", "why": "complex", "topic": "thermodynamics", "grade": 11, "split": "train"}
+{"text": "Идеал хийн молекул-кинетик онолын үндсэн тэгшитгэл p = (1/3)nm₀v²-ийг гаргаж тайлбарла", "label": "hard", "why": "complex", "topic": "thermodynamics", "grade": 10, "split": "train"}
+{"text": "p–V диаграм дээр 1→2 изобар, 2→3 адиабат, 3→1 изотерм процессоос тогтох цикл өгөгдсөн. Хэсэг бүрт хий дулаан авч байна уу, өгч байна уу гэдгийг шинжилж, АҮК-ийн илэрхийллийг гарга", "label": "hard", "why": "complex", "topic": "thermodynamics", "grade": 11, "split": "test"}
+{"text": "Prove that no heat engine working between two reservoirs can be more efficient than a Carnot engine.", "label": "hard", "why": "complex", "topic": "thermodynamics", "grade": 12, "split": "train"}
+{"text": "olimpiadiin bodlogo: hoyor hiig hodolj chadah nimgen huvaagchaar tusgaarlasan. neg taliig n halaahad huvaagch hed shiljihiig T1, T2-oos hamaaruulj gargaj, ter tentsveriig tailbarla", "label": "hard", "why": "complex", "topic": "thermodynamics", "grade": 12, "split": "train"}
+{"text": "Математик дүүжингийн үеийн томьёо T = 2π√(l/g)-ийг бага өнцгийн ойролцоололтоор гарга", "label": "hard", "why": "complex", "topic": "waves", "grade": 10, "split": "train"}
+{"text": "Пүршин дүүжингийн хөдөлгөөний дифференциал тэгшитгэлийг Ньютоны II хууль ба Хукийн хуулиар бичиж, шийдийг нь гарга", "label": "hard", "why": "complex", "topic": "waves", "grade": 11, "split": "train"}
+{"text": "Хөдөлгөөнт эх үүсвэр ба хөдөлгөөнт хүлээн авагчийн хувьд Доплерийн томьёог гаргаж тайлбарла", "label": "hard", "why": "complex", "topic": "waves", "grade": 11, "split": "test"}
+{"text": "Хэлбэлзлийн x(t) график өгөгдсөн: хурд ба хурдатгалын графикийг байгуулж, аль агшинд кинетик энерги хамгийн их болохыг шинжил", "label": "hard", "why": "complex", "topic": "waves", "grade": 11, "split": "train"}
+{"text": "Derive the speed of a transverse wave on a stretched string in terms of the tension and the linear mass density.", "label": "hard", "why": "complex", "topic": "waves", "grade": 12, "split": "train"}
+{"text": "Нимгэн линзийн томьёо 1/F = 1/d + 1/f-ийг ижил гурвалжнууд ашиглан гарга", "label": "hard", "why": "complex", "topic": "optics", "grade": 10, "split": "train"}
+{"text": "Ферматын зарчмаас ойлтын болон хугарлын хуулийг баталж гарга", "label": "hard", "why": "complex", "topic": "optics", "grade": 11, "split": "train"}
+{"text": "Олимпиадын бодлого: усан доторх загас агаар дахь шувууг харахад шувуу бодит өндрөөсөө хэд дахин өндөр харагдахыг жижиг өнцгийн ойролцоололтоор гаргаж, хугарал ба геометрийг хослуулан тайлбарла", "label": "hard", "why": "complex", "topic": "optics", "grade": 12, "split": "test"}
+{"text": "nimgen hiltsiin interferentsiin max nohtsliig gargaj, savangiin hoosonii ongo yagaad oorchlogddogiig tailbarla", "label": "hard", "why": "complex", "topic": "optics", "grade": 12, "split": "train"}
+{"text": "ойлгосонгүй", "label": "easy", "why": "followup", "topic": "thermodynamics", "grade": 8, "split": "train"}
+{"text": "Дахиад нэг тайлбарлаад өгөөч", "label": "easy", "why": "followup", "topic": "waves", "grade": 10, "split": "train"}
+{"text": "ok oilgoloo bayarlalaa", "label": "easy", "why": "followup", "topic": "thermodynamics", "grade": 9, "split": "train"}
+{"text": "Яг аль хэсэг нь ингэж гарсан юм бэ, ойлгомжгүй байна", "label": "easy", "why": "followup", "topic": "waves", "grade": 7, "split": "train"}
