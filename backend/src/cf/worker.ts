@@ -1,0 +1,181 @@
+/**
+ * MonPhy on Cloudflare: ONE Worker serves the whole app.
+ *   /api/*      the API (same rules and answers as the AWS Lambdas: see content/views.ts, ai/service.ts)
+ *   everything else → the built frontend (Workers static assets, frontend/dist), single-page app fallback
+ * Same address for app and API, so the browser needs no CORS (it is kept for local Vite dev on :5173).
+ *
+ *   GET  /api/health
+ *   GET  /api/images[?grade=7[&topic=motion]]   GET /api/formulas[?topic=optics]
+ *   GET  /api/progress    PUT /api/progress      GET /api/usage
+ *   POST /api/ai          MonPhy AI, streamed word by word (text/event-stream)
+ *
+ * Every /api route except health needs a Google ID token (Authorization: Bearer …): none → 401, bad → 403,
+ * like API Gateway + the AWS authorizer. The user id is only ever the token's `sub`.
+ * Config (wrangler.jsonc vars + secrets) is copied into process.env, so lib/env.ts works unchanged.
+ * Never logged: tokens, questions, answers, keys.
+ */
+import { MAX_BODY_BYTES } from '../ai/request'
+import { defaultDeps, handleAi, type Sink } from '../ai/service'
+import { getUsage } from '../ai/usage'
+import { formulasView, imagesView, parseImagesQuery, progressView } from '../content/views'
+import { bearerToken, verifyGoogleIdToken, type Identity } from '../lib/auth'
+import { env as config } from '../lib/env'
+import { isSlug, MAX_PROGRESS_BYTES, parseProgressUpdate } from '../lib/validate'
+import { d1UsageStore, deleteExpiredUsage, formulaRows, getProgress, imageRows, updateProgress, type D1Like } from '../store/d1'
+import { setUsageStore } from '../store/usageStore'
+
+export type Env = {
+  DB: D1Like
+  /** Static assets (the frontend). Missing in tests. */
+  ASSETS?: { fetch(request: Request): Promise<Response> }
+  /** Strings from wrangler.jsonc "vars" and secrets: GOOGLE_CLIENT_ID, GEMINI_API_KEY, AI_*, ALLOWED_ORIGINS… */
+  [name: string]: unknown
+}
+type Ctx = { waitUntil(promise: Promise<unknown>): void }
+
+const SECURITY = { 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer' }
+const CACHEABLE = { 'cache-control': 'private, max-age=300' }
+
+function json(status: number, body: unknown, headers: Record<string, string> = {}) {
+  return new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...SECURITY, ...headers } })
+}
+const badRequest = (message: string) => json(400, { error: 'bad_request', message })
+
+function logError(where: string, e: unknown) {
+  const err = e as { name?: string; message?: string }
+  console.error(JSON.stringify({ level: 'error', where, name: err?.name, message: err?.message }))
+}
+
+/** Worker config → process.env (lib/env.ts reads process.env, as on AWS). */
+function loadConfig(env: Env) {
+  for (const [k, v] of Object.entries(env)) if (typeof v === 'string') process.env[k] = v
+}
+
+function corsHeaders(request: Request): Record<string, string> {
+  const origin = request.headers.get('origin')
+  if (!origin || !config.allowedOrigins.includes(origin)) return {}
+  return {
+    'access-control-allow-origin': origin,
+    vary: 'origin',
+    'access-control-allow-methods': 'GET, PUT, POST, OPTIONS',
+    'access-control-allow-headers': 'authorization, content-type',
+    'access-control-max-age': '600',
+  }
+}
+
+/**
+ * LOCAL ONLY (wrangler dev): MONPHY_LOCAL=1 and a LOCAL_TEST_TOKEN of 32+ characters in .dev.vars let
+ * Postman test every route without Google. .dev.vars is never uploaded by `wrangler deploy`.
+ */
+const TEST_IDENTITY: Identity = { sub: '100000000000000000001', email: 'postman-test@monphy.local' }
+function verifier(env: Env) {
+  const testToken = env.MONPHY_LOCAL === '1' && typeof env.LOCAL_TEST_TOKEN === 'string' && env.LOCAL_TEST_TOKEN.length >= 32 ? env.LOCAL_TEST_TOKEN : null
+  return (token: string): Promise<Identity> => (testToken && token === testToken ? Promise.resolve(TEST_IDENTITY) : verifyGoogleIdToken(token, config.googleClientId))
+}
+
+async function readText(request: Request, max: number): Promise<string | null> {
+  const declared = Number(request.headers.get('content-length') ?? 0)
+  if (declared > max) return null
+  const text = await request.text()
+  return new TextEncoder().encode(text).length > max ? null : text
+}
+
+/** MonPhy AI: handleAi writes into a stream that the browser reads as it arrives. */
+async function ai(request: Request, env: Env, ctx: Ctx, cors: Record<string, string>): Promise<Response> {
+  const body = await readText(request, MAX_BODY_BYTES)
+  if (body === null) return json(413, { error: 'too_large' }, cors)
+
+  const { readable, writable } = new TransformStream<Uint8Array, Uint8Array>()
+  const writer = writable.getWriter()
+  const encoder = new TextEncoder()
+  let started = false
+  let respond!: (r: Response) => void
+  const response = new Promise<Response>((resolve) => (respond = resolve))
+  const sink: Sink = {
+    start: (status, headers) => {
+      started = true
+      respond(new Response(readable, { status, headers: { ...headers, ...SECURITY, ...cors } }))
+    },
+    write: (text) => {
+      writer.write(encoder.encode(text)).catch(() => undefined) // browser left: nothing to do
+    },
+    end: () => {
+      writer.close().catch(() => undefined)
+    },
+  }
+  const run = handleAi({ authorization: request.headers.get('authorization') ?? undefined, body, signal: request.signal }, sink, { ...defaultDeps, verify: verifier(env) })
+    .catch((e) => {
+      logError('ai', e)
+      if (started) writer.close().catch(() => undefined)
+    })
+    .finally(() => {
+      if (!started) respond(json(500, { error: 'server_error' }, cors))
+    })
+  ctx.waitUntil(run) // keep streaming after the Response is returned
+  return response
+}
+
+async function api(request: Request, env: Env, ctx: Ctx, path: string): Promise<Response> {
+  const cors = corsHeaders(request)
+  const method = request.method
+  if (method === 'OPTIONS') return new Response(null, { status: 204, headers: cors })
+  if (path === '/health') return json(200, { ok: true }, cors)
+  if (path === '/ai' || path === '/ai/') return method === 'POST' ? ai(request, env, ctx, cors) : json(405, { error: 'method_not_allowed' }, cors)
+
+  const route = `${method} ${path}`
+  const known = ['GET /images', 'GET /formulas', 'GET /progress', 'PUT /progress', 'GET /usage']
+  if (!known.includes(route)) return json(404, { error: 'not_found' }, cors)
+
+  const token = bearerToken(request.headers.get('authorization') ?? undefined)
+  if (!token) return json(401, { message: 'Unauthorized' }, cors)
+  let user: Identity
+  try {
+    user = await verifier(env)(token)
+  } catch {
+    return json(403, { message: 'Forbidden' }, cors) // never log the token
+  }
+
+  const q = Object.fromEntries(new URL(request.url).searchParams)
+  try {
+    switch (route) {
+      case 'GET /images': {
+        const p = parseImagesQuery(q)
+        if (!p.ok) return badRequest(p.message)
+        return json(200, imagesView(await imageRows(env.DB, p.grade), p.topic, config.imagesBaseUrl), { ...CACHEABLE, ...cors })
+      }
+      case 'GET /formulas': {
+        if (q.topic !== undefined && !isSlug(q.topic)) return badRequest('topic is not valid')
+        return json(200, formulasView(await formulaRows(env.DB, q.topic)), { ...CACHEABLE, ...cors })
+      }
+      case 'GET /progress':
+        return json(200, progressView(await getProgress(env.DB, user.sub)), cors)
+      case 'PUT /progress': {
+        const raw = await readText(request, MAX_PROGRESS_BYTES * 2)
+        const parsed = parseProgressUpdate(raw ?? undefined)
+        if (!parsed.ok) return badRequest(raw === null ? 'Body too large' : parsed.message)
+        const now = new Date().toISOString()
+        return json(200, progressView(await updateProgress(env.DB, user.sub, parsed.value, now), now), cors)
+      }
+      default: // GET /usage
+        return json(200, await getUsage(user.sub), cors)
+    }
+  } catch (e) {
+    logError(route, e)
+    return json(500, { error: 'server_error', message: 'Something went wrong. Please try again.' }, cors)
+  }
+}
+
+export default {
+  async fetch(request: Request, env: Env, ctx: Ctx): Promise<Response> {
+    loadConfig(env)
+    setUsageStore(d1UsageStore(env.DB))
+    const { pathname } = new URL(request.url)
+    if (pathname === '/api' || pathname.startsWith('/api/')) return api(request, env, ctx, pathname.slice(4) || '/')
+    return env.ASSETS ? env.ASSETS.fetch(request) : json(404, { error: 'not_found' })
+  },
+
+  /** Daily (wrangler.jsonc "triggers"): delete counters that no longer matter. */
+  async scheduled(_event: unknown, env: Env) {
+    await deleteExpiredUsage(env.DB, Math.floor(Date.now() / 1000))
+  },
+}

@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "MonPhy API: AWS Lambda + API Gateway (HTTP API) + DynamoDB + S3",
+  "description": "MonPhy API: Cloudflare Worker + D1 (src/cf), or AWS Lambda + API Gateway + DynamoDB + S3 (src/handlers)",
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
@@ -13,7 +13,13 @@
     "seed:aws": "tsx scripts/seed.ts --target aws",
     "plan": "tsx scripts/set-plan.ts",
     "test:api": "tsx scripts/api-test.ts",
-    "train:router": "tsx scripts/train-router.ts"
+    "train:router": "tsx scripts/train-router.ts",
+    "cf:dev": "tsx scripts/cf-build.ts dev",
+    "cf:deploy": "tsx scripts/cf-build.ts deploy",
+    "cf:db:local": "wrangler d1 migrations apply monphy --local",
+    "cf:db:remote": "wrangler d1 migrations apply monphy --remote",
+    "cf:seed": "tsx scripts/cf-seed.ts",
+    "cf:plan": "tsx scripts/cf-set-plan.ts"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1181.0",
@@ -31,6 +37,7 @@
     "newman": "^6.2.3",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.172.1"
   }
 }

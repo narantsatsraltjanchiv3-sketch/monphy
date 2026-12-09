@@ -9,6 +9,7 @@ import { db } from '../lib/db'
 import { env } from '../lib/env'
 import { badRequest, json, logError, serverError } from '../lib/http'
 import { parseProgressUpdate } from '../lib/validate'
+import { progressView } from '../content/views'
 import { userIdOf, type AuthedEvent } from './types'
 
 export async function handler(event: AuthedEvent) {
@@ -19,8 +20,7 @@ export async function handler(event: AuthedEvent) {
   try {
     if (method === 'GET') {
       const out = await db().send(new GetCommand({ TableName: env.progressTable, Key: { userId } }))
-      const item = out.Item ?? {}
-      return json(200, { favorites: item.favorites ?? [], lastOpened: item.lastOpened ?? null, updatedAt: item.updatedAt ?? null })
+      return json(200, progressView(out.Item))
     }
 
     if (method === 'PUT') {
@@ -41,8 +41,7 @@ export async function handler(event: AuthedEvent) {
       const out = await db().send(
         new UpdateCommand({ TableName: env.progressTable, Key: { userId }, UpdateExpression: `SET ${sets.join(', ')}`, ExpressionAttributeValues: values, ReturnValues: 'ALL_NEW' }),
       )
-      const item = out.Attributes ?? {}
-      return json(200, { favorites: item.favorites ?? [], lastOpened: item.lastOpened ?? null, updatedAt: item.updatedAt ?? now })
+      return json(200, progressView(out.Attributes, now))
     }
 
     return json(405, { error: 'method_not_allowed' })

@@ -1,0 +1,35 @@
+// MonPhy on Cloudflare: one Worker = the app (static assets) + the API (/api/*) + D1 database.
+// Guide: docs/cloudflare-setup.md. Deploy: npm run cf:deploy. Local: npm run cf:dev.
+// Secrets are NOT here: `npx wrangler secret put GEMINI_API_KEY` (you type it in the terminal).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "monphy",
+  "main": "src/cf/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "../frontend/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "monphy",
+      // Replaced by the real id after `npx wrangler d1 create monphy` (step 4 in docs/cloudflare-setup.md)
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "cf/migrations"
+    }
+  ],
+  "vars": {
+    "AI_SMART_ROUTING": "on",
+    // Free questions for ALL students together per day. 20 suits a FREE Gemini key; raise it with a paid key.
+    "AI_GLOBAL_FREE_DAILY_LIMIT": "20",
+    // Only for local Vite dev (npm run dev in frontend/); the deployed app is on the same address as the API.
+    "ALLOWED_ORIGINS": "http://localhost:5173"
+  },
+  // Daily at 04:00 Ulaanbaatar time: delete old AI counters
+  "triggers": { "crons": ["0 20 * * *"] },
+  "observability": { "enabled": true }
+}

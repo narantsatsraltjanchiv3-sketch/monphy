@@ -1,5 +1,5 @@
 /**
- * Counting MonPhy AI use in DynamoDB (Usage table: userId + sk).
+ * Counting MonPhy AI use (rows of userId + sk; DynamoDB on AWS, D1 on Cloudflare: see store/usageStore.ts).
  *
  *   { userId, sk: 'plan',          plan, until }        the student's paid plan (until = ISO time)
  *   { userId, sk: 'q#2026-12-05',  n, expiresAt }       questions asked that day (UB time)
@@ -12,10 +12,8 @@
  * can never go over. If Gemini then fails, the count is given back (refund).
  * Nothing here stores questions, answers or keys.
  */
-import { ConditionalCheckFailedException } from '@aws-sdk/client-dynamodb'
-import { GetCommand, PutCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb'
-import { db } from '../lib/db'
 import { env } from '../lib/env'
+import { usageStore } from '../store/usageStore'
 import { usdToMicros } from './pricing'
 import { dayKey, isPlanId, monthKey, nextDayReset, nextMonthReset, PLANS, type Plan, type PlanId } from './plans'
 
@@ -42,8 +40,7 @@ export const limitOf = (plan: Plan, meter: Meter) => (meter === 'question' ? pla
 
 /** The student's current plan. An expired paid plan counts as free. */
 export async function getPlan(userId: string, now = new Date()): Promise<{ plan: Plan; until: string | null }> {
-  const out = await db().send(new GetCommand({ TableName: env.usageTable, Key: { userId, sk: 'plan' } }))
-  const item = out.Item
+  const item = await usageStore().get(userId, 'plan')
   if (item && isPlanId(item.plan) && item.plan !== 'free' && typeof item.until === 'string' && Date.parse(item.until) > now.getTime())
     return { plan: PLANS[item.plan], until: item.until }
   return { plan: PLANS.free, until: null }
@@ -51,43 +48,11 @@ export async function getPlan(userId: string, now = new Date()): Promise<{ plan:
 
 /** Give a student a plan until a date (used by the admin script now, by payments later). */
 export async function setPlan(userId: string, plan: PlanId, until: string | null, note?: string) {
-  await db().send(
-    new PutCommand({ TableName: env.usageTable, Item: { userId, sk: 'plan', plan, until, note, updatedAt: new Date().toISOString() } }),
-  )
+  await usageStore().put(userId, 'plan', { plan, until, note, updatedAt: new Date().toISOString() })
 }
 
-async function increment(userId: string, sk: string, limit: number, expiresAt?: number): Promise<number | null> {
-  try {
-    const out = await db().send(
-      new UpdateCommand({
-        TableName: env.usageTable,
-        Key: { userId, sk },
-        UpdateExpression: expiresAt ? 'ADD #n :one SET expiresAt = :exp' : 'ADD #n :one',
-        ConditionExpression: 'attribute_not_exists(#n) OR #n < :limit',
-        ExpressionAttributeNames: { '#n': 'n' },
-        ExpressionAttributeValues: { ':one': 1, ':limit': limit, ...(expiresAt ? { ':exp': expiresAt } : {}) },
-        ReturnValues: 'UPDATED_NEW',
-      }),
-    )
-    return Number(out.Attributes?.n ?? 1)
-  } catch (e) {
-    if (e instanceof ConditionalCheckFailedException || (e as { name?: string })?.name === 'ConditionalCheckFailedException') return null
-    throw e
-  }
-}
-
-async function decrement(userId: string, sk: string) {
-  await db().send(
-    new UpdateCommand({
-      TableName: env.usageTable,
-      Key: { userId, sk },
-      UpdateExpression: 'ADD #n :minus',
-      ConditionExpression: '#n > :zero',
-      ExpressionAttributeNames: { '#n': 'n' },
-      ExpressionAttributeValues: { ':minus': -1, ':zero': 0 },
-    }),
-  ).catch(() => undefined) // a lost refund only costs the student one question; never fail the request
-}
+const increment = (userId: string, sk: string, limit: number, expiresAt?: number) => usageStore().increment(userId, sk, limit, expiresAt)
+const decrement = (userId: string, sk: string) => usageStore().decrement(userId, sk)
 
 export type ReserveResult =
   | {
@@ -164,41 +129,31 @@ const costKey = (now: Date) => `c#${monthKey(now)}`
 
 /** What this student's answers cost MonPhy this month (micro-USD). */
 export async function spentMicros(userId: string, now = new Date()): Promise<number> {
-  const out = await db().send(new GetCommand({ TableName: env.usageTable, Key: { userId, sk: costKey(now) } }))
-  return Number(out?.Item?.n ?? 0)
+  const item = await usageStore().get(userId, costKey(now))
+  return Number(item?.n ?? 0)
 }
 
 /** Add the real cost of one answer (after it finished). Never fails the request. */
 export async function addCost(userId: string, micros: number, now = new Date()) {
   if (!(micros > 0)) return
-  await db()
-    .send(
-      new UpdateCommand({
-        TableName: env.usageTable,
-        Key: { userId, sk: costKey(now) },
-        UpdateExpression: 'ADD #n :c SET expiresAt = :exp',
-        ExpressionAttributeNames: { '#n': 'n' },
-        ExpressionAttributeValues: { ':c': micros, ':exp': expiry('animation', now) },
-      }),
-    )
-    .catch(() => undefined)
+  await usageStore().add(userId, costKey(now), micros, expiry('animation', now))
 }
 
 /** Plan, what is used and when it resets: shown in the app. */
 export async function getUsage(userId: string, now = new Date()): Promise<UsageSummary> {
   const [{ plan, until }, q, a, b, c] = await Promise.all([
     getPlan(userId, now),
-    db().send(new GetCommand({ TableName: env.usageTable, Key: { userId, sk: meterKey('question', now) } })),
-    db().send(new GetCommand({ TableName: env.usageTable, Key: { userId, sk: meterKey('animation', now) } })),
-    db().send(new GetCommand({ TableName: env.usageTable, Key: { userId, sk: `b#${monthKey(now)}` } })),
-    db().send(new GetCommand({ TableName: env.usageTable, Key: { userId, sk: costKey(now) } })),
+    usageStore().get(userId, meterKey('question', now)),
+    usageStore().get(userId, meterKey('animation', now)),
+    usageStore().get(userId, `b#${monthKey(now)}`),
+    usageStore().get(userId, costKey(now)),
   ])
   return {
     plan: plan.id,
     until,
-    questions: { used: Number(q.Item?.n ?? 0), limit: plan.questionsPerDay, resetsAt: nextDayReset(now) },
-    animations: { used: Number(a.Item?.n ?? 0), limit: plan.animationsPerMonth, resetsAt: nextMonthReset(now) },
-    best: { used: Number(b.Item?.n ?? 0), limit: plan.bestPerMonth, resetsAt: nextMonthReset(now) },
-    budget: plan.costCapUsd === null ? null : { used: Number(c.Item?.n ?? 0), limit: usdToMicros(plan.costCapUsd), resetsAt: nextMonthReset(now) },
+    questions: { used: Number(q?.n ?? 0), limit: plan.questionsPerDay, resetsAt: nextDayReset(now) },
+    animations: { used: Number(a?.n ?? 0), limit: plan.animationsPerMonth, resetsAt: nextMonthReset(now) },
+    best: { used: Number(b?.n ?? 0), limit: plan.bestPerMonth, resetsAt: nextMonthReset(now) },
+    budget: plan.costCapUsd === null ? null : { used: Number(c?.n ?? 0), limit: usdToMicros(plan.costCapUsd), resetsAt: nextMonthReset(now) },
   }
 }

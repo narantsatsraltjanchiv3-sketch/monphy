@@ -19,3 +19,9 @@ credentials*
 *.log
 .vscode/*
 !.vscode/extensions.json
+
+# Cloudflare (wrangler): local D1 data, local secrets, generated seed SQL
+.wrangler/
+.dev.vars
+.dev.vars.*
+backend/cf/.generated/

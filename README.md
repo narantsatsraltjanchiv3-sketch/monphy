@@ -4,14 +4,15 @@ MonPhy is a bilingual (Mongolian and English) physics learning app for Mongolian
 
 - **Section A:** physics images, sorted by grade (6–12)
 - **Section B:** physics formulas, sorted by topic (rendered with KaTeX)
-- **AI Teacher:** students sign in with Google and can ask right away with **MonPhy AI**: our server calls Gemini with MonPhy's own key (kept in AWS Parameter Store). Free: 10 questions a day; Pro $5 and Max $15 a month (see `docs/decisions/0016-monphy-ai-plans.md`). Students can instead connect their **own** Gemini key: it stays encrypted in their browser, goes straight to Google, and our server never sees it.
+- **AI Teacher:** students sign in with Google and can ask right away with **MonPhy AI**: our server calls Gemini with MonPhy's own key (a Cloudflare Worker secret). Free: 10 questions a day; Pro $5 and Max $15 a month (see `docs/decisions/0016-monphy-ai-plans.md`). Students can instead connect their **own** Gemini key: it stays encrypted in their browser, goes straight to Google, and our server never sees it.
 
 ## Project documents
 | Document | What it is |
 |---|---|
 | [docs/progress.md](docs/progress.md) | Progress report: what is done, timeline, test results, what is left |
 | [docs/architecture.md](docs/architecture.md) | How the parts fit together, where data lives, security layers |
-| [docs/decisions/](docs/decisions/README.md) | 16 decision records: why each important choice was made |
+| [docs/decisions/](docs/decisions/README.md) | 18 decision records: why each important choice was made |
+| [docs/cloudflare-setup.md](docs/cloudflare-setup.md) | Put MonPhy online with Cloudflare, step by step |
 | [docs/defense-qa.md](docs/defense-qa.md) | Likely defense questions with short answers |
 | [docs/postman.md](docs/postman.md) | Postman / Newman API tests: import, test token, reading results |
 
@@ -19,7 +20,7 @@ MonPhy is a bilingual (Mongolian and English) physics learning app for Mongolian
 | Part | Tech |
 |---|---|
 | Frontend | React + TypeScript + Vite, Tailwind CSS, react-router, react-i18next (mn default, en), KaTeX, PWA |
-| Backend | AWS Lambda + API Gateway + DynamoDB + S3 via AWS SAM |
+| Backend | Cloudflare Worker + D1 (live, see [docs/cloudflare-setup.md](docs/cloudflare-setup.md)); AWS Lambda + API Gateway + DynamoDB + S3 via SAM also supported (`infra/`) |
 | Local dev | Docker / docker-compose |
 | Tests / lint | Vitest, oxlint, Prettier; Postman + Newman API tests (`make api-test`), GitHub Actions |
 

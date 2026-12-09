@@ -7,6 +7,7 @@
  */
 import { parseArgs } from 'node:util'
 import { isPlanId } from '../src/ai/plans'
+import '../src/store/dynamo'
 import { setPlan } from '../src/ai/usage'
 
 const { values } = parseArgs({

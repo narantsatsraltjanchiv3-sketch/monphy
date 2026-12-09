@@ -2,6 +2,7 @@
  * GET /usage → the student's plan, questions used today, animations used this month, reset times.
  * The student is identified only by the verified Google token (authorizer).
  */
+import '../store/dynamo'
 import { getUsage } from '../ai/usage'
 import { json, logError, serverError } from '../lib/http'
 import { userIdOf, type AuthedEvent } from './types'

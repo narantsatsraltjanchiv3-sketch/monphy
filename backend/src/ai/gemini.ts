@@ -1,10 +1,10 @@
 /**
  * MonPhy's server-side Gemini client (MonPhy's own paid key).
- * - The key is read from SSM Parameter Store (SecureString) on AWS, or backend/.env locally.
+ * - The key: a Worker secret on Cloudflare (GEMINI_API_KEY), SSM Parameter Store on AWS (ai/ssmKey.ts),
+ *   or backend/.env locally.
  * - It is sent only in the x-goog-api-key header to Google, never logged, never returned.
  * - Only token COUNTS are logged (for cost tracking), never questions or answers.
  */
-import { GetParameterCommand, SSMClient } from '@aws-sdk/client-ssm'
 import { env } from '../lib/env'
 
 const BASE = 'https://generativelanguage.googleapis.com/v1beta'
@@ -35,16 +35,19 @@ export class AiError extends Error {
 // ---------- the key ----------
 
 let cachedKey: { value: string; at: number } | null = null
-let ssm: SSMClient | null = null
 const KEY_CACHE_MS = 10 * 60_000 // re-read every 10 minutes so a rotated key is picked up
 
+/** Where the key comes from when it is not in GEMINI_API_KEY (AWS: SSM, set by ai/ssmKey.ts). */
+let keyLoader: ((name: string) => Promise<string | undefined>) | null = null
+export const setKeyLoader = (load: typeof keyLoader) => {
+  keyLoader = load
+}
+
 export async function getGeminiKey(): Promise<string> {
-  if (env.geminiApiKey) return env.geminiApiKey // local development only
-  if (!env.geminiKeyParam) throw new AiError('config', 'Gemini key is not configured')
+  if (env.geminiApiKey) return env.geminiApiKey // Cloudflare secret, or backend/.env locally
+  if (!env.geminiKeyParam || !keyLoader) throw new AiError('config', 'Gemini key is not configured')
   if (cachedKey && Date.now() - cachedKey.at < KEY_CACHE_MS) return cachedKey.value
-  ssm ??= new SSMClient({})
-  const out = await ssm.send(new GetParameterCommand({ Name: env.geminiKeyParam, WithDecryption: true }))
-  const value = out.Parameter?.Value?.trim()
+  const value = (await keyLoader(env.geminiKeyParam))?.trim()
   if (!value) throw new AiError('config', 'Gemini key parameter is empty')
   cachedKey = { value, at: Date.now() }
   return value

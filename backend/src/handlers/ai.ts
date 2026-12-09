@@ -5,6 +5,8 @@
  */
 import type { LambdaFunctionURLEvent } from 'aws-lambda'
 import type { Writable } from 'node:stream'
+import '../store/dynamo'
+import '../ai/ssmKey'
 import { handleAi, type Sink } from '../ai/service'
 
 type ResponseStream = Writable & { setContentType?(type: string): void }
