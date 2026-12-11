@@ -95,5 +95,52 @@ test('search across all grades, in English too', async () => {
 
 test('invalid grade or topic goes back safely', async () => {
   renderApp('/images/99')
-  expect(await screen.findByRole('heading', { name: 'Физикийн зургууд' })).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { name: 'Зураг ба animation' })).toBeInTheDocument()
+})
+
+test('grade 6 shows animations from the manifest and plays one with captions', async () => {
+  const { resetAnimationCache } = await import('../../content/animations')
+  resetAnimationCache()
+  const manifest = {
+    lessons: [
+      {
+        id: '1.1',
+        title: { mn: 'Энерги ба хөдөлгөөн', en: 'Energy and motion' },
+        shorts: [
+          {
+            id: '1.1-01',
+            title: { mn: 'Дүүжин', en: 'Pendulum' },
+            video: '1.1/1.1-01.mp4',
+            poster: '1.1/1.1-01.jpg',
+            vtt: '1.1/1.1-01.mn.vtt',
+            duration: 15.5,
+          },
+          { id: '1.1-02', title: { mn: 'Савлуур', en: 'Swing' }, video: '1.1/1.1-02.mp4' },
+        ],
+      },
+    ],
+  }
+  const fetchMock = vi.fn(
+    async () =>
+      new Response(JSON.stringify(manifest), { headers: { 'content-type': 'application/json' } }),
+  )
+  vi.stubGlobal('fetch', fetchMock)
+  try {
+    renderApp('/images/6')
+    expect(await screen.findByRole('heading', { name: 'Animation' })).toBeInTheDocument()
+    fireEvent.click(await screen.findByRole('link', { name: /1\.1 Энерги ба хөдөлгөөн/ }))
+    expect(fetchMock).toHaveBeenCalledWith('/animations/manifest.json', expect.anything())
+
+    fireEvent.click(await screen.findByRole('link', { name: /Дүүжин/ }))
+    const dialog = await screen.findByRole('dialog')
+    expect(within(dialog).getByText('1 / 2')).toBeInTheDocument()
+    const video = dialog.querySelector('video')!
+    expect(video).toHaveAttribute('src', '/animations/1.1/1.1-01.mp4')
+    expect(video.querySelector('track')).toHaveAttribute('src', '/animations/1.1/1.1-01.mn.vtt')
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Дараах animation' }))
+    expect(await within(await screen.findByRole('dialog')).findByText('2 / 2')).toBeInTheDocument()
+  } finally {
+    vi.unstubAllGlobals()
+    resetAnimationCache()
+  }
 })

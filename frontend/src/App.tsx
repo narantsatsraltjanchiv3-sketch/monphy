@@ -12,6 +12,7 @@ import { FormulaTopicScreen } from './screens/formulas/FormulaTopicScreen'
 import { HomeScreen } from './screens/HomeScreen'
 import { GradeScreen } from './screens/images/GradeScreen'
 import { ImagesScreen } from './screens/images/ImagesScreen'
+import { AnimationsScreen } from './screens/images/AnimationsScreen'
 import { TopicScreen } from './screens/images/TopicScreen'
 import { PlansScreen } from './screens/PlansScreen'
 import { SafetyScreen } from './screens/SafetyScreen'
@@ -48,6 +49,10 @@ export default function App() {
             <Route path="/home" element={<HomeScreen />} />
             <Route path="/images" element={<ImagesScreen />} />
             <Route path="/images/:grade" element={<GradeScreen />} />
+            <Route
+              path="/images/:grade/animations/:lessonId/:animationId?"
+              element={<AnimationsScreen />}
+            />
             <Route path="/images/:grade/:topicId/:imageId?" element={<TopicScreen />} />
             <Route path="/formulas" element={<FormulasScreen />} />
             <Route path="/formulas/favorites" element={<FavoritesScreen />} />

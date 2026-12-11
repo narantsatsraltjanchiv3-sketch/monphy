@@ -1,0 +1,2 @@
+# Animation videos are too big for Worker static assets (25 MiB/file); they go to R2.
+animations

@@ -20,7 +20,7 @@
     "greeting": "Hi there!",
     "question": "What do you want to study today?",
     "images": {
-      "title": "Physics Images",
+      "title": "Images and Animations",
       "subtitle": "Grades 6–12"
     },
     "formulas": {
@@ -128,7 +128,7 @@
     "savedButBusy": "Your key is valid and saved, but the test answer didn't come through:"
   },
   "images": {
-    "title": "Physics Images",
+    "title": "Images and Animations",
     "subtitle": "Pick your grade, then a topic",
     "grade": "Grade {{grade}}",
     "topicCount_one": "{{count}} topic",
@@ -158,7 +158,23 @@
       "zoomHint": "Pinch to zoom, or double-tap to zoom in.",
       "askTeacher": "Ask AI Teacher",
       "looksWrong": "Confusing or looks wrong? Ask the AI Teacher."
-    }
+    },
+    "section": "Images"
+  },
+  "animations": {
+    "section": "Animations",
+    "lessonCount_one": "{{count}} animation",
+    "lessonCount_other": "{{count}} animations",
+    "play": "Play",
+    "captions": "Mongolian captions",
+    "narration": "What the narrator says",
+    "close": "Close",
+    "prev": "Previous animation",
+    "next": "Next animation",
+    "position": "{{index}} / {{total}}",
+    "notFound": "Animation not found",
+    "failed": "The video couldn't load. Check your internet and try again.",
+    "seconds": "{{count}} s"
   },
   "formulas": {
     "title": "Physics Formulas",

@@ -20,7 +20,7 @@
     "greeting": "Сайн уу!",
     "question": "Өнөөдөр юу судлах вэ?",
     "images": {
-      "title": "Физикийн зургууд",
+      "title": "Зураг ба animation",
       "subtitle": "6–12-р анги"
     },
     "formulas": {
@@ -128,7 +128,7 @@
     "savedButBusy": "Түлхүүр зөв бөгөөд хадгалагдлаа. Гэхдээ туршилтын хариу ирсэнгүй:"
   },
   "images": {
-    "title": "Физикийн зургууд",
+    "title": "Зураг ба animation",
     "subtitle": "Ангиа сонгоод, сэдвээр нь үзээрэй",
     "grade": "{{grade}}-р анги",
     "topicCount_one": "{{count}} сэдэв",
@@ -158,7 +158,23 @@
       "zoomHint": "Хоёр хуруугаар томруулж, хоёр товшвол ойртуулна.",
       "askTeacher": "AI багшаас асуух",
       "looksWrong": "Ойлгомжгүй эсвэл буруу юм шиг байна уу? AI багшаас асуугаарай."
-    }
+    },
+    "section": "Зураг"
+  },
+  "animations": {
+    "section": "Animation",
+    "lessonCount_one": "{{count}} animation",
+    "lessonCount_other": "{{count}} animation",
+    "play": "Тоглуулах",
+    "captions": "Монгол хадмал",
+    "narration": "Хэлж буй зүйл",
+    "close": "Хаах",
+    "prev": "Өмнөх animation",
+    "next": "Дараах animation",
+    "position": "{{index}} / {{total}}",
+    "notFound": "Animation олдсонгүй",
+    "failed": "Видео ачаалж чадсангүй. Интернэтээ шалгаад дахин оролдоно уу.",
+    "seconds": "{{count}} сек"
   },
   "formulas": {
     "title": "Физикийн томьёо",

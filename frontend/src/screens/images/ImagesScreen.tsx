@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { ImageGrid } from '../../components/ImageGrid'
 import { SearchBox } from '../../components/SearchBox'
+import { getAnimationLessons } from '../../content/animations'
 import { getGradeSummaries, searchImages } from '../../content/imageRepo'
 import { useAsync } from '../../lib/useAsync'
 
@@ -11,6 +12,9 @@ export function ImagesScreen() {
   const { t } = useTranslation()
   const [query, setQuery] = useState('')
   const grades = useAsync('grades', getGradeSummaries)
+  // Animations are grade 6 only for now
+  const anim6 = useAsync('animations:6', () => getAnimationLessons(6))
+  const animCount = anim6.data?.reduce((n, l) => n + l.items.length, 0) ?? 0
   const results = useAsync(`search:${query}`, () => searchImages(query))
   const searching = query.trim().length > 0
 
@@ -62,6 +66,9 @@ export function ImagesScreen() {
                   <span className="block text-sm text-muted">
                     {t('images.topicCount', { count: g.topicCount })} ·{' '}
                     {t('images.imageCount', { count: g.imageCount })}
+                    {g.grade === 6 && animCount > 0 && (
+                      <> · {t('animations.lessonCount', { count: animCount })}</>
+                    )}
                   </span>
                 </span>
               </Link>
