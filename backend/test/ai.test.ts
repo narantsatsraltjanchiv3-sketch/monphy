@@ -3,7 +3,7 @@ import { DynamoDBDocumentClient, GetCommand, PutCommand, UpdateCommand } from '@
 import { mockClient } from 'aws-sdk-client-mock'
 import { AiError, resetKeyCache, streamGemini, type GenerateRequest, type TokenUsage } from '../src/ai/gemini'
 import { dayKey, monthKey, nextDayReset, nextMonthReset, PLANS } from '../src/ai/plans'
-import { costMicros } from '../src/ai/pricing'
+import { costMicros, microsToMongo } from '../src/ai/pricing'
 import { parseAiRequest } from '../src/ai/request'
 import { buildGeminiRequest, handleAi, type Deps, type Sink } from '../src/ai/service'
 import { getPlan, reserve } from '../src/ai/usage'
@@ -19,9 +19,11 @@ beforeEach(() => {
 // ---------------- plans ----------------
 describe('plans and time', () => {
   test('limits keep the worst case under the price', () => {
-    expect(PLANS.free).toMatchObject({ questionsPerDay: 10, animationsPerMonth: 0, priceUsd: 0 })
-    expect(PLANS.pro).toMatchObject({ questionsPerDay: 30, animationsPerMonth: 30, priceUsd: 5 })
-    expect(PLANS.max).toMatchObject({ questionsPerDay: 80, animationsPerMonth: 100, priceUsd: 15 })
+    expect(PLANS.free).toMatchObject({ questionsPerDay: 10, animationsPerMonth: 0, priceMnt: 0 })
+    expect(PLANS.pro).toMatchObject({ questionsPerDay: 30, animationsPerMonth: 30, priceMnt: 15_000 })
+    expect(PLANS.max).toMatchObject({ questionsPerDay: 80, animationsPerMonth: 100, priceMnt: 30_000 })
+    // the AI budget is below the price; the rest is MonPhy's margin
+    for (const p of [PLANS.pro, PLANS.max]) expect(p.budgetMnt!).toBeLessThan(p.priceMnt)
   })
 
   test('days and months follow Ulaanbaatar time (UTC+8)', () => {
@@ -210,7 +212,7 @@ describe('usage', () => {
 })
 
 // ---------------- money limit ----------------
-describe('monthly money limit (Pro $4.50, Max $14)', () => {
+describe('monthly AI budget in tugrik (Pro 10 000₮, Max 20 000₮)', () => {
   test('cost of an answer from token counts (thinking billed as output)', () => {
     // 4 000 in + 800 out on 2.5 Flash: 4000 × 0.30 + 800 × 2.50 = 3 200 micro-USD = $0.0032
     expect(costMicros('gemini-2.5-flash', { prompt: 4000, output: 800, thoughts: 0 })).toBe(3200)
@@ -219,23 +221,29 @@ describe('monthly money limit (Pro $4.50, Max $14)', () => {
     expect(costMicros('gemini-9-mystery', { prompt: 1000, output: 0, thoughts: 0 })).toBe(1500)
   })
 
-  test('plans carry the limits', () => {
-    expect([PLANS.free.costCapUsd, PLANS.pro.costCapUsd, PLANS.max.costCapUsd]).toEqual([null, 4.5, 14])
+  test('plans carry the budgets', () => {
+    expect([PLANS.free.budgetMnt, PLANS.pro.budgetMnt, PLANS.max.budgetMnt]).toEqual([null, 10_000, 20_000])
   })
 
-  test('Pro under $4.50 is answered; at $4.50 it stops with "budget"', async () => {
-    ddb.on(GetCommand).resolves({ Item: { n: 4_499_999 } })
+  test('dollar cost → мөнгө (1/100 ₮) with the one exchange-rate setting, rounded up', () => {
+    expect(microsToMongo(1_000_000, 3450)).toBe(345_000) // $1 = 3 450₮
+    expect(microsToMongo(3200, 3450)).toBe(1104) // $0.0032 = 11.04₮
+    expect(microsToMongo(1, 3450)).toBe(1) // never rounds a cost down to 0
+  })
+
+  test('Pro under 10 000₮ is answered; at 10 000₮ it stops with "budget"', async () => {
+    ddb.on(GetCommand).resolves({ Item: { n: 999_999 } })
     ddb.on(UpdateCommand).resolves({ Attributes: { n: 1 } })
     expect(await reserve('u1', PLANS.pro, 'question', new Date('2026-12-05T03:00:00Z'))).toMatchObject({ ok: true })
-    expect(ddb.commandCalls(GetCommand)[0].args[0].input.Key).toEqual({ userId: 'u1', sk: 'c#2026-12' })
+    expect(ddb.commandCalls(GetCommand)[0].args[0].input.Key).toEqual({ userId: 'u1', sk: 'm#2026-12' })
     ddb.reset()
-    ddb.on(GetCommand).resolves({ Item: { n: 4_500_000 } })
+    ddb.on(GetCommand).resolves({ Item: { n: 1_000_000 } }) // 10 000₮ in мөнгө
     expect(await reserve('u1', PLANS.pro, 'question')).toEqual({ ok: false, reason: 'budget' })
     expect(ddb.commandCalls(UpdateCommand)).toHaveLength(0) // nothing counted
   })
 
-  test('Max stops at $14; free has no money limit (no cost read)', async () => {
-    ddb.on(GetCommand).resolves({ Item: { n: 14_000_000 } })
+  test('Max stops at 20 000₮; free has no money budget (no cost read)', async () => {
+    ddb.on(GetCommand).resolves({ Item: { n: 2_000_000 } })
     expect(await reserve('u1', PLANS.max, 'animation')).toEqual({ ok: false, reason: 'budget' })
     ddb.reset()
     ddb.on(UpdateCommand).resolves({ Attributes: { n: 1 } })
@@ -368,8 +376,9 @@ describe('handleAi', () => {
   test('after the answer, its real cost is added to the student\'s month', async () => {
     const { s: sk } = sink()
     await handleAi({ authorization: auth, body }, sk, deps(answer)) // 10 in + 5 out on the free model
-    const add = ddb.commandCalls(UpdateCommand).find((c) => String(c.args[0].input.Key?.sk).startsWith('c#'))
-    expect(add?.args[0].input).toMatchObject({ Key: { userId: '1234567', sk: 'c#2026-12' }, ExpressionAttributeValues: { ':c': Math.ceil(10 * 0.3 + 5 * 2.5) } })
+    const add = ddb.commandCalls(UpdateCommand).find((c) => String(c.args[0].input.Key?.sk).startsWith('m#'))
+    // 10 × 0.30 + 5 × 2.50 = 16 micro-USD → ₮ at the default 3 450₮/$, in мөнгө, rounded up
+    expect(add?.args[0].input).toMatchObject({ Key: { userId: '1234567', sk: 'm#2026-12' }, ExpressionAttributeValues: { ':c': microsToMongo(16, 3450) } })
   })
 
   test('limit reached → 429 with usage, Gemini not called', async () => {

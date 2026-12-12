@@ -59,6 +59,14 @@ export const env = {
     const n = Number(read('AI_GLOBAL_FREE_DAILY_LIMIT', '20'))
     return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 20
   },
+  /**
+   * Exchange rate, tugrik per US dollar. The ONE place to change it: Gemini prices are in dollars, plan
+   * budgets in tugrik (ai/plans.ts). Override without code: MNT_PER_USD in wrangler.jsonc "vars".
+   */
+  get mntPerUsd() {
+    const n = Number(read('MNT_PER_USD', '3450'))
+    return Number.isFinite(n) && n > 0 ? n : 3450
+  },
   /** Websites allowed to call the AI function URL (comma separated). */
   get allowedOrigins() {
     return read('ALLOWED_ORIGINS', 'http://localhost:5173,http://localhost:8080')

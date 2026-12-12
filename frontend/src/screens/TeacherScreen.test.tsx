@@ -206,7 +206,7 @@ test.each([
 test('offline: shows a notice and disables sending', async () => {
   const spy = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false)
   renderApp('/teacher')
-  expect(await screen.findByText(/Интернэт холболт алга/)).toBeInTheDocument()
+  expect(await screen.findByText(/AI багшид интернэт хэрэгтэй/)).toBeInTheDocument()
   fireEvent.change(await input(), { target: { value: 'Q' } })
   expect(screen.getByRole('button', { name: 'Илгээх' })).toBeDisabled()
   spy.mockRestore()

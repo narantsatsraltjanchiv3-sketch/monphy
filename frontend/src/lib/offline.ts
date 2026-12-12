@@ -1,8 +1,7 @@
 /**
- * Offline mode: saves the poster images in the browser's Cache Storage.
- * The service worker (vite.config.ts → runtimeCaching) reads the same cache, so saved
- * images open without internet. Formulas, the dictionary and the tools are part of the
- * app itself and work offline once the app has loaded one time.
+ * Offline mode. The installed app already saves (precaches) the poster images, formulas, dictionary and
+ * tools (vite.config.ts → workbox). This file is the backup for images served from another address:
+ * it saves them in the browser's Cache Storage, which the service worker (runtimeCaching) reads.
  */
 export const IMAGE_CACHE = 'monphy-images'
 
@@ -23,11 +22,14 @@ async function fetchForCache(url: string): Promise<Response> {
   }
 }
 
+/** Saved by us OR precached at install (workbox keys may carry a ?__WB_REVISION__ query, hence ignoreSearch). */
+const isSaved = (url: string) =>
+  caches.match(new URL(url, location.href).href, { ignoreVary: true, ignoreSearch: true })
+
 /** How many of these images are already saved. */
 export async function countSaved(urls: string[]): Promise<number> {
   if (!offlineSupported()) return 0
-  const cache = await caches.open(IMAGE_CACHE)
-  const hits = await Promise.all(urls.map((u) => cache.match(u, { ignoreVary: true })))
+  const hits = await Promise.all(urls.map(isSaved))
   return hits.filter(Boolean).length
 }
 
@@ -46,7 +48,7 @@ export async function saveForOffline(
   const worker = async () => {
     for (let url = queue.shift(); url; url = queue.shift()) {
       try {
-        if (!(await cache.match(url, { ignoreVary: true }))) {
+        if (!(await isSaved(url))) {
           await cache.put(url, await fetchForCache(url))
         }
       } catch {

@@ -118,7 +118,9 @@ export function PlansScreen() {
                 )}
               </div>
               <p className="mt-1 text-2xl font-bold">
-                {p.priceUsd === 0 ? t('plans.freePrice') : t('plans.price', { usd: p.priceUsd })}
+                {p.priceMnt === 0
+                  ? t('plans.freePrice')
+                  : t('plans.price', { price: p.priceMnt.toLocaleString('en-US') })}
               </p>
               <ul className="mt-3 flex flex-col gap-1 text-sm">
                 <li>✓ {t('plans.questionsPerDay', { n: p.questionsPerDay })}</li>

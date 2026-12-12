@@ -22,3 +22,11 @@ export function costMicros(model: string, usage: { prompt: number; output: numbe
 }
 
 export const usdToMicros = (usd: number) => Math.round(usd * 1_000_000)
+
+/**
+ * Budgets are counted in мөнгө (1 ₮ = 100 мөнгө), whole numbers, so tiny answer costs add up exactly.
+ * `mntPerUsd` is the one exchange-rate setting (env.mntPerUsd). Rounded up: never under-counted.
+ */
+export const MONGO_PER_MNT = 100
+export const mntToMongo = (mnt: number) => Math.round(mnt * MONGO_PER_MNT)
+export const microsToMongo = (micros: number, mntPerUsd: number) => Math.ceil((micros * mntPerUsd * MONGO_PER_MNT) / 1_000_000)

@@ -22,8 +22,8 @@ Students in grades 6–12 and first-year college, on phones first.
 
 **Who pays for the AI?**
 MonPhy pays Google for MonPhy AI. Free students get 10 questions a day on a cheap model (about $0.003 a
-question). Pro ($5) and Max ($15) are monthly plans with more questions and animations. The limits keep
-even the heaviest user cheaper than their plan, and a daily cap protects the free budget. Students can
+question). Pro (15 000₮) and Max (30 000₮) are monthly plans with more questions and animations. Each has a
+monthly AI budget (10 000₮ and 20 000₮ of Gemini cost), so even the heaviest user costs less than their plan, and a daily cap protects the free budget. Students can
 also use their own Gemini key without limits. → [ADR 0016](decisions/0016-monphy-ai-plans.md)
 
 **Why did you change from "each student brings a key"?**
@@ -84,10 +84,11 @@ installs as a PWA. A native wrapper (Capacitor) is planned. → [ADR 0004](decis
 
 → [ADR 0008](decisions/0008-serverless-aws.md)
 
-**Why is it not deployed yet?**
-Deploying needs the owner's AWS account, set up with MFA and a budget alert. The backend is complete and
-tested locally against DynamoDB Local, so deploying is a single command once the account is ready.
-→ [aws-setup.md](aws-setup.md)
+**Why Cloudflare and not AWS in the end?**
+The only AWS account available belongs to the school, and the school's AWS rules block the services MonPhy
+needs; nobody inside that account can override them. So MonPhy runs as one Cloudflare Worker with a D1
+database. The business logic is shared, so the AWS version still works and is still tested.
+→ [ADR 0018](decisions/0018-cloudflare-hosting.md), [cloudflare-setup.md](cloudflare-setup.md)
 
 **What happens if the server is down or the internet is slow?**
 The app keeps working. All content is built into the app, so it falls back to that data. The app and
@@ -105,7 +106,7 @@ on the device; an own key stays encrypted on the device. → [architecture.md §
 ## Quality
 
 **How do you know it works?**
-- 762 frontend tests and 69 backend tests.
+- 774 frontend tests and 93 backend tests (the backend tests cover both the AWS and the Cloudflare version).
 - The plan limits were tested on a real (local) DynamoDB, including 11 requests at the same moment.
 - 21 Postman API requests with about 80 checks (status, schema, under 1 second, refused without sign-in),
   run with Newman locally and on every push in GitHub Actions. → [postman.md](postman.md)
@@ -126,11 +127,11 @@ Teacher review is the next step. → [formula-review.md](formula-review.md)
 ## Limits and future work
 
 **What are the main limitations?**
-- The AI needs internet and the AWS backend (or the student's own key).
+- The AI needs internet and the MonPhy server (or the student's own key).
 - Payments (QPay) are not connected yet; plans are given by hand.
 - AI costs are estimates until the first month of real use.
 - Grades 10–12 still use placeholder posters.
-- The backend is not deployed yet.
+- The free Cloudflare plan has a small CPU limit per request; Workers Paid ($5 a month) if MonPhy AI needs more.
 - The content needs a teacher's review.
 
 **What comes next?**
@@ -142,7 +143,7 @@ Teacher review is the next step. → [formula-review.md](formula-review.md)
 → [progress.md §5](progress.md#5-what-is-left)
 
 **How could it make money without ads?**
-The main way is the MonPhy AI plans: Pro $5 and Max $15 a month. Other options:
+The main way is the MonPhy AI plans: Pro 15 000₮ and Max 30 000₮ a month. Other options:
 - school licences;
 - exam-prep packs;
 - printable posters;

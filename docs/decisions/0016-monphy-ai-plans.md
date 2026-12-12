@@ -1,7 +1,7 @@
 # 0016. MonPhy AI: our own paid Gemini key, a free daily limit and monthly plans
 
 - **Status:** Accepted. Replaces the "every student needs a key" part of [0001](0001-student-brings-own-gemini-key.md) and [0002](0002-key-stays-on-device.md). A student's **own** key still works exactly as described there, as an option.
-- **Date:** 2026-12-05
+- **Date:** 2026-12-05. **Updated 2026-12-13:** prices and budgets in tugrik (see below).
 
 ## Context
 Creating a Gemini API key in Google AI Studio is too hard for many teenagers, and Google's API terms may
@@ -12,15 +12,19 @@ require the key owner to be 18 or older (the main risk in 0001). Students want t
    instructions and calls Gemini with **MonPhy's own paid key**, then streams the answer back.
 2. **Plans** (prices per month, counted on the server):
 
-   | Plan | Price | Questions (chat + diagrams) | Newest Flash share | Animations | Money limit (AI cost to MonPhy) |
+   | Plan | Price a month | Questions (chat + diagrams) | Newest Flash share | Animations | AI budget a month (Gemini cost to MonPhy) |
    |---|---|---|---|---|---|
-   | Free | $0 | 10 a day | none (standard model) | none | none needed |
-   | Pro | $5 | 30 a day | first 150 questions a month | 30 a month | **$4.50 a month** |
-   | Max | $15 | 80 a day | first 500 questions a month | 100 a month | **$14 a month** |
+   | Free | 0₮ | 10 a day | none (standard model) | none | none needed |
+   | Pro | 15 000₮ | 30 a day | first 150 questions a month | 30 a month | **10 000₮** |
+   | Max | 30 000₮ | 80 a day | first 500 questions a month | 100 a month | **20 000₮** |
 
-   The money limit (owner's choice, 2026-12-05) adds up the **real** cost of every answer from Google's
-   token counts (`backend/src/ai/pricing.ts`). When it is reached, the student sees "You've reached this
-   month's AI limit. It resets on the 1st of next month." The Plans screen shows "AI use this month: N%".
+   The AI budget (owner's choice, 2026-12-13; before that Pro $5 / $4.50 and Max $15 / $14) adds up the
+   **real** cost of every answer from Google's token counts (`backend/src/ai/pricing.ts`), converted from
+   dollars to tugrik with ONE exchange-rate setting (`MNT_PER_USD`, default 3 450₮ per $, in
+   `backend/src/lib/env.ts`). It is kept in D1 per student and month, in мөнгө (1/100 ₮). The rest of the
+   price is MonPhy's margin. When the budget is reached Gemini is **not** called, and the student sees
+   "Your AI Bagsh limit for this month is used up. It resets next month." Budgets reset on the 1st of each
+   month (Ulaanbaatar time). The Plans screen shows "AI use this month: N%".
 
 3. **Own key stays as an option** (Settings → "Which AI answers"). Then nothing goes through MonPhy and
    MonPhy sets no limits, as in 0001/0002.
@@ -52,9 +56,11 @@ require the key owner to be 18 or older (the main risk in 0001). Students want t
 | Pro | $5 | ≈ $6.00 (150 × $0.015 + 750 × $0.003 + 30 × $0.05) | ≈ $1.50 |
 | Max | $15 | ≈ $18.20 (500 × $0.015 + 1 900 × $0.003 + 100 × $0.05) | ≈ $4.60 |
 
-With the money limit, a Pro student can never cost more than about **$4.50** and a Max student about
-**$14** a month (the last answer can go over by a few cents, because its cost is known only when it ends),
-so every plan keeps a margin. A typical student costs well under the price and never sees the limit. Without the monthly share, the newest Flash for every Pro/Max question would
+With the AI budget, a Pro student can never cost more than about **10 000₮** (≈ $2.90) and a Max student
+about **20 000₮** (≈ $5.80) a month (the last answer can go over by a few tugrik, because its cost is known
+only when it ends), so every plan keeps at least a third of its price as margin. The worst cases above
+(≈ 20 700₮ and ≈ 62 800₮) are therefore cut off by the budget; the typical student (≈ 5 200₮ / 15 900₮)
+stays under it. A typical student costs well under the price and never sees the limit. Without the monthly share, the newest Flash for every Pro/Max question would
 cost up to $15 (Pro) and $41 (Max). If the logs show many heavy users, lower the share or the daily
 limits (one number each in `backend/src/ai/plans.ts`).
 

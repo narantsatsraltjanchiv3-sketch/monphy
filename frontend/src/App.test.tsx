@@ -33,7 +33,10 @@ test('welcome is in Mongolian by default and switches to English', () => {
 test('home has the two section cards and a disabled AI Teacher button', async () => {
   signInStored()
   renderApp('/home')
-  expect(screen.getByRole('link', { name: /Зураг ба animation/ })).toHaveAttribute('href', '/images')
+  expect(screen.getByRole('link', { name: /Зураг ба animation/ })).toHaveAttribute(
+    'href',
+    '/images',
+  )
   expect(screen.getByRole('link', { name: /Физикийн томьёо/ })).toHaveAttribute('href', '/formulas')
   expect(screen.getByRole('button', { name: 'AI багш' })).toBeDisabled()
   expect(await screen.findByRole('link', { name: 'Эхлээд Gemini-ээ холбоно уу' })).toHaveAttribute(

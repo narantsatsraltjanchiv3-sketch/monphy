@@ -5,7 +5,7 @@
  *   { userId, sk: 'q#2026-12-05',  n, expiresAt }       questions asked that day (UB time)
  *   { userId, sk: 'a#2026-12',     n, expiresAt }       animations made that month
  *   { userId, sk: 'b#2026-12',     n, expiresAt }       Pro/Max questions answered by the best model that month
- *   { userId, sk: 'c#2026-12',     n, expiresAt }       what this student's answers cost MonPhy that month (micro-USD)
+ *   { userId, sk: 'm#2026-12',     n, expiresAt }       what this student's answers cost MonPhy that month (мөнгө, 1/100 ₮)
  *   { userId: '#global', sk: 'free#2026-12-05', n }     all free questions that day (budget guard)
  *
  * Counting is atomic: "add 1 only if still under the limit", so two requests at the same moment
@@ -14,7 +14,7 @@
  */
 import { env } from '../lib/env'
 import { usageStore } from '../store/usageStore'
-import { usdToMicros } from './pricing'
+import { mntToMongo } from './pricing'
 import { dayKey, isPlanId, monthKey, nextDayReset, nextMonthReset, PLANS, type Plan, type PlanId } from './plans'
 
 export type Meter = 'question' | 'animation'
@@ -25,7 +25,7 @@ export type UsageSummary = {
   animations: { used: number; limit: number; resetsAt: string }
   /** Pro/Max: questions this month on the best model (after that: standard model). */
   best: { used: number; limit: number; resetsAt: string }
-  /** Pro/Max money limit this month, in micro-USD (null = no money limit). */
+  /** Pro/Max AI budget this month, in мөнгө (1/100 ₮); null = no money budget. */
   budget: { used: number; limit: number; resetsAt: string } | null
 }
 
@@ -69,14 +69,14 @@ export type ReserveResult =
  * Take one question/animation from the student's allowance.
  * - plan_required: this plan has no animations
  * - limit:         used up for today (questions) or this month (animations)
- * - budget:        this month's money limit (Pro $4.50, Max $14) is used up
+ * - budget:        this month's AI budget (Pro 10 000₮, Max 20 000₮) is used up: Gemini is not called
  * - free_cap:      all free questions for today across MonPhy are used (protects the budget /
  *                  the free Gemini key's daily quota). Paid plans are not affected.
  */
 export async function reserve(userId: string, plan: Plan, meter: Meter, now = new Date(), opts: { wantBest?: boolean } = {}): Promise<ReserveResult> {
   const limit = limitOf(plan, meter)
   if (limit <= 0) return { ok: false, reason: 'plan_required' }
-  if (plan.costCapUsd !== null && (await spentMicros(userId, now)) >= usdToMicros(plan.costCapUsd))
+  if (plan.budgetMnt !== null && (await spentMongo(userId, now)) >= mntToMongo(plan.budgetMnt))
     return { ok: false, reason: 'budget' }
 
   const sk = meterKey(meter, now)
@@ -125,18 +125,18 @@ export async function reserve(userId: string, plan: Plan, meter: Meter, now = ne
   }
 }
 
-const costKey = (now: Date) => `c#${monthKey(now)}`
+const costKey = (now: Date) => `m#${monthKey(now)}`
 
-/** What this student's answers cost MonPhy this month (micro-USD). */
-export async function spentMicros(userId: string, now = new Date()): Promise<number> {
+/** What this student's answers cost MonPhy this month (мөнгө, 1/100 ₮). */
+export async function spentMongo(userId: string, now = new Date()): Promise<number> {
   const item = await usageStore().get(userId, costKey(now))
   return Number(item?.n ?? 0)
 }
 
-/** Add the real cost of one answer (after it finished). Never fails the request. */
-export async function addCost(userId: string, micros: number, now = new Date()) {
-  if (!(micros > 0)) return
-  await usageStore().add(userId, costKey(now), micros, expiry('animation', now))
+/** Add the real cost of one answer in мөнгө (after it finished). Never fails the request. */
+export async function addCost(userId: string, mongo: number, now = new Date()) {
+  if (!(mongo > 0)) return
+  await usageStore().add(userId, costKey(now), mongo, expiry('animation', now))
 }
 
 /** Plan, what is used and when it resets: shown in the app. */
@@ -154,6 +154,6 @@ export async function getUsage(userId: string, now = new Date()): Promise<UsageS
     questions: { used: Number(q?.n ?? 0), limit: plan.questionsPerDay, resetsAt: nextDayReset(now) },
     animations: { used: Number(a?.n ?? 0), limit: plan.animationsPerMonth, resetsAt: nextMonthReset(now) },
     best: { used: Number(b?.n ?? 0), limit: plan.bestPerMonth, resetsAt: nextMonthReset(now) },
-    budget: plan.costCapUsd === null ? null : { used: Number(c?.n ?? 0), limit: usdToMicros(plan.costCapUsd), resetsAt: nextMonthReset(now) },
+    budget: plan.budgetMnt === null ? null : { used: Number(c?.n ?? 0), limit: mntToMongo(plan.budgetMnt), resetsAt: nextMonthReset(now) },
   }
 }

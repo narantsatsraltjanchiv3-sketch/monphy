@@ -13,21 +13,22 @@ export type Usage = {
   animations: { used: number; limit: number; resetsAt: string }
   /** Pro/Max: questions this month on the newest model (then the standard model). */
   best?: { used: number; limit: number; resetsAt: string }
-  /** Pro/Max monthly AI money limit (micro-USD); null/absent = none. */
+  /** Pro/Max monthly AI budget (мөнгө, 1/100 ₮); null/absent = none. Shown only as a percentage. */
   budget?: { used: number; limit: number; resetsAt: string } | null
 }
 
 /** Same numbers as backend/src/ai/plans.ts (shown on the Plans screen). */
 export const PLANS: {
   id: PlanId
-  priceUsd: number
+  /** Monthly price in tugrik. */
+  priceMnt: number
   questionsPerDay: number
   animationsPerMonth: number
   bestPerMonth: number
 }[] = [
-  { id: 'free', priceUsd: 0, questionsPerDay: 10, animationsPerMonth: 0, bestPerMonth: 0 },
-  { id: 'pro', priceUsd: 5, questionsPerDay: 30, animationsPerMonth: 30, bestPerMonth: 150 },
-  { id: 'max', priceUsd: 15, questionsPerDay: 80, animationsPerMonth: 100, bestPerMonth: 500 },
+  { id: 'free', priceMnt: 0, questionsPerDay: 10, animationsPerMonth: 0, bestPerMonth: 0 },
+  { id: 'pro', priceMnt: 15_000, questionsPerDay: 30, animationsPerMonth: 30, bestPerMonth: 150 },
+  { id: 'max', priceMnt: 30_000, questionsPerDay: 80, animationsPerMonth: 100, bestPerMonth: 500 },
 ]
 
 const isMeter = (x: unknown): x is Usage['questions'] =>

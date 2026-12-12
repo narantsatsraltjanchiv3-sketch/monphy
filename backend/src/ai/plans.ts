@@ -7,17 +7,19 @@
  * - Pro / Max: questions use the BEST model (newest Flash, better Mongolian) up to `bestPerMonth`,
  *   then the standard model, so one heavy user can't cost much more than the plan price.
  * - Animations (Pro / Max only) always use the best model and count per MONTH.
- * - Money limit: Pro and Max stop for the month when their answers have cost MonPhy
- *   `costCapUsd` (real cost from Google's token counts). Free has no money limit (10 cheap questions a day).
+ * - Monthly AI budget: Pro and Max stop for the month when their answers have cost MonPhy `budgetMnt`
+ *   tugrik (real Gemini cost from Google's token counts, converted with env.mntPerUsd). The rest of the price
+ *   is MonPhy's margin. Free has no money budget (it is kept small by 10 cheap questions a day).
+ *   Budgets reset on the 1st of each month (Ulaanbaatar time).
  * - Students who connect their own Gemini key are not counted at all (that path never reaches us).
  */
 export type PlanId = 'free' | 'pro' | 'max'
-export type Plan = { id: PlanId; priceUsd: number; questionsPerDay: number; animationsPerMonth: number; bestPerMonth: number; costCapUsd: number | null }
+export type Plan = { id: PlanId; priceMnt: number; questionsPerDay: number; animationsPerMonth: number; bestPerMonth: number; budgetMnt: number | null }
 
 export const PLANS: Record<PlanId, Plan> = {
-  free: { id: 'free', priceUsd: 0, questionsPerDay: 10, animationsPerMonth: 0, bestPerMonth: 0, costCapUsd: null },
-  pro: { id: 'pro', priceUsd: 5, questionsPerDay: 30, animationsPerMonth: 30, bestPerMonth: 150, costCapUsd: 4.5 },
-  max: { id: 'max', priceUsd: 15, questionsPerDay: 80, animationsPerMonth: 100, bestPerMonth: 500, costCapUsd: 14 },
+  free: { id: 'free', priceMnt: 0, questionsPerDay: 10, animationsPerMonth: 0, bestPerMonth: 0, budgetMnt: null },
+  pro: { id: 'pro', priceMnt: 15_000, questionsPerDay: 30, animationsPerMonth: 30, bestPerMonth: 150, budgetMnt: 10_000 },
+  max: { id: 'max', priceMnt: 30_000, questionsPerDay: 80, animationsPerMonth: 100, bestPerMonth: 500, budgetMnt: 20_000 },
 }
 
 export const isPlanId = (x: unknown): x is PlanId => x === 'free' || x === 'pro' || x === 'max'

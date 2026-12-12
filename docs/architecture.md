@@ -1,5 +1,10 @@
 # MonPhy: architecture
 
+> **Hosting now:** MonPhy runs on **Cloudflare**: one Worker serves the app, the API (`/api/...`) and MonPhy AI,
+> and D1 (SQLite) replaces DynamoDB ([decision 0018](decisions/0018-cloudflare-hosting.md),
+> [cloudflare-setup.md](cloudflare-setup.md)). The diagram below shows the AWS design, which is kept and still works;
+> the app, the security rules and the data split are the same on both.
+
 ## 1. The big picture
 
 ```mermaid

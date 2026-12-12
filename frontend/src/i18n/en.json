@@ -123,7 +123,7 @@
       "busy": "MonPhy AI is busy right now. Please wait a minute and try again.",
       "signin": "Please sign in again.",
       "free-cap": "Today’s free MonPhy AI questions are used up for everyone. Come back tomorrow. Pro and Max plans don’t have this limit.",
-      "budget": "You’ve reached this month’s AI limit. It resets on the 1st of next month."
+      "budget": "Your AI Bagsh limit for this month is used up. It resets next month."
     },
     "savedButBusy": "Your key is valid and saved, but the test answer didn't come through:"
   },
@@ -240,7 +240,7 @@
     "thinking": "Thinking…",
     "retry": "Try again",
     "empty": "Gemini didn't send an answer. Please try again.",
-    "offline": "You're offline. Send again when you're connected.",
+    "offline": "AI Bagsh needs internet. Connect and send again.",
     "disclaimer": "AI can make mistakes. Check with your textbook.",
     "deleteHistory": "Delete history",
     "confirmDelete": "Delete the whole conversation?",
@@ -376,7 +376,7 @@
   },
   "offline": {
     "title": "Offline mode",
-    "about": "Formulas, tools and the dictionary already work without internet. Save the images too so you can study anywhere.",
+    "about": "The installed app keeps formulas, the calculator, the dictionary and the poster images on this device, so they work without internet. If some images are not saved yet, save them here.",
     "status": "{{saved}} of {{total}} images saved on this device",
     "progress": "Saving {{done}} of {{total}}…",
     "used": "{{mb}} MB used",
@@ -389,7 +389,7 @@
     "removed": "Saved images removed.",
     "needInternet": "Connect to the internet to save images.",
     "unsupported": "This browser cannot save images for offline use.",
-    "banner": "You are offline. Formulas, tools, the dictionary and saved images still work. The AI Teacher needs internet."
+    "banner": "You are offline. Formulas, tools, the dictionary and saved images still work. AI Bagsh needs internet."
   },
   "units": {
     "title": "Units (SI)",
@@ -448,7 +448,7 @@
     "outToday": "Today’s questions are used up. They reset at midnight.",
     "animationsLeft": "{{left}} of {{limit}} animations left this month.",
     "animationsPro": "Animations come with the Pro and Max plans.",
-    "outMonth": "You’ve reached this month’s AI limit. It resets on the 1st of next month."
+    "outMonth": "Your AI Bagsh limit for this month is used up. It resets next month."
   },
   "plans": {
     "link": "Plans",
@@ -465,8 +465,8 @@
     "usedMonth": "This month: {{left}} of {{limit}} animations left",
     "resets": "Questions reset every day at midnight, animations on the 1st of each month (Ulaanbaatar time).",
     "yours": "Yours",
-    "freePrice": "$0",
-    "price": "${{usd}} / month",
+    "freePrice": "0₮",
+    "price": "{{price}}₮ / month",
     "questionsPerDay": "{{n}} questions a day",
     "animationsPerMonth": "{{n}} animations a month",
     "noAnimations": "No animations",

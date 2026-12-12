@@ -4,7 +4,7 @@ MonPhy is a bilingual (Mongolian and English) physics learning app for Mongolian
 
 - **Section A:** physics images, sorted by grade (6–12)
 - **Section B:** physics formulas, sorted by topic (rendered with KaTeX)
-- **AI Teacher:** students sign in with Google and can ask right away with **MonPhy AI**: our server calls Gemini with MonPhy's own key (a Cloudflare Worker secret). Free: 10 questions a day; Pro $5 and Max $15 a month (see `docs/decisions/0016-monphy-ai-plans.md`). Students can instead connect their **own** Gemini key: it stays encrypted in their browser, goes straight to Google, and our server never sees it.
+- **AI Teacher:** students sign in with Google and can ask right away with **MonPhy AI**: our server calls Gemini with MonPhy's own key (a Cloudflare Worker secret). Free: 10 questions a day; Pro 15,000₮ and Max 30,000₮ a month, each with a monthly AI budget (see `docs/decisions/0016-monphy-ai-plans.md`). Students can instead connect their **own** Gemini key: it stays encrypted in their browser, goes straight to Google, and our server never sees it.
 
 ## Project documents
 | Document | What it is |

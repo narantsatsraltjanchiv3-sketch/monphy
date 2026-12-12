@@ -12,11 +12,14 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg'],
       workbox: {
-        // App shell, fonts (Inter, KaTeX) and the built-in formulas/dictionary are saved on install,
-        // so the app opens offline. Poster images are saved when viewed or via Settings → Offline mode.
-        globPatterns: ['**/*.{js,css,html,svg,woff2}'],
-        globIgnores: ['images/**'],
+        // Saved on install, so they work fully offline: the app shell, fonts (Inter, KaTeX), the formulas
+        // (mn + en), dictionary and calculator (all in the JS), and every poster image (public/images, ≈4.4 MB).
+        // A new deploy changes the precache list; the service worker (autoUpdate) refreshes it the next
+        // time the device is online. Animation videos (≈2.3 GB, on R2) are NOT precached for now.
+        globPatterns: ['**/*.{js,css,html,svg,woff2,webp,png,jpg}'],
+        globIgnores: ['animations/**'],
         navigateFallbackDenylist: [/^\/api\//],
+        // Images from another server (VITE_API_BASE_URL / IMAGES_BASE_URL) are kept after the first view.
         runtimeCaching: [
           {
             urlPattern: ({ request, url }) =>

@@ -15,7 +15,7 @@ import { env } from '../lib/env'
 import { AiError, streamGemini, type GenerateRequest, type StreamFn } from './gemini'
 import { animationPrompt, buildSystemInstruction, diagramPrompt, VISUAL_SYSTEM } from './prompts'
 import { parseAiRequest, type AiRequest } from './request'
-import { costMicros } from './pricing'
+import { costMicros, microsToMongo } from './pricing'
 import { routeChat, type Route } from './router/router'
 import { addCost, getPlan, getUsage, reserve, type Meter } from './usage'
 
@@ -171,9 +171,10 @@ export async function handleAi(input: { authorization?: string; body?: string; s
             begin()
             if (!sentText) await refund() // empty answer: don't charge the student
             const cost = costMicros(gen.model, step.value)
-            await addCost(user.sub, cost, now)
+            const costMongo = microsToMongo(cost, env.mntPerUsd)
+            await addCost(user.sub, costMongo, now)
             event({ done: true, usage: await getUsage(user.sub, deps.now()) })
-            log({ kind: req.kind, model: gen.model, plan: planId, fallback: i > 0, pHard: route ? Math.round(route.p * 100) / 100 : undefined, ms: Date.now() - started, costUsd: cost / 1e6, ...step.value })
+            log({ kind: req.kind, model: gen.model, plan: planId, fallback: i > 0, pHard: route ? Math.round(route.p * 100) / 100 : undefined, ms: Date.now() - started, costUsd: cost / 1e6, costMnt: costMongo / 100, ...step.value })
             break
           }
           begin()

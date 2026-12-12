@@ -9,6 +9,7 @@ import { seedSql } from '../src/cf/seedSql'
 import { d1UsageStore, deleteExpiredUsage, type D1Like, type D1Stmt } from '../src/store/d1'
 import { dynamoUsageStore } from '../src/store/dynamo'
 import { setUsageStore } from '../src/store/usageStore'
+import { monthKey } from '../src/ai/plans'
 
 function fakeD1(): D1Like & { sqlite: DatabaseSync } {
   const sqlite = new DatabaseSync(':memory:')
@@ -185,6 +186,21 @@ describe('MonPhy AI on the Worker', () => {
     await (await ask('a) Чулууг 20 м/с хурдтай 30° өнцгөөр шидэв. Хамгийн их өндөр, нислэгийн хугацаа, хол зай ба буух үеийн хурдыг ол. b) 45° үед хэд вэ?')).text()
     expect(geminiCalls[0]).toContain('gemini-3.5-flash-lite')
     expect(geminiCalls[1]).toContain('gemini-3.8-flash')
+  })
+
+  test('Pro with 10 000₮ used this month → 429 "budget", Gemini not called; next month it answers again', async () => {
+    await d1UsageStore(db).put(TEST_SUB, 'plan', { plan: 'pro', until: '2099-01-01T00:00:00.000Z' })
+    const month = monthKey(new Date())
+    await d1UsageStore(db).add(TEST_SUB, `m#${month}`, 1_000_000, 4_102_444_800) // 10 000₮ in мөнгө
+    const res = await ask('Хурд гэж юу вэ?')
+    expect(res.status).toBe(429)
+    const body = await res.json()
+    expect(body.error).toBe('budget')
+    expect(body.usage.budget).toMatchObject({ used: 1_000_000, limit: 1_000_000 })
+    expect(geminiCalls).toHaveLength(0)
+    // a new month starts from 0: last month's row doesn't count
+    db.sqlite.prepare('UPDATE ai_usage SET sk = ?1 WHERE sk = ?2').run('m#2000-01', `m#${month}`)
+    expect((await ask('Хурд гэж юу вэ?')).status).toBe(200)
   })
 
   test('no token → 401 before Gemini is called; bad body → 400', async () => {
