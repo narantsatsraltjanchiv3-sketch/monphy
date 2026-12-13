@@ -1,9 +1,11 @@
 /**
- * Section 1b: short physics animations (9:16 videos with Mongolian captions), grade 6 for now.
+ * Videos (9:16, Mongolian captions), from ONE manifest.json:
+ *   - `physics`: "Амьдрал дахь физик", 120 grade 6 Shorts → Ерөнхий боловсрол → 6-р анги
+ *   - `careers`: "Ирээдүйн инженер", 15 career videos (≈62 s) → their own page (/careers)
  *
- * The videos are NOT bundled with the app (≈2.3 GB). They live in a folder or bucket at
- * VITE_ANIMATIONS_URL (default `/animations`, i.e. frontend/public/animations in development),
- * next to the export's manifest.json. Paths in the manifest are relative to that folder.
+ * The MP4s are NOT bundled with the app (≈3.5 GB): each entry's `video_url` points to them (GitHub Release
+ * or R2). Posters, captions and the manifest are small and live in frontend/public/videos (served at
+ * /videos), or wherever VITE_ANIMATIONS_URL points. Relative paths are relative to that folder.
  *
  * The reader is deliberately tolerant about the manifest layout: any object that points to an
  * .mp4 file is one animation; its poster (.jpg/.png/.webp), captions (.vtt), titles and
@@ -30,7 +32,7 @@ export type AnimationLesson = {
 }
 
 export const animationsBaseUrl = () =>
-  (import.meta.env.VITE_ANIMATIONS_URL ?? '/animations').trim().replace(/\/+$/, '')
+  (import.meta.env.VITE_ANIMATIONS_URL || '/videos').trim().replace(/\/+$/, '')
 
 type Json = unknown
 type Obj = Record<string, Json>
@@ -86,7 +88,10 @@ const resolve = (base: string, p?: string) =>
 
 function toAnimation(o: Obj, base: string, lessonHint: string | undefined, n: number): Animation {
   const pairs = strings(o)
-  const video = findFile(pairs, /\.mp4(\?.*)?$/i)!
+  // A full link (video_url) wins over a bare file name (video_file), which may not be in the folder
+  const video =
+    [str(o.video_url), str(o.videoUrl), str(o.url)].find((u) => u && /\.mp4(\?.*)?$/i.test(u)) ??
+    findFile(pairs, /\.mp4(\?.*)?$/i)!
   const fileStem = video
     .split('/')
     .pop()!
@@ -126,6 +131,8 @@ export function parseAnimationManifest(
   const lessons = new Map<string, AnimationLesson>()
   const lessonTitles = new Map<string, Localized>()
   let count = 0
+  // A combined manifest ({ physics, careers }): only the physics series belongs to the grades
+  if (isObj(json) && isObj(json.physics)) json = json.physics
 
   const walk = (node: Json, lessonHint?: string) => {
     if (Array.isArray(node)) return node.forEach((x) => walk(x, lessonHint))
@@ -171,23 +178,49 @@ export function parseAnimationManifest(
     .sort((a, b) => byNumber(a.id, b.id))
 }
 
-let cache: Promise<AnimationLesson[]> | undefined
+/** The career videos ("Ирээдүйн инженер") in their order. Exported for tests. */
+export function parseCareerVideos(json: Json, base: string): Animation[] {
+  const careers = isObj(json) ? json.careers : undefined
+  const list = isObj(careers)
+    ? (Object.values(careers).find(Array.isArray) as Json[] | undefined)
+    : Array.isArray(careers)
+      ? careers
+      : undefined
+  return (list ?? [])
+    .filter((o): o is Obj => isObj(o) && isShort(o))
+    .map((o, i) => toAnimation(o, base, 'careers', i + 1))
+    .map((a) => ({ ...a, lessonId: 'careers' }))
+}
 
-/** Lessons for a grade; empty when the animations folder or its manifest isn't there. */
-export async function getAnimationLessons(grade: Grade): Promise<AnimationLesson[]> {
-  cache ??= (async () => {
+let manifest: Promise<{ json: Json; base: string } | null> | undefined
+
+/** manifest.json, read once; null when it isn't there. */
+function loadManifest() {
+  manifest ??= (async () => {
     try {
       const base = animationsBaseUrl()
       const res = await fetch(`${base}/manifest.json`, { headers: { Accept: 'application/json' } })
-      if (!res.ok || !/json/i.test(res.headers.get('content-type') ?? '')) return []
-      return parseAnimationManifest(await res.json(), base)
+      if (!res.ok || !/json/i.test(res.headers.get('content-type') ?? '')) return null
+      return { json: (await res.json()) as Json, base }
     } catch {
-      return []
+      return null
     }
   })()
-  return (await cache).filter((l) => l.grade === grade)
+  return manifest
+}
+
+/** Lessons for a grade; empty when the videos folder or its manifest isn't there. */
+export async function getAnimationLessons(grade: Grade): Promise<AnimationLesson[]> {
+  const m = await loadManifest()
+  return m ? parseAnimationManifest(m.json, m.base).filter((l) => l.grade === grade) : []
+}
+
+/** The 15 career videos; empty when the manifest isn't there. */
+export async function getCareerVideos(): Promise<Animation[]> {
+  const m = await loadManifest()
+  return m ? parseCareerVideos(m.json, m.base) : []
 }
 
 export const resetAnimationCache = () => {
-  cache = undefined
+  manifest = undefined
 }

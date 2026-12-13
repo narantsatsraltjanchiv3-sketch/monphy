@@ -1,6 +1,7 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import i18n from '../../i18n'
 import { renderApp, signInStored } from '../../test/helpers'
+import videosManifest from '../../../public/videos/manifest.json'
 
 beforeEach(async () => {
   localStorage.clear()
@@ -95,7 +96,7 @@ test('search across all grades, in English too', async () => {
 
 test('invalid grade or topic goes back safely', async () => {
   renderApp('/images/99')
-  expect(await screen.findByRole('heading', { name: 'Зураг ба animation' })).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { name: 'Ерөнхий боловсрол' })).toBeInTheDocument()
 })
 
 test('grade 6 shows animations from the manifest and plays one with captions', async () => {
@@ -129,16 +130,47 @@ test('grade 6 shows animations from the manifest and plays one with captions', a
     renderApp('/images/6')
     expect(await screen.findByRole('heading', { name: 'Animation' })).toBeInTheDocument()
     fireEvent.click(await screen.findByRole('link', { name: /1\.1 Энерги ба хөдөлгөөн/ }))
-    expect(fetchMock).toHaveBeenCalledWith('/animations/manifest.json', expect.anything())
+    expect(fetchMock).toHaveBeenCalledWith('/videos/manifest.json', expect.anything())
 
     fireEvent.click(await screen.findByRole('link', { name: /Дүүжин/ }))
     const dialog = await screen.findByRole('dialog')
     expect(within(dialog).getByText('1 / 2')).toBeInTheDocument()
     const video = dialog.querySelector('video')!
-    expect(video).toHaveAttribute('src', '/animations/1.1/1.1-01.mp4')
-    expect(video.querySelector('track')).toHaveAttribute('src', '/animations/1.1/1.1-01.mn.vtt')
+    expect(video).toHaveAttribute('src', '/videos/1.1/1.1-01.mp4')
+    expect(video.querySelector('track')).toHaveAttribute('src', '/videos/1.1/1.1-01.mn.vtt')
     fireEvent.click(within(dialog).getByRole('button', { name: 'Дараах animation' }))
     expect(await within(await screen.findByRole('dialog')).findByText('2 / 2')).toBeInTheDocument()
+  } finally {
+    vi.unstubAllGlobals()
+    resetAnimationCache()
+  }
+})
+
+test('home: "Ирээдүйн инженер" card opens the 15 career videos from the real manifest', async () => {
+  const { resetAnimationCache } = await import('../../content/animations')
+  resetAnimationCache()
+  const real = JSON.stringify(videosManifest)
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => new Response(real, { headers: { 'content-type': 'application/json' } })),
+  )
+  try {
+    renderApp('/home')
+    fireEvent.click(await screen.findByRole('link', { name: /Ирээдүйн инженер/ }))
+    expect(await screen.findByRole('heading', { name: 'Ирээдүйн инженер' })).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: /Геофизикч/ })).toBeInTheDocument()
+    expect(
+      screen.getAllByRole('link', { name: /инженер|Геофизикч|Геологич|Архитектор/ }).length,
+    ).toBeGreaterThanOrEqual(15)
+    fireEvent.click(screen.getByRole('link', { name: /Робот техникийн инженер/ }))
+    const dialog = await screen.findByRole('dialog')
+    expect(within(dialog).getByText('15 / 15')).toBeInTheDocument()
+    const video = dialog.querySelector('video')!
+    expect(video.getAttribute('src')).toMatch(/^https:\/\/.+career-15-.+\.mp4$/)
+    expect(video).not.toHaveAttribute('crossorigin') // captions are on our own server
+    expect(video.querySelector('track')?.getAttribute('src')).toMatch(
+      /^\/videos\/careers\/career-15-.+\.mn\.vtt$/,
+    )
   } finally {
     vi.unstubAllGlobals()
     resetAnimationCache()

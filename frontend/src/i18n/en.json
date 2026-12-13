@@ -20,7 +20,7 @@
     "greeting": "Hi there!",
     "question": "What do you want to study today?",
     "images": {
-      "title": "Images and Animations",
+      "title": "General Education",
       "subtitle": "Grades 6–12"
     },
     "formulas": {
@@ -32,6 +32,10 @@
     "tools": {
       "title": "Tools",
       "subtitle": "Converter, calculator, dictionary"
+    },
+    "careers": {
+      "title": "Future Engineer",
+      "subtitle": "15 career animations · Grades 10–12"
     }
   },
   "nav": {
@@ -128,7 +132,7 @@
     "savedButBusy": "Your key is valid and saved, but the test answer didn't come through:"
   },
   "images": {
-    "title": "Images and Animations",
+    "title": "General Education",
     "subtitle": "Pick your grade, then a topic",
     "grade": "Grade {{grade}}",
     "topicCount_one": "{{count}} topic",
@@ -493,5 +497,10 @@
     "tokenCopy": "Copy token",
     "tokenCopied": "Copied. Paste it into Postman’s token variable (valid ≈1 hour).",
     "tokenNone": "No token. Sign out and sign in again."
+  },
+  "careers": {
+    "title": "Future Engineer",
+    "subtitle": "Engineers show their work: 15 careers, about 1 minute each. Made to help grade 10–12 students choose a career.",
+    "empty": "No videos have been added yet."
   }
 }

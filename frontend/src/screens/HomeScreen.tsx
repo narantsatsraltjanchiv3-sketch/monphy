@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Button } from '../components/Button'
 import { Card } from '../components/Card'
 import { DailyCard } from '../components/DailyCard'
-import { FormulaIcon, ImageIcon, TeacherIcon, ToolsIcon } from '../components/icons'
+import { CareerIcon, FormulaIcon, ImageIcon, TeacherIcon, ToolsIcon } from '../components/icons'
 import { useGemini } from '../gemini/useGemini'
 
 export function HomeScreen() {
@@ -35,6 +35,12 @@ export function HomeScreen() {
           icon={<ToolsIcon />}
           title={t('home.tools.title')}
           subtitle={t('home.tools.subtitle')}
+        />
+        <Card
+          to="/careers"
+          icon={<CareerIcon />}
+          title={t('home.careers.title')}
+          subtitle={t('home.careers.subtitle')}
         />
       </div>
 

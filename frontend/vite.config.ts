@@ -15,9 +15,10 @@ export default defineConfig({
         // Saved on install, so they work fully offline: the app shell, fonts (Inter, KaTeX), the formulas
         // (mn + en), dictionary and calculator (all in the JS), and every poster image (public/images, ≈4.4 MB).
         // A new deploy changes the precache list; the service worker (autoUpdate) refreshes it the next
-        // time the device is online. Animation videos (≈2.3 GB, on R2) are NOT precached for now.
+        // time the device is online. Videos (MP4s on GitHub Release / R2) and their posters and captions
+        // (public/videos, ≈28 MB) are NOT precached for now.
         globPatterns: ['**/*.{js,css,html,svg,woff2,webp,png,jpg}'],
-        globIgnores: ['animations/**'],
+        globIgnores: ['animations/**', 'videos/**'],
         navigateFallbackDenylist: [/^\/api\//],
         // Images from another server (VITE_API_BASE_URL / IMAGES_BASE_URL) are kept after the first view.
         runtimeCaching: [

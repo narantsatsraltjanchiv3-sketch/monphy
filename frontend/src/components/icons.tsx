@@ -71,6 +71,14 @@ export const GoogleIcon = (p: IconProps) => (
     />
   </svg>
 )
+/** Careers: a briefcase. */
+export const CareerIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <rect x="3" y="7" width="18" height="13" rx="2.5" />
+    <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7" />
+    <path d="M3 12.5h18" />
+  </svg>
+)
 export const ToolsIcon = (p: IconProps) => (
   <svg {...base(p)}>
     <rect x="4" y="3" width="16" height="18" rx="2.5" />
