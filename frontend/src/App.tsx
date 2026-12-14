@@ -22,6 +22,9 @@ import { CalculatorScreen } from './screens/tools/CalculatorScreen'
 import { ConverterScreen } from './screens/tools/ConverterScreen'
 import { DictionaryScreen } from './screens/tools/DictionaryScreen'
 import { ToolsScreen } from './screens/tools/ToolsScreen'
+import { VideoGroupScreen } from './screens/videos/VideoGroupScreen'
+import { VideoPlayerScreen } from './screens/videos/VideoPlayerScreen'
+import { VideosScreen } from './screens/videos/VideosScreen'
 import { WelcomeScreen } from './screens/WelcomeScreen'
 
 export default function App() {
@@ -53,6 +56,9 @@ export default function App() {
             <Route path="/formulas/favorites" element={<FavoritesScreen />} />
             <Route path="/formulas/:topicId" element={<FormulaTopicScreen />} />
             <Route path="/formulas/:topicId/:formulaId" element={<FormulaScreen />} />
+            <Route path="/videos" element={<VideosScreen />} />
+            <Route path="/videos/:group" element={<VideoGroupScreen />} />
+            <Route path="/videos/:group/:videoId" element={<VideoPlayerScreen />} />
             <Route path="/tools" element={<ToolsScreen />} />
             <Route path="/tools/converter" element={<ConverterScreen />} />
             <Route path="/tools/calculator" element={<CalculatorScreen />} />

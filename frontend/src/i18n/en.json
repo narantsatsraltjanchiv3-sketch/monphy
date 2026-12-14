@@ -32,6 +32,10 @@
     "tools": {
       "title": "Tools",
       "subtitle": "Converter, calculator, dictionary"
+    },
+    "videos": {
+      "title": "Video lessons",
+      "subtitle": "Physics and engineering careers"
     }
   },
   "nav": {
@@ -477,5 +481,21 @@
     "tokenCopy": "Copy token",
     "tokenCopied": "Copied. Paste it into Postman’s token variable (valid ≈1 hour).",
     "tokenNone": "No token. Sign out and sign in again."
+  },
+  "videos": {
+    "title": "Video lessons",
+    "subtitle": "Short physics videos and engineering careers",
+    "physicsNote": "Grade 6 · 15–25 second Shorts",
+    "careersNote": "Grades 10–12 · 1-minute videos to help choose a career",
+    "chapter": "Chapter {{number}}",
+    "videoCount_one": "{{count}} video",
+    "videoCount_other": "{{count}} videos",
+    "loading": "Loading…",
+    "loadFailed": "Could not load the video list. Check your internet and try again.",
+    "notFound": "Video not found",
+    "transcript": "Narration (text)",
+    "moreVideos": "More videos",
+    "prev": "Previous",
+    "next": "Next"
   }
 }

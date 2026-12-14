@@ -101,3 +101,9 @@ export const ShieldIcon = (p: IconProps) => (
     <path d="M12 8v4.5M12 16h.01" />
   </svg>
 )
+export const VideoIcon = (p: IconProps) => (
+  <svg {...base(p)}>
+    <rect x="3" y="5" width="18" height="14" rx="2.5" />
+    <path d="m10 9.5 5 2.5-5 2.5v-5Z" />
+  </svg>
+)
