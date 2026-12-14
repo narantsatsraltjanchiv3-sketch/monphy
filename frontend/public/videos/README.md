@@ -1,7 +1,8 @@
 # MonPhy videos
 
-This folder lists every animated video for MonPhy. The MP4 files are **not** in git (about 3.5 GB). They are assets of the GitHub Release `videos-v1`:
-https://github.com/narantsatsraltjanchiv3-sketch/monphy/releases/tag/videos-v1
+This folder lists every animated video for MonPhy. The MP4 files are **not** in this repo (about 1.2 GB). They are in the separate repo **monphy-videos**, with the same folder layout:
+https://github.com/narantsatsraltjanchiv3-sketch/monphy-videos
+For local work, clone it next to this repo: `git clone https://github.com/narantsatsraltjanchiv3-sketch/monphy-videos`
 
 ## What is here
 - `manifest.json`: the index of all videos. Start here.
@@ -12,13 +13,14 @@ https://github.com/narantsatsraltjanchiv3-sketch/monphy/releases/tag/videos-v1
 
 Every video entry has:
 - `id`, `title_mn`, `title_en`
-- `video_url`: direct MP4 link (release asset)
-- `video_file`: the asset's file name
+- `video_url`: direct MP4 link (raw.githubusercontent.com, monphy-videos repo)
+- `video_path`: the MP4's path inside the monphy-videos repo
+- `video_file`: the MP4's file name
 - `poster`, `captions_vtt`, `captions_srt`: paths relative to this folder; Vite serves them at `/videos/<path>`
 - `transcript_mn`: the full Mongolian narration
-- `duration_s`, `size_bytes`, `width` (1080), `height` (1920), `fps` (30)
+- `duration_s`, `size_bytes`, `width` (720), `height` (1280), `fps` (60)
 
-All videos are vertical 9:16 (1080×1920), H.264 video with AAC audio.
+All videos are vertical 9:16 (720×1280, 60 fps), H.264 video with AAC audio.
 
 ## Playing a video
 ```html
@@ -28,7 +30,7 @@ All videos are vertical 9:16 (1080×1920), H.264 video with AAC audio.
 ```
 
 ## Hosting note
-GitHub Release links work for development and testing. For production traffic it is better to copy the MP4s to Cloudflare R2 (MonPhy already uses Cloudflare) and replace the `release.base_url` prefix in `manifest.json`.
+The raw.githubusercontent.com links work for development and testing, but GitHub is not a video CDN. For production traffic, copy the MP4s to Cloudflare R2 (MonPhy already uses Cloudflare) and replace the `videos.raw_base_url` prefix in every `video_url` in `manifest.json`.
 
 ## Prompt for VS Code Claude
 > Read `frontend/public/videos/README.md` and `frontend/public/videos/manifest.json`. Add a Videos section to MonPhy: a physics page (chapters → lessons → Shorts grid with posters and Mongolian/English titles) and a careers page, each opening a vertical 9:16 player using `video_url`, the poster and the `.mn.vtt` captions. Use the existing i18n (mn default, en) and Tailwind styles.
