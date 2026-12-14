@@ -5,6 +5,7 @@ https://github.com/narantsatsraltjanchiv3-sketch/monphy-videos
 For local work, clone it next to this repo: `git clone https://github.com/narantsatsraltjanchiv3-sketch/monphy-videos`
 
 ## What is here
+
 - `manifest.json`: the index of all videos. Start here.
   - `physics`: series "Амьдрал дахь физик (Physics in Our Life)", grade 6. Chapters → lessons → 120 Shorts (15–25 s each).
   - `careers`: series "Ирээдүйн инженер (Future Engineer)", grades 10–12. 15 career videos (about 62 s each).
@@ -12,6 +13,7 @@ For local work, clone it next to this repo: `git clone https://github.com/narant
 - `careers/`: a poster and captions for each career video.
 
 Every video entry has:
+
 - `id`, `title_mn`, `title_en`
 - `video_url`: direct MP4 link (raw.githubusercontent.com, monphy-videos repo)
 - `video_path`: the MP4's path inside the monphy-videos repo
@@ -23,14 +25,17 @@ Every video entry has:
 All videos are vertical 9:16 (720×1280, 60 fps), H.264 video with AAC audio.
 
 ## Playing a video
+
 ```html
 <video src="{video_url}" poster="/videos/{poster}" controls playsinline preload="metadata">
-  <track kind="captions" srclang="mn" label="Монгол" src="/videos/{captions_vtt}" default>
+  <track kind="captions" srclang="mn" label="Монгол" src="/videos/{captions_vtt}" default />
 </video>
 ```
 
 ## Hosting note
+
 The raw.githubusercontent.com links work for development and testing, but GitHub is not a video CDN. For production traffic, copy the MP4s to Cloudflare R2 (MonPhy already uses Cloudflare) and replace the `videos.raw_base_url` prefix in every `video_url` in `manifest.json`.
 
 ## Prompt for VS Code Claude
+
 > Read `frontend/public/videos/README.md` and `frontend/public/videos/manifest.json`. Add a Videos section to MonPhy: a physics page (chapters → lessons → Shorts grid with posters and Mongolian/English titles) and a careers page, each opening a vertical 9:16 player using `video_url`, the poster and the `.mn.vtt` captions. Use the existing i18n (mn default, en) and Tailwind styles.
