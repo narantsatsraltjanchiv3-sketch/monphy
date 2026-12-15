@@ -5,10 +5,10 @@ import { InstallAppSection } from './InstallAppSection'
 
 afterEach(() => vi.unstubAllGlobals())
 
-test('with no install prompt yet, shows the steps from the browser menu', () => {
+test('with no install prompt yet, shows the install note in the box', () => {
   render(<InstallAppSection />)
   expect(screen.getByRole('heading', { name: 'Апп суулгах' })).toBeInTheDocument()
-  expect(screen.getByText(/Хөтчийнхөө цэсийг/)).toBeInTheDocument()
+  expect(screen.getByText(/AI багш зөвхөн интернэттэй үед ажиллана/)).toBeInTheDocument()
   expect(screen.queryByRole('button', { name: 'Апп татах' })).not.toBeInTheDocument()
 })
 
