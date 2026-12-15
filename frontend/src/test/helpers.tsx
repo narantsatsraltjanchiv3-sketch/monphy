@@ -64,6 +64,7 @@ export function installFakeGoogle() {
       el.innerHTML = '<div role="button">Google</div>'
     }),
     disableAutoSelect: vi.fn(),
+    revoke: vi.fn(),
     cancel: vi.fn(),
     prompt: vi.fn(),
   }

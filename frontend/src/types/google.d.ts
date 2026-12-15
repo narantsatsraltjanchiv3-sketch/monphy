@@ -35,6 +35,7 @@ declare global {
           initialize: (config: GoogleIdConfig) => void
           renderButton: (parent: HTMLElement, options: GoogleButtonConfig) => void
           disableAutoSelect: () => void
+          revoke: (hint: string, done?: () => void) => void
           cancel: () => void
           prompt: (listener?: (notification: unknown) => void) => void
         }

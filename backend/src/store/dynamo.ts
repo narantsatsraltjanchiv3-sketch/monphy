@@ -3,7 +3,7 @@
  * Importing this file makes it the usage store (AWS Lambda handlers, the local server, scripts, tests).
  */
 import { ConditionalCheckFailedException } from '@aws-sdk/client-dynamodb'
-import { GetCommand, PutCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb'
+import { DeleteCommand, GetCommand, PutCommand, QueryCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb'
 import { db } from '../lib/db'
 import { env } from '../lib/env'
 import { setUsageStore, type UsageStore } from './usageStore'
@@ -65,6 +65,23 @@ export const dynamoUsageStore: UsageStore = {
         }),
       )
       .catch(() => undefined)
+  },
+
+  async deleteAll(userId) {
+    let start: Record<string, unknown> | undefined
+    do {
+      const out = await db().send(
+        new QueryCommand({
+          TableName: env.usageTable,
+          KeyConditionExpression: 'userId = :u',
+          ExpressionAttributeValues: { ':u': userId },
+          ProjectionExpression: 'sk',
+          ExclusiveStartKey: start,
+        }),
+      )
+      await Promise.all((out.Items ?? []).map((it) => db().send(new DeleteCommand({ TableName: env.usageTable, Key: { userId, sk: it.sk } }))))
+      start = out.LastEvaluatedKey
+    } while (start)
   },
 }
 

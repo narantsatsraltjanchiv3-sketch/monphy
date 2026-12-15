@@ -417,7 +417,7 @@
     },
     "help": {
       "title": "Removing your data",
-      "text": "Settings → Sign out removes the Gemini key and the AI Teacher chats from this device.\nTo delete saved images, use Settings → Offline mode → Remove saved images."
+      "text": "Settings → Delete my account deletes your data on MonPhy's server and on this device.\nSettings → Sign out removes your Gemini key and your AI Bagsh chat from this device."
     }
   },
   "ai": {
@@ -490,5 +490,56 @@
     "installed": "MonPhy is installed on this device.",
     "iosSteps": "On iPhone/iPad: open this page in Safari, tap Share (□↑), then “Add to Home Screen”.",
     "otherSteps": "Install MonPhy on your phone like an app, without Play Store or App Store. It opens full screen, and images and formulas work without internet (animations and AI Bagsh work only with internet)."
+  },
+  "privacyPage": {
+    "title": "Privacy policy",
+    "updated": "Last updated: 16 December 2026",
+    "intro": "MonPhy is a physics learning app for students. This page explains, in plain words, what MonPhy keeps about you, where, and how to delete it.",
+    "sections": {
+      "device": {
+        "title": "Kept only on your device",
+        "text": "Your name, email and profile picture from Google (to show who is signed in).\nYour chat with AI Bagsh.\nYour own Gemini key, if you add one (encrypted).\nYour language and light/dark choice.\nMonPhy's server never receives your chat history or your Gemini key."
+      },
+      "server": {
+        "title": "Kept on MonPhy's server",
+        "text": "Your Google account number (an ID from Google, not your name or email).\nYour favorite formulas and the last thing you opened.\nYour plan (Free, Pro or Max) and until when it is paid.\nHow many AI questions and animations you used, and the AI cost for this month in ₮, to apply the plan limits. Old counters are deleted automatically."
+      },
+      "ai": {
+        "title": "AI Bagsh questions",
+        "text": "When you use MonPhy AI, your question (and photo, if you add one) goes through MonPhy's server to Google Gemini to make the answer. MonPhy does not store the question, the photo or the answer.\nIf you use your own Gemini key, your question goes straight from your device to Google, not through MonPhy.\nDo not write passwords, your address, phone number or other private information in the chat."
+      },
+      "share": {
+        "title": "Who else is involved",
+        "text": "Google: sign-in, and Gemini answers AI Bagsh questions under Google's own terms.\nCloudflare: runs the website and the database.\nGitHub: serves the animation videos.\nLike any website, these services see your device's internet (IP) address when you load pages or videos.\nMonPhy does not sell your data, shows no ads and uses no advertising trackers."
+      },
+      "kids": {
+        "title": "Students under 18",
+        "text": "Please use MonPhy with your parent's or guardian's knowledge. Parents can read more on the page \"For students under 18 and their parents\"."
+      },
+      "delete": {
+        "title": "Delete your data",
+        "text": "Settings → Delete my account deletes everything on MonPhy's server about you and clears MonPhy from this device. A paid plan ends when you delete your account.\nSigning out removes your chat and Gemini key from this device."
+      },
+      "changes": {
+        "title": "Changes",
+        "text": "If this policy changes, we will update this page and the date at the top."
+      }
+    },
+    "contact": "Questions? Contact MonPhy: {{email}}",
+    "contactNoEmail": "Questions? Contact MonPhy through your teacher or the MonPhy team.",
+    "link": "Privacy policy"
+  },
+  "account": {
+    "title": "Delete my account",
+    "about": "Deletes everything MonPhy keeps about you on its server (favorites, plan, AI usage) and clears MonPhy from this device. This cannot be undone.",
+    "delete": "Delete my account",
+    "confirm": "Delete your MonPhy account for good? Your favorites, chat, Gemini key, plan and AI usage will be deleted. A paid plan ends too.",
+    "confirmButton": "Yes, delete",
+    "deleting": "Deleting…",
+    "cancel": "Cancel",
+    "needInternet": "Connect to the internet to delete your account.",
+    "failed": "Your account could not be deleted. Nothing was removed. Please try again.",
+    "signInAgain": "Please sign in again, then delete your account.",
+    "deleted": "Your MonPhy account was deleted."
   }
 }

@@ -38,7 +38,7 @@ export const getIdToken = () => tokenProvider()
 export async function apiRequest<T>(
   path: string,
   init: {
-    method?: 'GET' | 'PUT'
+    method?: 'GET' | 'PUT' | 'DELETE'
     body?: unknown
     timeoutMs?: number
     tokenTimeoutMs?: number

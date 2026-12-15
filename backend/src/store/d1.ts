@@ -76,6 +76,10 @@ export function d1UsageStore(db: D1Like): UsageStore {
         .run()
         .catch(() => undefined)
     },
+
+    async deleteAll(userId) {
+      await db.prepare('DELETE FROM ai_usage WHERE user_id = ?1').bind(userId).run()
+    },
   }
 }
 
@@ -105,6 +109,10 @@ const progressItem = (row: ProgressRow | null) => (row ? { favorites: parse(row.
 
 export async function getProgress(db: D1Like, userId: string) {
   return progressItem(await db.prepare('SELECT favorites, last_opened, updated_at FROM progress WHERE user_id = ?1').bind(userId).first<ProgressRow>())
+}
+
+export async function deleteProgress(db: D1Like, userId: string) {
+  await db.prepare('DELETE FROM progress WHERE user_id = ?1').bind(userId).run()
 }
 
 /** Changes only the fields sent (like DynamoDB's SET), returns the whole new row. */

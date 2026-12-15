@@ -1,10 +1,12 @@
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
 import { GoogleSignInButton } from '../components/GoogleSignInButton'
 import { LanguageSwitch } from '../components/LanguageSwitch'
 import { Logo } from '../components/Logo'
 import { ParentNote } from '../components/ParentNote'
+import { clearAccountDeleted, wasAccountJustDeleted } from '../lib/account'
 
 export function WelcomeScreen() {
   const { t } = useTranslation()
@@ -12,6 +14,8 @@ export function WelcomeScreen() {
   const navigate = useNavigate()
   const location = useLocation()
   const from = (location.state as { from?: string } | null)?.from ?? '/home'
+  const [accountDeleted] = useState(wasAccountJustDeleted)
+  useEffect(clearAccountDeleted, [])
 
   if (user) return <Navigate to={from} replace />
 
@@ -31,8 +35,21 @@ export function WelcomeScreen() {
       </main>
 
       <div className="mx-auto w-full max-w-sm pb-10">
+        {accountDeleted && (
+          <p
+            role="status"
+            className="mb-4 rounded-2xl bg-card p-4 text-center font-semibold text-green-700 dark:text-green-400"
+          >
+            {t('account.deleted')}
+          </p>
+        )}
         <GoogleSignInButton onSuccess={() => navigate(from, { replace: true })} />
-        <p className="mt-4 text-center text-sm text-balance text-muted">{t('auth.privacyNote')}</p>
+        <p className="mt-4 text-center text-sm text-balance text-muted">
+          {t('auth.privacyNote')}{' '}
+          <Link to="/privacy" className="font-medium underline underline-offset-4 hover:text-ink">
+            {t('privacyPage.link')}
+          </Link>
+        </p>
         <div className="mt-4">
           <ParentNote context="signIn" />
         </div>

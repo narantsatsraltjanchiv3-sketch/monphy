@@ -20,6 +20,8 @@ export interface UsageStore {
   decrement(userId: string, sk: string): Promise<void>
   /** Add any amount, no limit (cost tracking). Must not throw. */
   add(userId: string, sk: string, amount: number, expiresAt: number): Promise<void>
+  /** Delete every row of this student (plan, counters, cost): "Delete my account". */
+  deleteAll(userId: string): Promise<void>
 }
 
 let current: UsageStore | null = null

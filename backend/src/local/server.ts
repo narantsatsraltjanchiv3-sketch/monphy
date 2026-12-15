@@ -10,6 +10,7 @@ import { handler as formulas } from '../handlers/formulas'
 import { handler as images } from '../handlers/images'
 import { handler as progress } from '../handlers/progress'
 import { handler as usage } from '../handlers/usage'
+import { handler as account } from '../handlers/account'
 import '../store/dynamo'
 import '../ai/ssmKey'
 import { defaultDeps, handleAi } from '../ai/service'
@@ -35,6 +36,7 @@ const ROUTES: Record<string, (e: AuthedEvent) => Promise<unknown>> = {
   'GET /formulas': formulas,
   'GET /progress': progress,
   'PUT /progress': progress,
+  'DELETE /account': account,
   'GET /usage': usage,
 }
 

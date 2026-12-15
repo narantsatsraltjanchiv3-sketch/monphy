@@ -16,6 +16,7 @@ import { AnimationsScreen } from './screens/images/AnimationsScreen'
 import { CareersScreen } from './screens/CareersScreen'
 import { TopicScreen } from './screens/images/TopicScreen'
 import { PlansScreen } from './screens/PlansScreen'
+import { PrivacyScreen } from './screens/PrivacyScreen'
 import { SafetyScreen } from './screens/SafetyScreen'
 import { SettingsScreen } from './screens/SettingsScreen'
 import { SplashScreen } from './screens/SplashScreen'
@@ -43,6 +44,7 @@ export default function App() {
         <Route path="/" element={<Navigate to="/welcome" replace />} />
         <Route path="/welcome" element={<WelcomeScreen />} />
         <Route path="/safety" element={<SafetyScreen />} />
+        <Route path="/privacy" element={<PrivacyScreen />} />
 
         {/* Signed-in only */}
         <Route element={<RequireAuth />}>

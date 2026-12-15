@@ -193,7 +193,7 @@ Resources:
       StageName: $default
       CorsConfiguration:
         AllowOrigins: !Ref AllowedOrigins
-        AllowMethods: [GET, PUT, OPTIONS]
+        AllowMethods: [GET, PUT, DELETE, OPTIONS]
         AllowHeaders: [authorization, content-type]
         MaxAge: 600
       DefaultRouteSettings:
@@ -279,6 +279,27 @@ Resources:
       BuildMethod: esbuild
       BuildProperties: { Minify: true, Target: es2022, Sourcemap: true, EntryPoints: [src/handlers/progress.ts], External: ['@aws-sdk/*'] }
 
+  AccountFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub 'monphy-account-${Stage}'
+      CodeUri: ../backend
+      Handler: account.handler
+      LoggingConfig: { LogGroup: !Ref AccountLogs }
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:DeleteItem]
+              Resource: !GetAtt ProgressTable.Arn
+            - Effect: Allow
+              Action: [dynamodb:Query, dynamodb:DeleteItem]
+              Resource: !GetAtt UsageTable.Arn
+      Events:
+        Delete: { Type: HttpApi, Properties: { ApiId: !Ref Api, Path: /account, Method: DELETE } }
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties: { Minify: true, Target: es2022, Sourcemap: true, EntryPoints: [src/handlers/account.ts], External: ['@aws-sdk/*'] }
+
   UsageFunction:
     Type: AWS::Serverless::Function
     Properties:
@@ -346,6 +367,9 @@ Resources:
   ProgressLogs:
     Type: AWS::Logs::LogGroup
     Properties: { LogGroupName: !Sub '/aws/lambda/monphy-progress-${Stage}', RetentionInDays: 14 }
+  AccountLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: { LogGroupName: !Sub '/aws/lambda/monphy-account-${Stage}', RetentionInDays: 14 }
   UsageLogs:
     Type: AWS::Logs::LogGroup
     Properties: { LogGroupName: !Sub '/aws/lambda/monphy-usage-${Stage}', RetentionInDays: 14 }

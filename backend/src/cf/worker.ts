@@ -21,8 +21,8 @@ import { formulasView, imagesView, parseImagesQuery, progressView } from '../con
 import { bearerToken, verifyGoogleIdToken, type Identity } from '../lib/auth'
 import { env as config } from '../lib/env'
 import { isSlug, MAX_PROGRESS_BYTES, parseProgressUpdate } from '../lib/validate'
-import { d1UsageStore, deleteExpiredUsage, formulaRows, getProgress, imageRows, updateProgress, type D1Like } from '../store/d1'
-import { setUsageStore } from '../store/usageStore'
+import { d1UsageStore, deleteExpiredUsage, deleteProgress, formulaRows, getProgress, imageRows, updateProgress, type D1Like } from '../store/d1'
+import { setUsageStore, usageStore } from '../store/usageStore'
 
 export type Env = {
   DB: D1Like
@@ -57,7 +57,7 @@ function corsHeaders(request: Request): Record<string, string> {
   return {
     'access-control-allow-origin': origin,
     vary: 'origin',
-    'access-control-allow-methods': 'GET, PUT, POST, OPTIONS',
+    'access-control-allow-methods': 'GET, PUT, POST, DELETE, OPTIONS',
     'access-control-allow-headers': 'authorization, content-type',
     'access-control-max-age': '600',
   }
@@ -123,7 +123,7 @@ async function api(request: Request, env: Env, ctx: Ctx, path: string): Promise<
   if (path === '/ai' || path === '/ai/') return method === 'POST' ? ai(request, env, ctx, cors) : json(405, { error: 'method_not_allowed' }, cors)
 
   const route = `${method} ${path}`
-  const known = ['GET /images', 'GET /formulas', 'GET /progress', 'PUT /progress', 'GET /usage']
+  const known = ['GET /images', 'GET /formulas', 'GET /progress', 'PUT /progress', 'GET /usage', 'DELETE /account']
   if (!known.includes(route)) return json(404, { error: 'not_found' }, cors)
 
   const token = bearerToken(request.headers.get('authorization') ?? undefined)
@@ -156,6 +156,10 @@ async function api(request: Request, env: Env, ctx: Ctx, path: string): Promise<
         const now = new Date().toISOString()
         return json(200, progressView(await updateProgress(env.DB, user.sub, parsed.value, now), now), cors)
       }
+      case 'DELETE /account': // "Delete my account": everything about this student on the server
+        await deleteProgress(env.DB, user.sub)
+        await usageStore().deleteAll(user.sub)
+        return json(200, { deleted: true }, cors)
       default: // GET /usage
         return json(200, await getUsage(user.sub), cors)
     }

@@ -112,6 +112,37 @@ describe('progress in D1', () => {
   })
 })
 
+describe('delete my account', () => {
+  test('DELETE /api/account removes this student\'s progress, plan, counters and cost, and nobody else\'s', async () => {
+    const store = d1UsageStore(db)
+    await call('/api/progress', { method: 'PUT', body: JSON.stringify({ favorites: ['ohm'] }) })
+    await store.put(TEST_SUB, 'plan', { plan: 'pro', until: '2099-01-01T00:00:00.000Z' })
+    await store.add(TEST_SUB, 'm#2026-12', 500, 4_102_444_800)
+    await store.increment(TEST_SUB, 'q#2026-12-16', 10)
+    await store.put('someone-else', 'plan', { plan: 'max', until: '2099-01-01T00:00:00.000Z' })
+    const count = (user: string) =>
+      (db.sqlite.prepare('SELECT (SELECT COUNT(*) FROM ai_usage WHERE user_id = ?1) + (SELECT COUNT(*) FROM progress WHERE user_id = ?1) AS n').get(user) as { n: number }).n
+    expect(count(TEST_SUB)).toBe(4)
+
+    expect((await call('/api/account', { method: 'DELETE', token: null })).status).toBe(401)
+    expect((await call('/api/account', { method: 'DELETE', token: 'x'.repeat(40) })).status).toBe(403)
+    expect(count(TEST_SUB)).toBe(4) // nothing deleted without a valid sign-in
+
+    const res = await call('/api/account', { method: 'DELETE' })
+    expect(res.status).toBe(200)
+    expect(await res.json()).toEqual({ deleted: true })
+    expect(count(TEST_SUB)).toBe(0)
+    expect(count('someone-else')).toBe(1)
+    expect((await (await call('/api/usage')).json()).plan).toBe('free') // back to a fresh free account
+    expect((await call('/api/account', { method: 'GET' })).status).toBe(404)
+  })
+
+  test('the browser may send DELETE from the app', async () => {
+    const res = await call('/api/account', { method: 'OPTIONS', token: null, headers: { origin: 'http://localhost:5173' } })
+    expect(res.headers.get('access-control-allow-methods')).toContain('DELETE')
+  })
+})
+
 describe('D1 usage store', () => {
   test('counts atomically up to the limit, refunds never go below 0, costs add up, plan row round-trips', async () => {
     const s = d1UsageStore(db)

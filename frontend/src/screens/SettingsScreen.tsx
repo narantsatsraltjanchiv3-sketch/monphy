@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
 import { AiSourceSection } from '../components/AiSourceSection'
 import { Button } from '../components/Button'
+import { DeleteAccountSection } from '../components/DeleteAccountSection'
 import { InstallAppSection } from '../components/InstallAppSection'
 import { LanguageSwitch } from '../components/LanguageSwitch'
 import { ThemeSwitch } from '../components/ThemeSwitch'
@@ -93,6 +94,17 @@ export function SettingsScreen() {
       >
         {t('auth.signOut')}
       </Button>
+
+      <DeleteAccountSection />
+
+      <p className="mt-6 text-center">
+        <Link
+          to="/privacy"
+          className="font-medium text-muted underline underline-offset-4 hover:text-ink"
+        >
+          {t('privacyPage.link')}
+        </Link>
+      </p>
     </div>
   )
 }
