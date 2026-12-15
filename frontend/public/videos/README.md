@@ -18,9 +18,9 @@ Every video entry has:
 - `video_file`: the MP4's file name
 - `poster`, `captions_vtt`, `captions_srt`: paths relative to this folder; Vite serves them at `/videos/<path>`
 - `transcript_mn`: the full Mongolian narration
-- `duration_s`, `size_bytes`, `width`, `height`, `fps` (60)
+- `duration_s`, `size_bytes`, `width`, `height`, `fps`
 
-All videos are vertical 9:16, 60 fps, H.264 video with AAC audio. Most are 720×1280; career videos 16–25 are 360×640.
+All videos are vertical 9:16, H.264 video with AAC audio. Most are 720×1280 at 60 fps; career videos 16–25 are 360×640 at 30 fps.
 
 ## Playing a video
 ```html
