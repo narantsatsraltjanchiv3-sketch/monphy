@@ -11,7 +11,10 @@ beforeEach(async () => {
 
 test('home links to the tools and shows the tip or problem of the day', async () => {
   renderApp('/home')
-  expect(await screen.findByRole('link', { name: /Хэрэгсэл/ })).toHaveAttribute('href', '/tools')
+  expect(await screen.findByRole('link', { name: /^Тооны машин/ })).toHaveAttribute(
+    'href',
+    '/tools',
+  )
   const daily = screen.getByRole('region', { name: /Өнөөдрийн (зөвлөгөө|бодлого)/ })
   fireEvent.click(within(daily).getByRole('button', { name: 'Дараагийнх' }))
   // after "next" the heading no longer says "today"

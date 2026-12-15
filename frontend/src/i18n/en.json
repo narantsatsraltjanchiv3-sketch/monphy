@@ -30,7 +30,7 @@
     "teacher": "AI Teacher",
     "teacherHint": "Connect Gemini first",
     "tools": {
-      "title": "Tools",
+      "title": "Calculator",
       "subtitle": "Converter, calculator, dictionary"
     },
     "careers": {
@@ -303,7 +303,7 @@
     }
   },
   "tools": {
-    "title": "Tools",
+    "title": "Calculator",
     "subtitle": "Handy helpers for homework",
     "converter": {
       "title": "Unit converter",
