@@ -98,7 +98,7 @@ test('reads the real PhysicsInOurLife manifest: 8 lessons × 15 shorts', () => {
   expect(first.narration).toMatch(/^Шагайгаа хоёр дахин/)
 })
 
-test('the combined manifest (public/videos): 120 grade 6 Shorts and 15 separate career videos', async () => {
+test('the combined manifest (public/videos): 120 grade 6 Shorts and 25 separate career videos', async () => {
   const json = videosManifest
   const lessons = parseAnimationManifest(json, '/videos')
   const shorts = lessons.flatMap((l) => l.items)
@@ -109,9 +109,9 @@ test('the combined manifest (public/videos): 120 grade 6 Shorts and 15 separate 
   expect(lessons[0].title.mn).toBe('Энерги ба хөдөлгөөн')
 
   const careers = parseCareerVideos(json, '/videos')
-  expect(careers).toHaveLength(15)
+  expect(careers).toHaveLength(25)
   expect(careers.map((c) => c.id)).toEqual(
-    Array.from({ length: 15 }, (_, i) => `career-${String(i + 1).padStart(2, '0')}`),
+    Array.from({ length: 25 }, (_, i) => `career-${String(i + 1).padStart(2, '0')}`),
   )
   expect(careers[0]).toMatchObject({
     title: { mn: 'Геофизикч', en: 'Geophysicist' },
