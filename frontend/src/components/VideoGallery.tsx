@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import type { Animation } from '../content/animations'
 import { useLocalized } from '../lib/useLocalized'
+import { useOnline } from '../lib/useOnline'
 import { Button } from './Button'
 import { ChevronIcon } from './icons'
 
@@ -13,41 +14,49 @@ const isOtherOrigin = (url: string) =>
 export function VideoGrid({ items, basePath }: { items: Animation[]; basePath: string }) {
   const { t } = useTranslation()
   const l = useLocalized()
+  const online = useOnline()
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-      {items.map((a, i) => (
-        <li key={a.id}>
-          <Link
-            to={`${basePath}/${a.id}`}
-            className="group block overflow-hidden rounded-2xl border border-line bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            <span className="relative block aspect-[9/16] bg-neutral-900">
-              {a.poster && (
-                <img
-                  src={a.poster}
-                  alt=""
-                  loading={i < 4 ? 'eager' : 'lazy'}
-                  decoding="async"
-                  className="h-full w-full object-cover transition group-hover:scale-[1.02]"
-                />
-              )}
-              <span
-                aria-hidden
-                className="absolute inset-0 m-auto flex h-12 w-12 items-center justify-center rounded-full bg-black/55 text-white"
-              >
-                <PlayGlyph />
-              </span>
-              {a.duration && (
-                <span className="absolute right-2 bottom-2 rounded-md bg-black/65 px-1.5 py-0.5 text-xs text-white">
-                  {t('animations.seconds', { count: Math.round(a.duration) })}
+    <>
+      {!online && (
+        <p role="status" className="mb-3 rounded-2xl bg-card p-4 font-medium text-accent">
+          {t('animations.offline')}
+        </p>
+      )}
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {items.map((a, i) => (
+          <li key={a.id}>
+            <Link
+              to={`${basePath}/${a.id}`}
+              className="group block overflow-hidden rounded-2xl border border-line bg-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <span className="relative block aspect-[9/16] bg-neutral-900">
+                {a.poster && (
+                  <img
+                    src={a.poster}
+                    alt=""
+                    loading={i < 4 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    className="h-full w-full object-cover transition group-hover:scale-[1.02]"
+                  />
+                )}
+                <span
+                  aria-hidden
+                  className="absolute inset-0 m-auto flex h-12 w-12 items-center justify-center rounded-full bg-black/55 text-white"
+                >
+                  <PlayGlyph />
                 </span>
-              )}
-            </span>
-            <span className="block p-3 text-sm leading-snug font-semibold">{l(a.title)}</span>
-          </Link>
-        </li>
-      ))}
-    </ul>
+                {a.duration && (
+                  <span className="absolute right-2 bottom-2 rounded-md bg-black/65 px-1.5 py-0.5 text-xs text-white">
+                    {t('animations.seconds', { count: Math.round(a.duration) })}
+                  </span>
+                )}
+              </span>
+              <span className="block p-3 text-sm leading-snug font-semibold">{l(a.title)}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
   )
 }
 
@@ -65,6 +74,7 @@ export function VideoPlayer({ items, basePath }: { items: Animation[]; basePath:
   const { animationId } = useParams()
   const closeBtn = useRef<HTMLButtonElement>(null)
   const [failed, setFailed] = useState(false)
+  const online = useOnline() // videos are not saved on the device: they play only online
 
   const index = items.findIndex((a) => a.id === animationId)
   const item = items[index]
@@ -140,31 +150,47 @@ export function VideoPlayer({ items, basePath }: { items: Animation[]; basePath:
       </div>
 
       <div className="relative flex min-h-0 flex-1 items-center justify-center px-2">
-        <video
-          // Only needed when the captions come from another server (then that server must allow CORS).
-          // Videos from another server (GitHub Release, R2) play without it.
-          crossOrigin={item.captions && isOtherOrigin(item.captions) ? 'anonymous' : undefined}
-          src={item.video}
-          poster={item.poster}
-          controls
-          autoPlay
-          playsInline
-          preload="metadata"
-          aria-label={l(item.title)}
-          onError={() => setFailed(true)}
-          onEnded={() => next && go(next)}
-          className="aspect-[9/16] max-h-full max-w-full rounded-2xl bg-black"
-        >
-          {item.captions && (
-            <track
-              kind="captions"
-              src={item.captions}
-              srcLang="mn"
-              label={t('animations.captions')}
-              default
-            />
-          )}
-        </video>
+        {online ? (
+          <video
+            // Only needed when the captions come from another server (then that server must allow CORS).
+            // Videos from another server (GitHub Release, R2) play without it.
+            crossOrigin={item.captions && isOtherOrigin(item.captions) ? 'anonymous' : undefined}
+            src={item.video}
+            poster={item.poster}
+            controls
+            autoPlay
+            playsInline
+            preload="metadata"
+            aria-label={l(item.title)}
+            onError={() => setFailed(true)}
+            onEnded={() => next && go(next)}
+            className="aspect-[9/16] max-h-full max-w-full rounded-2xl bg-black"
+          >
+            {item.captions && (
+              <track
+                kind="captions"
+                src={item.captions}
+                srcLang="mn"
+                label={t('animations.captions')}
+                default
+              />
+            )}
+          </video>
+        ) : (
+          <div
+            role="alert"
+            className="relative flex aspect-[9/16] max-h-full max-w-full flex-col items-center justify-center overflow-hidden rounded-2xl bg-black p-6 text-center"
+          >
+            {item.poster && (
+              <img
+                src={item.poster}
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover opacity-30"
+              />
+            )}
+            <p className="relative text-lg font-semibold">{t('animations.offline')}</p>
+          </div>
+        )}
         <button
           type="button"
           onClick={() => go(prev)}
@@ -190,7 +216,7 @@ export function VideoPlayer({ items, basePath }: { items: Animation[]; basePath:
           <h2 id="player-title" className="text-xl font-bold">
             {l(item.title)}
           </h2>
-          {failed && (
+          {failed && online && (
             <p role="alert" className="mt-2 text-sm text-accent">
               {t('animations.failed')}
             </p>

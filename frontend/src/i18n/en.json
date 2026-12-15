@@ -178,7 +178,8 @@
     "position": "{{index}} / {{total}}",
     "notFound": "Animation not found",
     "failed": "The video couldn't load. Check your internet and try again.",
-    "seconds": "{{count}} s"
+    "seconds": "{{count}} s",
+    "offline": "Animations need internet. Connect to the internet and try again."
   },
   "formulas": {
     "title": "Physics Formulas",
@@ -379,7 +380,7 @@
     "dark": "Dark"
   },
   "offline": {
-    "banner": "You are offline. Formulas, tools, the dictionary and saved images still work. AI Bagsh needs internet."
+    "banner": "You are offline. Formulas, the calculator, the dictionary and images still work. Animations and AI Bagsh need internet."
   },
   "units": {
     "title": "Units (SI)",
@@ -495,6 +496,6 @@
     "button": "Download app",
     "installed": "MonPhy is installed on this device.",
     "iosSteps": "On iPhone/iPad: open this page in Safari, tap Share (□↑), then “Add to Home Screen”.",
-    "otherSteps": "Install MonPhy on your phone like an app, without Play Store or App Store. It opens full screen, and images and animations work without internet (AI Bagsh works only with internet)."
+    "otherSteps": "Install MonPhy on your phone like an app, without Play Store or App Store. It opens full screen, and images and formulas work without internet (animations and AI Bagsh work only with internet)."
   }
 }

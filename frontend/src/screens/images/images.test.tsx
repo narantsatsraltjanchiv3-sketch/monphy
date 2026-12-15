@@ -176,3 +176,32 @@ test('home: "Ирээдүйн инженер" card opens the 15 career videos fr
     resetAnimationCache()
   }
 })
+
+test('offline: animations say they need internet and the player shows no video', async () => {
+  const { resetAnimationCache } = await import('../../content/animations')
+  resetAnimationCache()
+  const real = JSON.stringify(videosManifest)
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => new Response(real, { headers: { 'content-type': 'application/json' } })),
+  )
+  const offline = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false)
+  const needsNet = 'Анимэйшн үзэхэд интернэт хэрэгтэй. Интернэтэд холбогдоод дахин оролдоно уу.'
+  try {
+    renderApp('/careers')
+    expect(await screen.findByText(needsNet)).toBeInTheDocument()
+    fireEvent.click(await screen.findByRole('link', { name: /Геофизикч/ }))
+    const dialog = await screen.findByRole('dialog')
+    expect(dialog.querySelector('video')).toBeNull()
+    expect(within(dialog).getByRole('alert')).toHaveTextContent(needsNet)
+
+    // back online → the video plays
+    offline.mockReturnValue(true)
+    fireEvent(window, new Event('online'))
+    await waitFor(() => expect(dialog.querySelector('video')).not.toBeNull())
+  } finally {
+    offline.mockRestore()
+    vi.unstubAllGlobals()
+    resetAnimationCache()
+  }
+})
