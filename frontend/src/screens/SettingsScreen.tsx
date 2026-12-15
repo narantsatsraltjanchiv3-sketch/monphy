@@ -5,8 +5,8 @@ import { useAuth } from '../auth/useAuth'
 import { AiSourceSection } from '../components/AiSourceSection'
 import { Button } from '../components/Button'
 import { DevTokenButton } from '../components/DevTokenButton'
+import { InstallAppSection } from '../components/InstallAppSection'
 import { LanguageSwitch } from '../components/LanguageSwitch'
-import { OfflineSection } from '../components/OfflineSection'
 import { ParentNote } from '../components/ParentNote'
 import { ThemeSwitch } from '../components/ThemeSwitch'
 import { useGemini } from '../gemini/useGemini'
@@ -60,7 +60,7 @@ export function SettingsScreen() {
         <ThemeSwitch />
       </section>
 
-      <OfflineSection />
+      <InstallAppSection />
 
       <AiSourceSection />
 

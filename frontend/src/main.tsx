@@ -5,6 +5,7 @@ import 'katex/dist/katex.min.css'
 import './index.css'
 import './i18n'
 import './lib/theme'
+import './lib/install' // catch the install prompt early, before Settings opens
 import App from './App.tsx'
 import { AuthProvider } from './auth/AuthContext'
 import { GeminiProvider } from './gemini/GeminiProvider'

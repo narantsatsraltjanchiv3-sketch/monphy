@@ -379,20 +379,6 @@
     "dark": "Dark"
   },
   "offline": {
-    "title": "Offline mode",
-    "about": "The installed app keeps formulas, the calculator, the dictionary and the poster images on this device, so they work without internet. If some images are not saved yet, save them here.",
-    "status": "{{saved}} of {{total}} images saved on this device",
-    "progress": "Saving {{done}} of {{total}}…",
-    "used": "{{mb}} MB used",
-    "save": "Save all images",
-    "allSaved": "All images saved",
-    "remove": "Remove saved images",
-    "done": "Done! The images now open without internet.",
-    "someFailed": "{{count}} images could not be saved. Try again later.",
-    "failed": "Could not save the images. Try again later.",
-    "removed": "Saved images removed.",
-    "needInternet": "Connect to the internet to save images.",
-    "unsupported": "This browser cannot save images for offline use.",
     "banner": "You are offline. Formulas, tools, the dictionary and saved images still work. AI Bagsh needs internet."
   },
   "units": {
@@ -502,5 +488,13 @@
     "title": "Future Engineer",
     "subtitle": "Engineers show their work: 15 careers, about 1 minute each. Made to help grade 10–12 students choose a career.",
     "empty": "No videos have been added yet."
+  },
+  "install": {
+    "title": "Install the app",
+    "about": "Put MonPhy on your phone like a normal app, without Play Store or App Store. It opens full screen and works without internet.",
+    "button": "Download app",
+    "installed": "MonPhy is installed on this device.",
+    "iosSteps": "On iPhone/iPad: open this page in Safari, tap Share (□↑), then “Add to Home Screen”.",
+    "otherSteps": "Open your browser menu (⋮) and tap “Install app” or “Add to Home screen”."
   }
 }

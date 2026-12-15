@@ -101,7 +101,8 @@ test('settings: dark mode switch sets the theme and remembers it', async () => {
   expect(document.documentElement.dataset.theme).toBe('light')
   fireEvent.click(screen.getByRole('button', { name: 'Автомат' }))
   expect(localStorage.getItem('monphy.theme')).toBeNull()
-  expect(screen.getByRole('region', { name: 'Интернэтгүй горим' })).toBeInTheDocument()
+  expect(screen.queryByText('Интернэтгүй горим')).not.toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: 'Апп суулгах' })).toBeInTheDocument()
 })
 
 test('formulas page has the SI units table and the vectors topic', async () => {
