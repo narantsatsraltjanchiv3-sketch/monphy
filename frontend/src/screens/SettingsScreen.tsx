@@ -4,10 +4,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
 import { AiSourceSection } from '../components/AiSourceSection'
 import { Button } from '../components/Button'
-import { DevTokenButton } from '../components/DevTokenButton'
 import { InstallAppSection } from '../components/InstallAppSection'
 import { LanguageSwitch } from '../components/LanguageSwitch'
-import { ParentNote } from '../components/ParentNote'
 import { ThemeSwitch } from '../components/ThemeSwitch'
 import { useGemini } from '../gemini/useGemini'
 
@@ -82,12 +80,6 @@ export function SettingsScreen() {
           {t(geminiStatus === 'connected' ? 'gemini.manage' : 'gemini.connect')}
         </span>
       </Link>
-
-      <div className="mt-4">
-        <ParentNote context="gemini" />
-      </div>
-
-      <DevTokenButton />
 
       <p className="mt-6 text-sm text-muted">{t('gemini.signOutNote')}</p>
       <Button
