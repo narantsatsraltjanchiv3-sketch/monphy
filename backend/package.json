@@ -16,6 +16,7 @@
     "train:router": "tsx scripts/train-router.ts",
     "cf:dev": "tsx scripts/cf-build.ts dev",
     "cf:deploy": "tsx scripts/cf-build.ts deploy",
+    "cf:ci": "wrangler d1 migrations apply monphy --remote && npm run cf:seed -- --remote && npm run cf:deploy",
     "cf:db:local": "wrangler d1 migrations apply monphy --local",
     "cf:db:remote": "wrangler d1 migrations apply monphy --remote",
     "cf:seed": "tsx scripts/cf-seed.ts",

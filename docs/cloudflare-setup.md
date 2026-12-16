@@ -72,6 +72,34 @@ add the address from step 6 (no `/` at the end) → Save. It can take a few minu
 Open the address, sign in, open a formula, ask the AI Teacher one question. Logs:
 dashboard → Workers & Pages → monphy → Logs (no questions or answers are ever logged, only token counts).
 
+## Deploy from GitHub (nothing to install on your computer)
+
+Cloudflare can build and deploy MonPhy itself on every push to `main`. You only use the Cloudflare
+dashboard in a browser; no Node, wrangler or Docker on your computer.
+
+1. **Database (once):** dashboard → **Storage & databases → D1 → Create** → name it `monphy` → Create.
+   Copy its **Database ID** and put it in `backend/wrangler.jsonc` in place of `00000000-…` (or ask Claude
+   to do it), then push.
+2. **Connect the repo:** dashboard → **Workers & Pages → Create → Import a repository** → GitHub → pick
+   `monphy`. Fill in:
+   | Field | Value |
+   |---|---|
+   | Project name | `monphy` (must match `"name"` in wrangler.jsonc) |
+   | Production branch | `main` |
+   | Root directory | `backend` |
+   | Build command | `npm ci && npm --prefix ../frontend ci` |
+   | Deploy command | `npm run cf:ci` |
+   Under **Build variables** add `VITE_GOOGLE_CLIENT_ID` = the Client ID from `frontend/.env` (public, not a
+   secret). Click **Save and Deploy**.
+   `npm run cf:ci` creates/updates the tables, loads formulas and images, builds the app and deploys it.
+3. **Gemini key:** Workers & Pages → `monphy` → **Settings → Variables and Secrets → Add** → type
+   **Secret**, name `GEMINI_API_KEY`, paste the key → Save. (It stays encrypted; nobody can read it back.)
+4. **Sign-in:** add the `https://monphy.<your-name>.workers.dev` address to Google's
+   **Authorized JavaScript origins** (step 7 above).
+
+From then on: **push to `main` → the new version is online in a few minutes.** Each build's log is in
+Workers & Pages → `monphy` → **Deployments**; a failed build keeps the previous version online.
+
 ## Every update
 ```sh
 npm run cf:deploy             # new code
