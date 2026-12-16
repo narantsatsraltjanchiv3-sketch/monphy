@@ -1,7 +1,7 @@
 /**
  * Videos (9:16, Mongolian captions), from ONE manifest.json:
  *   - `physics`: "Амьдрал дахь физик", 120 grade 6 Shorts → Ерөнхий боловсрол → 6-р анги
- *   - `careers`: "Ирээдүйн инженер", 25 career videos (≈62 s) → their own page (/careers)
+ *   - `careers`: "Ирээдүйн инженер", 45 career videos (≈62 s) → their own page (/careers)
  *
  * The MP4s are NOT bundled with the app (≈3.5 GB): each entry's `video_url` points to them (GitHub Release
  * or R2). Posters, captions and the manifest are small and live in frontend/public/videos (served at
@@ -215,7 +215,7 @@ export async function getAnimationLessons(grade: Grade): Promise<AnimationLesson
   return m ? parseAnimationManifest(m.json, m.base).filter((l) => l.grade === grade) : []
 }
 
-/** The 25 career videos; empty when the manifest isn't there. */
+/** The 45 career videos; empty when the manifest isn't there. */
 export async function getCareerVideos(): Promise<Animation[]> {
   const m = await loadManifest()
   return m ? parseCareerVideos(m.json, m.base) : []
