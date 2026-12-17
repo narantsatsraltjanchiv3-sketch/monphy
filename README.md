@@ -39,6 +39,15 @@ make help     # list all commands
 ```
 Same commands from `frontend/`: `npm run docker:up`, `docker:down`, `docker:build`, `docker:test`.
 
+## Run without Docker, AI Teacher included (one command)
+```sh
+make local        # http://localhost:5173, keeps running after the terminal closes
+make local-stop   # stop it
+make local-logs   # watch its logs
+```
+Runs the Cloudflare version on this computer (local database, `backend/.dev.vars` for the Gemini key).
+The app is a built copy: run `make local` again after changing code.
+
 ## Run without Docker (Node on your Mac)
 ```sh
 cd frontend && npm install && npm run dev

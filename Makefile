@@ -1,8 +1,21 @@
 # MonPhy daily commands. Run `make help` to list them.
-.PHONY: api-test deploy seed-aws backend backend-down backend-logs backend-test help up down build test lint logs restart prod prod-down clean install
+.PHONY: local local-stop local-logs api-test deploy seed-aws backend backend-down backend-logs backend-test help up down build test lint logs restart prod prod-down clean install
 
 help:   ## Show commands
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-10s %s\n", $$1, $$2}'
+
+local:  ## Start MonPhy WITHOUT Docker, AI Teacher included (http://localhost:5173); keeps running after the terminal closes
+	@$(MAKE) -s local-stop
+	@cd backend && perl -MPOSIX -e 'exit if fork; POSIX::setsid(); exec @ARGV' npm run cf:local > ../.monphy-local.log 2>&1 < /dev/null
+	@echo "Starting MonPhy (about 30 s)..."
+	@for i in $$(seq 1 120); do curl -s -o /dev/null http://localhost:5173/ && break; sleep 1; done
+	@curl -s -o /dev/null http://localhost:5173/ && echo "MonPhy running at http://localhost:5173 (stop: make local-stop, logs: make local-logs)" || (echo "Did not start, see: make local-logs"; exit 1)
+
+local-stop: ## Stop the no-Docker MonPhy started with make local
+	@-lsof -ti tcp:5173 -sTCP:LISTEN | xargs kill 2>/dev/null; true
+
+local-logs: ## Follow the no-Docker MonPhy logs
+	tail -f .monphy-local.log
 
 up:     ## Start the app with hot reload (http://localhost:5173)
 	docker compose up -d --build frontend

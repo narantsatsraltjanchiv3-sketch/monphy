@@ -28,3 +28,6 @@ backend/cf/.generated/
 
 # Animation videos (≈2.3 GB): kept out of Git; see docs/adding-animations.md
 frontend/public/animations/
+
+# make local (no-Docker MonPhy)
+.monphy-local.log
