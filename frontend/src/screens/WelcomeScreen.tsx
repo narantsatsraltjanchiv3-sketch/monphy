@@ -5,7 +5,6 @@ import { useAuth } from '../auth/useAuth'
 import { GoogleSignInButton } from '../components/GoogleSignInButton'
 import { LanguageSwitch } from '../components/LanguageSwitch'
 import { Logo } from '../components/Logo'
-import { ParentNote } from '../components/ParentNote'
 import { clearAccountDeleted, wasAccountJustDeleted } from '../lib/account'
 
 export function WelcomeScreen() {
@@ -50,9 +49,6 @@ export function WelcomeScreen() {
             {t('privacyPage.link')}
           </Link>
         </p>
-        <div className="mt-4">
-          <ParentNote context="signIn" />
-        </div>
       </div>
     </div>
   )

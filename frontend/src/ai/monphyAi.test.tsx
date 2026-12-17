@@ -83,13 +83,24 @@ test('no key needed: the AI Teacher answers through MonPhy AI and shows question
   expect(body).toEqual({
     kind: 'chat',
     grade: 9,
-    difficulty: 'medium',
+    difficulty: 'easy',
     style: 'steps',
     contents: [{ role: 'user', parts: [{ text: 'Хүч гэж юу вэ?' }] }],
   })
   const headers = init.headers as Record<string, string>
   expect(headers.Authorization).toMatch(/^Bearer /)
   expect(JSON.stringify(init)).not.toMatch(/AIza|x-goog-api-key|systemInstruction/)
+})
+
+test('sign-in expired: the message has a "Sign in again" button that goes to the sign-in page', async () => {
+  aiReply = () => json({ error: 'unauthorized' }, 401)
+  renderApp('/teacher')
+  await ask('Даралт гэж юу вэ?')
+  const alert = await screen.findByRole('alert')
+  expect(alert).toHaveTextContent('Дахин нэвтэрнэ үү.')
+  fireEvent.click(within(alert).getByRole('button', { name: 'Дахин нэвтрэх' }))
+  expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('MonPhy')
+  expect(localStorage.getItem('monphy.profile')).toBeNull()
 })
 
 test('daily limit: clear message with a link to the plans, and sending stops', async () => {

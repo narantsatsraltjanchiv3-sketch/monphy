@@ -2,7 +2,6 @@ import type { TFunction } from 'i18next'
 import { useEffect, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../components/Button'
-import { ParentNote } from '../components/ParentNote'
 import { setAiSource } from '../ai/useAi'
 import { useGemini } from '../gemini/useGemini'
 import { GeminiError, type GeminiModel } from '../lib/gemini'
@@ -162,7 +161,6 @@ export function ConnectGeminiScreen() {
 
       {status !== 'loading' && !connected && (
         <>
-          <ParentNote context="gemini" />
           <ol className="flex flex-col gap-3">
             {(['1', '2', '3'] as const).map((n) => (
               <li key={n} className="rounded-3xl border border-line bg-card p-5">

@@ -162,16 +162,18 @@ test('"Make an animation" under an answer opens the animation tab for that probl
   )
 })
 
-test('quick button "Check my answer" sends its text plus what the student typed', async () => {
-  replies = [['Зөв байна!']]
+test('only one quick button is left: "Similar problem" sends its text plus what the student typed', async () => {
+  replies = [['Шинэ бодлого: ...']]
   renderApp('/teacher')
-  fireEvent.change(await input(), { target: { value: 'v = 5 м/с' } })
-  const check = screen.getByRole('button', { name: 'Хариуг минь шалга' })
-  await waitFor(() => expect(check).toBeEnabled())
-  fireEvent.click(check)
-  await waitFor(() => expect(teacherBubbles().at(-1)).toHaveTextContent('Зөв байна!'))
+  fireEvent.change(await input(), { target: { value: 'F = ma' } })
+  for (const gone of ['Бодлого бодох', 'Энгийнээр тайлбарла', 'Хариуг минь шалга', 'Дунд'])
+    expect(screen.queryByRole('button', { name: gone })).not.toBeInTheDocument()
+  const similar = screen.getByRole('button', { name: 'Төстэй бодлого' })
+  await waitFor(() => expect(similar).toBeEnabled())
+  fireEvent.click(similar)
+  await waitFor(() => expect(teacherBubbles().at(-1)).toHaveTextContent('Шинэ бодлого'))
   expect(bodies()[0].contents.at(-1).parts[0].text).toBe(
-    'Миний хариуг шалгаж өгнө үү. Алдаа байвал хаана байгааг хэлээрэй.\n\nv = 5 м/с',
+    'Үүнтэй төстэй өөр нэг бодлого өгнө үү (хариуг нь эхлээд битгий хэлээрэй).\n\nF = ma',
   )
 })
 
@@ -249,7 +251,7 @@ test('opened from a gallery image: the image is attached as inline data with its
   replies = [['Энэ бол хурд']]
   renderApp({ pathname: '/teacher', state: { attach: { kind: 'image', imageId: '7-sound-01' } } })
   expect(await screen.findByRole('img', { name: '3.1 Дуу авиа үүсэх' })).toBeInTheDocument()
-  const simple = await screen.findByRole('button', { name: 'Энгийнээр тайлбарла' })
+  const simple = await screen.findByRole('button', { name: 'Төстэй бодлого' })
   await waitFor(() => expect(simple).toBeEnabled())
   fireEvent.click(simple)
   await waitFor(() => expect(teacherBubbles().at(-1)).toHaveTextContent('Энэ бол хурд'))

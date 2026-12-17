@@ -33,8 +33,8 @@ import { VisualsPanel } from '../visuals/VisualsPanel'
 import { ConnectGeminiScreen } from './ConnectGeminiScreen'
 
 const MAX_PHOTOS = 3
-const QUICK_ACTIONS: QuickAction[] = ['solve', 'simple', 'similar', 'check']
-const DIFFICULTIES: Difficulty[] = ['easy', 'medium', 'hard']
+const QUICK_ACTIONS: QuickAction[] = ['similar']
+const DIFFICULTIES: Difficulty[] = ['easy', 'hard']
 
 /** AI Teacher: MonPhy AI by default, or the student's own Gemini key. */
 export function TeacherScreen() {
@@ -131,6 +131,8 @@ function Message({
   onAnimate?: () => void
 }) {
   const { t } = useTranslation()
+  const { signOut } = useAuth()
+  const navigate = useNavigate()
   if (m.role === 'user') {
     return (
       <li className="flex flex-col items-end gap-2" aria-label={t('teacher.you')}>
@@ -181,10 +183,23 @@ function Message({
                 </>
               )}
             </p>
-            {last && !streaming && (
-              <Button variant="secondary" className="mt-2 min-h-10" onClick={onRetry}>
-                {t('teacher.retry')}
+            {m.error === 'signin' ? (
+              <Button
+                className="mt-2 min-h-10"
+                onClick={() => {
+                  signOut()
+                  navigate('/welcome')
+                }}
+              >
+                {t('teacher.signInAgain')}
               </Button>
+            ) : (
+              last &&
+              !streaming && (
+                <Button variant="secondary" className="mt-2 min-h-10" onClick={onRetry}>
+                  {t('teacher.retry')}
+                </Button>
+              )
             )}
           </div>
         )}

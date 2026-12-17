@@ -1,5 +1,12 @@
 import { useTranslation } from 'react-i18next'
-import { SI_BASE, SI_DERIVED, SI_PREFIXES, type SiUnit } from '../content/siUnits'
+import {
+  NON_SI,
+  SI_BASE,
+  SI_COMMON,
+  SI_DERIVED,
+  SI_PREFIXES,
+  type SiUnit,
+} from '../content/siUnits'
 import { useLocalized } from '../lib/useLocalized'
 import { Tex } from './Tex'
 
@@ -9,7 +16,7 @@ function UnitRows({ items }: { items: SiUnit[] }) {
     <ul className="mt-2 flex flex-col">
       {items.map((u) => (
         <li
-          key={u.name.en}
+          key={u.name.en + u.quantity.en}
           className="grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-3 border-t border-line py-2 first:border-0"
         >
           <span className="text-lg">
@@ -22,6 +29,7 @@ function UnitRows({ items }: { items: SiUnit[] }) {
           <span className="text-right whitespace-nowrap">
             <span className="font-semibold">{l(u.symbol)}</span>
             {u.base && <span className="block text-sm text-muted">= {l(u.base)}</span>}
+            {u.rel && <span className="block text-sm text-muted">{l(u.rel)}</span>}
           </span>
         </li>
       ))}
@@ -52,6 +60,18 @@ export function UnitsTable() {
           {t('units.derived')}
         </summary>
         <UnitRows items={SI_DERIVED} />
+      </details>
+      <details className="mt-2">
+        <summary className="min-h-10 cursor-pointer py-2 font-medium text-accent">
+          {t('units.common')}
+        </summary>
+        <UnitRows items={SI_COMMON} />
+      </details>
+      <details className="mt-2">
+        <summary className="min-h-10 cursor-pointer py-2 font-medium text-accent">
+          {t('units.nonSi')}
+        </summary>
+        <UnitRows items={NON_SI} />
       </details>
       <details className="mt-2">
         <summary className="min-h-10 cursor-pointer py-2 font-medium text-accent">

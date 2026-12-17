@@ -9,7 +9,7 @@ import {
 
 const KEY = 'monphy.teacher.settings'
 type Settings = { grade: TeacherGrade; difficulty: Difficulty; style: AnswerStyle }
-const DEFAULTS: Settings = { grade: 9, difficulty: 'medium', style: 'steps' }
+const DEFAULTS: Settings = { grade: 9, difficulty: 'easy', style: 'steps' }
 
 function read(): Settings {
   try {
@@ -19,9 +19,7 @@ function read(): Settings {
         ? (s.grade as TeacherGrade)
         : DEFAULTS.grade,
       difficulty:
-        s.difficulty === 'easy' || s.difficulty === 'hard' || s.difficulty === 'medium'
-          ? s.difficulty
-          : DEFAULTS.difficulty,
+        s.difficulty === 'easy' || s.difficulty === 'hard' ? s.difficulty : DEFAULTS.difficulty,
       style: ANSWER_STYLES.includes(s.style as AnswerStyle)
         ? (s.style as AnswerStyle)
         : DEFAULTS.style,

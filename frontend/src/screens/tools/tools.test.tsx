@@ -112,14 +112,23 @@ test('formulas page has the SI units table and the vectors topic', async () => {
   renderApp('/formulas')
   const units = await screen.findByRole('region', { name: 'Нэгжүүд (SI)' })
   expect(within(units).getByText('ньютон')).toBeInTheDocument()
+  // other common units, non-SI units with their SI value, and every prefix from tera to pico
+  expect(within(units).getByText('Бусад түгээмэл нэгжүүд')).toBeInTheDocument()
+  expect(within(units).getByText('Нягт')).toBeInTheDocument()
+  expect(within(units).getByText('Системийн бус нэгжүүд ба СИ рүү шилжүүлэх')).toBeInTheDocument()
+  expect(within(units).getByText('= 1/3,6 м/с (36 км/ц = 10 м/с)')).toBeInTheDocument()
+  expect(within(units).getByText('T = t + 273 К')).toBeInTheDocument()
+  expect(within(units).getByText('= 3,6·10⁶ Ж')).toBeInTheDocument()
+  expect(within(units).getByText(/^дека/)).toBeInTheDocument()
   expect(screen.getByRole('link', { name: /^Вектор/ })).toHaveAttribute('href', '/formulas/vectors')
 })
 
-test('parent note on the welcome screen opens the public safety page', async () => {
+test('no 18+ note on the welcome screen; the safety page still opens', async () => {
   localStorage.clear()
   renderApp('/welcome')
-  const note = await screen.findByRole('complementary', { name: '18 нас хүрээгүй сурагчдад' })
-  fireEvent.click(within(note).getByRole('link', { name: 'Дэлгэрэнгүй' }))
+  expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument()
+  expect(screen.queryByRole('complementary', { name: '18 нас хүрээгүй сурагчдад' })).toBeNull()
+  renderApp('/safety')
   expect(
     await screen.findByRole('heading', { name: /18 нас хүрээгүй сурагчид болон эцэг эхчүүдэд/ }),
   ).toBeInTheDocument()
