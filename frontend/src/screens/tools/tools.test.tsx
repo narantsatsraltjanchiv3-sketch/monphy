@@ -65,6 +65,16 @@ test('unit converter: 72 km/h = 20 m/s, swap, and a decimal comma', async () => 
   expect(screen.getByRole('alert')).toHaveTextContent(/Тоо бичнэ үү/)
 })
 
+test('unit converter: "In all units" lists mass from the heaviest unit to the lightest', async () => {
+  renderApp('/tools/converter')
+  fireEvent.change(await screen.findByLabelText('Хэмжигдэхүүн'), { target: { value: 'mass' } })
+  const all = screen.getByRole('region', { name: 'Бүх нэгжээр' })
+  const names = within(all)
+    .getAllByRole('listitem')
+    .map((li) => li.firstElementChild?.textContent)
+  expect(names).toEqual(['тонн', 'килограмм', 'фунт', 'грамм', 'миллиграмм', 'атомын массын нэгж'])
+})
+
 test('calculator: keys, live result, errors and constants', async () => {
   renderApp('/tools/calculator')
   const input = await screen.findByLabelText('Илэрхийлэл')

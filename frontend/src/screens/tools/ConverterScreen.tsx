@@ -4,7 +4,7 @@ import { BackLink } from '../../components/BackLink'
 import { ConvertIcon } from '../../components/icons'
 import { useLocalized } from '../../lib/useLocalized'
 import { formatNumber } from '../../tools/calc'
-import { convert, parseInput, QUANTITIES } from '../../tools/units'
+import { convert, parseInput, QUANTITIES, type Unit } from '../../tools/units'
 
 const field =
   'min-h-12 w-full rounded-2xl border border-line bg-surface px-4 focus-visible:outline-2 focus-visible:outline-accent'
@@ -140,7 +140,7 @@ export function ConverterScreen() {
           {t('tools.converter.allUnits')}
         </h2>
         <ul className="mt-2 flex flex-col">
-          {quantity.units.map((u) => (
+          {biggestFirst(quantity.units).map((u) => (
             <li
               key={u.id}
               className="flex items-baseline justify-between gap-3 border-t border-line py-2 first:border-0"
@@ -155,4 +155,10 @@ export function ConverterScreen() {
       </section>
     </div>
   )
+}
+
+/** Biggest unit first (tonne … atomic mass unit). Temperature scales have no single factor: kept as they are. */
+function biggestFirst(units: Unit[]): Unit[] {
+  if (units.some((u) => u.factor === undefined)) return units
+  return [...units].sort((a, b) => (b.factor ?? 0) - (a.factor ?? 0))
 }
