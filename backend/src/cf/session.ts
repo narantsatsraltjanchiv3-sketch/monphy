@@ -18,7 +18,7 @@ const cookie = (value: string, maxAge: number) => `${COOKIE}=${value}; Max-Age=$
 export const CLEAR_COOKIE = cookie('', 0)
 const nowSeconds = () => Math.floor(Date.now() / 1000)
 
-async function sha256(text: string) {
+export async function sha256(text: string) {
   const bytes = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))
   return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')
 }

@@ -9,7 +9,7 @@ import { seedSql } from '../src/cf/seedSql'
 import { d1UsageStore, deleteExpiredUsage, type D1Like, type D1Stmt } from '../src/store/d1'
 import { dynamoUsageStore } from '../src/store/dynamo'
 import { setUsageStore } from '../src/store/usageStore'
-import { paidMonth, PLAN_MONTH_DAYS, PLANS } from '../src/ai/plans'
+import { monthKey, paidMonth, PLAN_MONTH_DAYS, PLANS } from '../src/ai/plans'
 import { addCost, getPlan, getUsage, reserve, setPlan } from '../src/ai/usage'
 
 function fakeD1(): D1Like & { sqlite: DatabaseSync } {
@@ -206,10 +206,10 @@ describe('stay signed in (session cookie)', () => {
 })
 
 describe('delete my account', () => {
-  test('DELETE /api/account removes this student\'s progress, plan, counters and cost, and nobody else\'s', async () => {
+  test('DELETE /api/account removes this student\'s progress, old plan, counters and cost, and nobody else\'s', async () => {
     const store = d1UsageStore(db)
     await call('/api/progress', { method: 'PUT', body: JSON.stringify({ favorites: ['ohm'] }) })
-    await store.put(TEST_SUB, 'plan', { plan: 'pro', until: '2099-01-01T00:00:00.000Z' })
+    await store.put(TEST_SUB, 'plan', { plan: 'pro', until: '2020-01-01T00:00:00.000Z' })
     await store.add(TEST_SUB, 'm#2026-12', 500, 4_102_444_800)
     await store.increment(TEST_SUB, 'q#2026-12-16', 10)
     await store.put('someone-else', 'plan', { plan: 'max', until: '2099-01-01T00:00:00.000Z' })
@@ -226,8 +226,42 @@ describe('delete my account', () => {
     expect(await res.json()).toEqual({ deleted: true })
     expect(count(TEST_SUB)).toBe(0)
     expect(count('someone-else')).toBe(1)
+    expect((db.sqlite.prepare('SELECT COUNT(*) AS n FROM ai_usage').get() as { n: number }).n).toBe(1) // nothing kept under another name
     expect((await (await call('/api/usage')).json()).plan).toBe('free') // back to a fresh free account
     expect((await call('/api/account', { method: 'GET' })).status).toBe(404)
+  })
+
+  test('used free questions stay used after deleting the account and signing in again', async () => {
+    const store = d1UsageStore(db)
+    const key = `f#${monthKey(new Date())}`
+    const later = Math.floor(Date.now() / 1000) + 40 * 86_400
+    for (let i = 0; i < 10; i++) await store.increment(TEST_SUB, key, 10, later)
+    expect((await call('/api/account', { method: 'DELETE' })).status).toBe(200)
+    const kept = db.sqlite.prepare('SELECT user_id, sk, n, expires_at FROM ai_usage').all() as { user_id: string; expires_at: number }[]
+    expect(kept).toMatchObject([{ sk: key, n: 10, expires_at: later }])
+    expect(kept[0].user_id).toMatch(/^deleted:[0-9a-f]{64}$/)
+    expect(JSON.stringify(kept)).not.toContain(TEST_SUB)
+    expect((await (await call('/api/usage')).json()).questions).toMatchObject({ used: 10, limit: 10 })
+    // deleting twice changes nothing, and it goes away by itself
+    await call('/api/account', { method: 'DELETE' })
+    expect((await (await call('/api/usage')).json()).questions.used).toBe(10)
+    await call('/api/account', { method: 'DELETE' })
+    await deleteExpiredUsage(db, later + 1)
+    expect((await (await call('/api/usage')).json()).questions.used).toBe(0)
+  })
+
+  test('a paid plan and what was used of it come back; kept only until the plan ends, without the note', async () => {
+    const store = d1UsageStore(db)
+    const until = new Date(Date.now() + 20 * 86_400_000).toISOString()
+    const end = Math.floor(Date.parse(until) / 1000)
+    await store.put(TEST_SUB, 'plan', { plan: 'pro', until, note: 'paid by QPay #123' })
+    await store.add(TEST_SUB, `m#${paidMonth(until, new Date()).key}`, 300_000, end + 86_400)
+    await call('/api/account', { method: 'DELETE' })
+    const plan = db.sqlite.prepare("SELECT data, expires_at FROM ai_usage WHERE sk = 'plan'").get() as { data: string; expires_at: number }
+    expect(plan.expires_at).toBe(end)
+    expect(plan.data).not.toContain('QPay')
+    expect(await (await call('/api/usage')).json()).toMatchObject({ plan: 'pro', until, budget: { used: 300_000 } })
+    expect(db.sqlite.prepare("SELECT user_id, expires_at FROM ai_usage WHERE sk = 'plan'").get()).toEqual({ user_id: TEST_SUB, expires_at: null })
   })
 
   test('the browser may send DELETE from the app', async () => {

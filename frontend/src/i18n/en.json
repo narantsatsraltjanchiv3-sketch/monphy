@@ -417,7 +417,7 @@
     },
     "help": {
       "title": "Removing your data",
-      "text": "Settings → Delete my account deletes your data on MonPhy's server and on this device.\nSettings → Sign out removes your Gemini key and your AI Bagsh chat from this device."
+      "text": "Settings → Delete my account deletes your data on MonPhy's server and on this device. Only the number of free questions you used and a paid plan that has not ended are kept for a while, under a scrambled ID.\nSettings → Sign out removes your Gemini key and your AI Bagsh chat from this device."
     }
   },
   "ai": {
@@ -523,7 +523,7 @@
       },
       "delete": {
         "title": "Delete your data",
-        "text": "Settings → Delete my account deletes everything on MonPhy's server about you and clears MonPhy from this device. A paid plan ends when you delete your account.\nSigning out removes your chat and Gemini key from this device."
+        "text": "Settings → Delete my account deletes your favorite formulas, the last thing you opened and all your sign-ins from MonPhy's server, and clears MonPhy from this device.\nSo that nobody gets free questions again and again, and you don't lose a plan you paid for, two things are kept under a scrambled ID instead of your Google ID: how many free questions you used (deleted after about 40 days), and a paid plan that has not ended with its usage (deleted after the plan ends). They come back if you sign in again with the same Google account.\nIf you want these deleted too, write to the email below.\nSigning out removes your chat and Gemini key from this device."
       },
       "changes": {
         "title": "Changes",
@@ -535,9 +535,9 @@
   },
   "account": {
     "title": "Delete my account",
-    "about": "Deletes everything MonPhy keeps about you on its server (favorites, plan, AI usage) and clears MonPhy from this device. This cannot be undone.",
+    "about": "Deletes your favorites, chat, Gemini key and sign-ins, and clears MonPhy from this device. Only the number of free questions you used and a paid plan that has not ended stay for a while, under a scrambled ID.",
     "delete": "Delete my account",
-    "confirm": "Delete your MonPhy account for good? Your favorites, chat, Gemini key, plan and AI usage will be deleted. A paid plan ends too.",
+    "confirm": "Delete your MonPhy account? Your favorites, chat and Gemini key will be deleted and can't come back. Used free questions don't start again. A paid plan that has not ended comes back if you sign in again with the same Google account.",
     "confirmButton": "Yes, delete",
     "deleting": "Deleting…",
     "cancel": "Cancel",

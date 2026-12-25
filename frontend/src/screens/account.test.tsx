@@ -54,7 +54,7 @@ test('delete my account: asks first, deletes on the server and on this device, t
 
   renderApp('/settings')
   fireEvent.click(screen.getByRole('button', { name: 'Бүртгэлээ устгах' }))
-  expect(screen.getByRole('alertdialog')).toHaveTextContent('бүрмөсөн устгах уу')
+  expect(screen.getByRole('alertdialog')).toHaveTextContent('бүртгэлээ устгах уу')
   expect(deleteCalls()).toHaveLength(0) // nothing happens before "Yes"
 
   fireEvent.click(screen.getByRole('button', { name: 'Тийм, устгах' }))

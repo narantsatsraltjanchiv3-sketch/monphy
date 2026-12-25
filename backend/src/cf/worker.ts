@@ -24,6 +24,7 @@ import { env as config } from '../lib/env'
 import { isSlug, MAX_PROGRESS_BYTES, parseProgressUpdate } from '../lib/validate'
 import { d1UsageStore, deleteExpiredUsage, deleteProgress, formulaRows, getProgress, imageRows, updateProgress, type D1Like } from '../store/d1'
 import { setUsageStore, usageStore } from '../store/usageStore'
+import { forgetUsage, restoreUsage } from './deletedAccount'
 import { CLEAR_COOKIE, createSession, deleteExpiredSessions, deleteSession, deleteUserSessions, isOwnOrigin, readSession, sessionCookie } from './session'
 
 export type Env = {
@@ -72,7 +73,11 @@ function corsHeaders(request: Request): Record<string, string> {
 const TEST_IDENTITY: Identity = { sub: '100000000000000000001', email: 'postman-test@monphy.local' }
 function verifier(env: Env) {
   const testToken = env.MONPHY_LOCAL === '1' && typeof env.LOCAL_TEST_TOKEN === 'string' && env.LOCAL_TEST_TOKEN.length >= 32 ? env.LOCAL_TEST_TOKEN : null
-  return (token: string): Promise<Identity> => (testToken && token === testToken ? Promise.resolve(TEST_IDENTITY) : verifyGoogleIdToken(token, config.googleClientId))
+  return async (token: string): Promise<Identity> => {
+    const user = testToken && token === testToken ? TEST_IDENTITY : await verifyGoogleIdToken(token, config.googleClientId)
+    await restoreUsage(env.DB, user.sub).catch((e) => logError('restore', e)) // back after deleting the account
+    return user
+  }
 }
 
 async function readText(request: Request, max: number): Promise<string | null> {
@@ -198,9 +203,9 @@ async function api(request: Request, env: Env, ctx: Ctx, path: string): Promise<
         const now = new Date().toISOString()
         return json(200, progressView(await updateProgress(env.DB, user.sub, parsed.value, now), now), cors)
       }
-      case 'DELETE /account': // "Delete my account": everything about this student on the server
+      case 'DELETE /account': // "Delete my account"
         await deleteProgress(env.DB, user.sub)
-        await usageStore().deleteAll(user.sub)
+        await forgetUsage(env.DB, user.sub) // all but the free count and a paid plan, under a scrambled ID
         await deleteUserSessions(env.DB, user.sub) // signed out on every device
         return json(200, { deleted: true }, { ...cors, 'set-cookie': CLEAR_COOKIE })
       default: // GET /usage
