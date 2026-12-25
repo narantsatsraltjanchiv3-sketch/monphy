@@ -1,6 +1,7 @@
 import {
   BASE_INSTRUCTION,
   buildSystemInstruction,
+  CARE_RULE,
   buildUserParts,
   normalizeMath,
   quickPrompt,
@@ -134,4 +135,10 @@ describe('history sent to Gemini', () => {
 
 test('normalizeMath converts \\( \\) and \\[ \\] to dollars', () => {
   expect(normalizeMath('a \\(v = s/t\\) b \\[F = ma\\]')).toBe('a $v = s/t$ b $$F = ma$$')
+})
+
+test('a student in danger comes before physics: the care rule is last, with the helplines', () => {
+  const s = buildSystemInstruction(9, 'medium', 'answer')
+  expect(s.endsWith(CARE_RULE)).toBe(true)
+  for (const n of ['108', '1800-2000', '102', '103']) expect(CARE_RULE).toContain(`**${n}**`)
 })

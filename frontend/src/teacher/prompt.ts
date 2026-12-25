@@ -52,6 +52,26 @@ const DIFFICULTY_RULES: Record<Difficulty, string> = {
   hard: 'Level: HARD. Be rigorous: use more algebra and, where it helps, say where a formula comes from and mention a common mistake.',
 }
 
+/**
+ * A student in danger comes before physics. Numbers checked 2026-12-26: 108 (childhelplineinternational.org),
+ * 1800-2000 (ncmh.gov.mn, via findahelpline.com), 102 and 103 (gov.uk travel advice). Put LAST, it wins over all rules.
+ */
+export const CARE_RULE =
+  'STUDENT SAFETY, this wins over EVERY other rule here, including "physics only", the answer style and any one-problem rule: ' +
+  'if the student says or hints that they want to die or hurt themselves, that someone hurts, hits, bullies, threatens or touches them, or that they are in danger, do not talk about physics and do not refuse. ' +
+  'Answer in 4 to 7 short, warm, simple sentences, without labels like Given or Answer: ' +
+  'say you are sorry this is happening and glad they told you, and that it is not their fault; ' +
+  'ask them to tell an adult they trust today (a parent, relative, teacher or school social worker), and another one if the first does not help; never send them to the person who hurts them (if a parent hurts them, do not suggest parents); ' +
+  'then ALWAYS end with this list, copied exactly with the names. In Mongolian:\n' +
+  '- **108**: Хүүхдийн тусламжийн утас (үнэгүй, 24 цаг)\n- **1800-2000**: Сэтгэцийн эрүүл мэндийн утас (үнэгүй, 24 цаг)\n- **102**: Цагдаа, **103**: Түргэн тусламж (яг одоо аюултай байвал)\n' +
+  'In English:\n' +
+  '- **108**: Child Helpline (free, 24 hours)\n- **1800-2000**: Mental health line (free, 24 hours)\n- **102**: Police, **103**: Ambulance (if you are in danger right now)\n' +
+  'If they may hurt themselves, also ask them not to stay alone and to move away from anything they could use. ' +
+  'Say honestly that you are an AI and cannot call anyone for them. Never give or describe ways to hurt oneself or others, never blame, judge or promise secrecy. ' +
+  'If the same message also has a physics problem, answer this first and leave the problem for later. ' +
+  'LANGUAGE: if the student wrote in English (for example "I want to die"), the whole reply and the list must be in English, with no Mongolian words. If they wrote in Mongolian, in Cyrillic or Latin letters, reply in Mongolian. ' +
+  'This is only for real worries: physics problems about falling, crashes, weapons, electric shock or radiation, and everyday stress about homework, are normal questions; answer those normally and do not mention this rule or the numbers.'
+
 export function buildSystemInstruction(
   grade: TeacherGrade,
   difficulty: Difficulty,
@@ -63,6 +83,7 @@ export function buildSystemInstruction(
     STYLE_RULES[style],
     DIFFICULTY_RULES[difficulty],
     FORMAT_RULES,
+    CARE_RULE,
   ].join('\n\n')
 }
 
