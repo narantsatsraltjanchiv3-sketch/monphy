@@ -91,7 +91,8 @@ dashboard in a browser; no Node, wrangler or Docker on your computer.
    | Deploy command | `cd backend && npm run cf:ci` |
    No build variables are needed: the public Google Client ID is in `backend/scripts/cf-build.ts`.
    Click **Save and Deploy**.
-   `npm run cf:ci` creates/updates the tables, loads formulas and images, builds the app and deploys it.
+   `npm run cf:ci` first runs all the tests (`cf:check`). If one fails, nothing is changed and the old version stays online.
+   Then it creates/updates the tables, loads formulas and images, builds the app and deploys it.
 3. **Gemini key:** Workers & Pages → `monphy` → **Settings → Variables and Secrets → Add** → type
    **Secret**, name `GEMINI_API_KEY`, paste the key → Save. (It stays encrypted; nobody can read it back.)
 4. **Sign-in:** add the `https://monphy.<your-name>.workers.dev` address to Google's
