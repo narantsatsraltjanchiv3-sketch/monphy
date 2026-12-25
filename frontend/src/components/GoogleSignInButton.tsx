@@ -83,9 +83,11 @@ export function GoogleSignInButton({ onSuccess }: { onSuccess: () => void }) {
 
   return (
     <div className="flex w-full flex-col items-center gap-3">
+      {/* scheme-light: Google's button is a light page in an iframe. Inside a dark page the browser would
+          paint a white box behind it. */}
       <div
         ref={holder}
-        className={`flex min-h-11 w-full justify-center ${status === 'ready' ? '' : 'hidden'}`}
+        className={`flex min-h-11 w-full justify-center scheme-light ${status === 'ready' ? '' : 'hidden'}`}
         data-testid="google-button"
       />
 
