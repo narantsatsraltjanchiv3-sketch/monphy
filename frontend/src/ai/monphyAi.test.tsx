@@ -271,3 +271,12 @@ function cleanupAndRender(path: string) {
   cleanup()
   renderApp(path)
 }
+
+test('home: the AI button works without an own Gemini key', async () => {
+  renderApp('/home')
+  const button = screen.getByRole('button', { name: 'AI багш' })
+  expect(button).toBeEnabled()
+  expect(screen.queryByText('Эхлээд Gemini-ээ холбоно уу')).not.toBeInTheDocument()
+  fireEvent.click(button)
+  expect(await screen.findByRole('heading', { name: 'AI багш' })).toBeInTheDocument()
+})

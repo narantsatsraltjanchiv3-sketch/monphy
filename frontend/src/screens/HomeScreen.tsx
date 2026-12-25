@@ -4,13 +4,14 @@ import { Button } from '../components/Button'
 import { Card } from '../components/Card'
 import { DailyCard } from '../components/DailyCard'
 import { CareerIcon, FormulaIcon, ImageIcon, TeacherIcon, ToolsIcon } from '../components/icons'
-import { useGemini } from '../gemini/useGemini'
+import { useAi } from '../ai/useAi'
 
 export function HomeScreen() {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const { status } = useGemini()
-  const geminiConnected = status === 'connected'
+  const ai = useAi()
+  // MonPhy AI needs no key; an own Gemini key is only needed when MonPhy AI isn't available
+  const teacherReady = ai.monphyAvailable || ai.status === 'ready'
 
   return (
     <div>
@@ -48,13 +49,13 @@ export function HomeScreen() {
         <Button
           variant="primary"
           icon={<TeacherIcon />}
-          disabled={!geminiConnected}
-          aria-describedby={geminiConnected ? undefined : 'teacher-hint'}
+          disabled={!teacherReady}
+          aria-describedby={teacherReady ? undefined : 'teacher-hint'}
           onClick={() => navigate('/teacher')}
         >
           {t('home.teacher')}
         </Button>
-        {status === 'disconnected' && (
+        {!teacherReady && ai.status === 'none' && (
           <Link
             id="teacher-hint"
             to="/connect-gemini"
