@@ -13,7 +13,7 @@ import { monthKey } from '../src/ai/plans'
 
 function fakeD1(): D1Like & { sqlite: DatabaseSync } {
   const sqlite = new DatabaseSync(':memory:')
-  sqlite.exec(readFileSync(new URL('../cf/migrations/0001_init.sql', import.meta.url), 'utf8'))
+  for (const f of ['0001_init', '0002_sessions']) sqlite.exec(readFileSync(new URL(`../cf/migrations/${f}.sql`, import.meta.url), 'utf8'))
   const stmt = (sql: string, params: unknown[] = []): D1Stmt => {
     for (const p of params) if (p === undefined) throw new Error('D1_TYPE_ERROR: undefined is not supported') // like real D1
     const values = params as SQLInputValue[]
@@ -109,6 +109,98 @@ describe('progress in D1', () => {
     expect((await (await call('/api/progress')).json()).lastOpened.id).toBe('ohm')
     expect((await put({ favorites: ['AIza' + 'x'.repeat(35)] })).status).toBe(400)
     expect((await put({ hack: 1 })).status).toBe(400)
+  })
+})
+
+describe('stay signed in (session cookie)', () => {
+  const ORIGIN = 'https://monphy.test'
+  const start = async () => {
+    const res = await call('/api/session', { method: 'POST', headers: { origin: ORIGIN } })
+    expect(res.status).toBe(200)
+    return res.headers.get('set-cookie')!
+  }
+  /** Like a browser after a reload: the cookie, no Google token. */
+  const withCookie = (setCookie: string, path: string, init: RequestInit = {}) =>
+    call(path, { ...init, token: null, headers: { cookie: `other=1; ${setCookie.split(';')[0]}`, origin: ORIGIN, ...(init.headers as Record<string, string>) } })
+  const rows = () => db.sqlite.prepare('SELECT * FROM sessions').all() as { id_hash: string; user_id: string; expires_at: number }[]
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  test('a checked Google token gives a safe cookie; only its hash is stored', async () => {
+    const c = await start()
+    expect(c).toMatch(/^__Host-monphy=[a-f0-9]{64}; Max-Age=2592000; Path=\/; Secure; HttpOnly; SameSite=Strict$/)
+    expect(rows()).toHaveLength(1)
+    expect(rows()[0].user_id).toBe(TEST_SUB)
+    expect(JSON.stringify(rows())).not.toContain(c.split(';')[0].split('=')[1])
+    expect((await call('/api/session', { method: 'POST', token: null, headers: { origin: ORIGIN } })).status).toBe(401)
+    expect((await call('/api/session', { method: 'POST', token: 'x'.repeat(40), headers: { origin: ORIGIN } })).status).toBe(403)
+    expect(rows()).toHaveLength(1)
+  })
+
+  test('the cookie alone works for reading and saving, as the same student', async () => {
+    const c = await start()
+    expect((await withCookie(c, '/api/progress', { method: 'PUT', body: JSON.stringify({ favorites: ['ohm'] }) })).status).toBe(200)
+    expect((await (await call('/api/progress')).json()).favorites).toEqual(['ohm'])
+    expect((await withCookie(c, '/api/usage')).status).toBe(200)
+  })
+
+  test('the cookie works for MonPhy AI', async () => {
+    const c = await start()
+    vi.stubGlobal('fetch', async () => new Response('data: {"candidates":[{"content":{"parts":[{"text":"Сайн"}]}}]}\n\n'))
+    const body = JSON.stringify({ kind: 'chat', grade: 8, difficulty: 'easy', contents: [{ role: 'user', parts: [{ text: 'q' }] }] })
+    const res = await withCookie(c, '/api/ai', { method: 'POST', body })
+    expect(res.status).toBe(200)
+    expect(await res.text()).toContain('Сайн')
+    expect((await call('/api/ai', { method: 'POST', body, token: null })).status).toBe(401)
+  })
+
+  test('another site cannot use it, and a made-up cookie is refused and removed', async () => {
+    const c = await start()
+    for (const origin of ['https://evil.example', 'http://localhost:5173', 'null']) {
+      expect((await withCookie(c, '/api/progress', { method: 'PUT', body: '{"favorites":[]}', headers: { origin } })).status).toBe(403)
+      expect((await withCookie(c, '/api/account', { method: 'DELETE', headers: { origin } })).status).toBe(403)
+      expect((await withCookie(c, '/api/ai', { method: 'POST', body: '{}', headers: { origin } })).status).toBe(403)
+      expect((await withCookie(c, '/api/session', { method: 'DELETE', headers: { origin } })).status).toBe(403)
+    }
+    expect(rows()).toHaveLength(1)
+    const fake = await withCookie(`__Host-monphy=${'a'.repeat(64)}`, '/api/usage')
+    expect(fake.status).toBe(401)
+    expect(fake.headers.get('set-cookie')).toContain('Max-Age=0')
+  })
+
+  test('signing out ends it at once; signing in again replaces the old one', async () => {
+    const c = await start()
+    const again = await withCookie(c, '/api/session', { method: 'POST', headers: { authorization: `Bearer ${TOKEN}` } })
+    expect(rows()).toHaveLength(1)
+    const c2 = again.headers.get('set-cookie')!
+    expect((await withCookie(c, '/api/usage')).status).toBe(401)
+    const out = await withCookie(c2, '/api/session', { method: 'DELETE' })
+    expect(out.headers.get('set-cookie')).toContain('Max-Age=0')
+    expect((await withCookie(c2, '/api/usage')).status).toBe(401)
+  })
+
+  test('30 days after the LAST use; the daily job deletes old ones', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2027-01-01T00:00:00Z') })
+    const c = await start()
+    expect((await withCookie(c, '/api/usage')).headers.get('set-cookie')).toBeNull() // same day: no extra write
+    vi.setSystemTime(new Date('2027-01-21T00:00:00Z'))
+    expect((await withCookie(c, '/api/usage')).headers.get('set-cookie')).toContain('Max-Age=2592000')
+    vi.setSystemTime(new Date('2027-02-15T00:00:00Z')) // 45 days after sign-in, 25 after the last use
+    expect((await withCookie(c, '/api/usage')).status).toBe(200)
+    vi.setSystemTime(new Date('2027-03-18T00:00:00Z')) // 31 days without use
+    expect((await withCookie(c, '/api/usage')).status).toBe(401)
+    await worker.scheduled({}, env)
+    expect(rows()).toHaveLength(0)
+  })
+
+  test('deleting the account signs out every device, and nobody else', async () => {
+    const phone = await start()
+    const laptop = await start()
+    db.sqlite.prepare("INSERT INTO sessions VALUES ('x', 'someone-else', 4102444800)").run()
+    expect((await withCookie(phone, '/api/account', { method: 'DELETE' })).status).toBe(200)
+    expect((await withCookie(laptop, '/api/usage')).status).toBe(401)
+    expect(rows().map((r) => r.user_id)).toEqual(['someone-else'])
   })
 })
 

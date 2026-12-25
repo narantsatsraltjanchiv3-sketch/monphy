@@ -8,9 +8,10 @@
  *   GET  /api/images[?grade=7[&topic=motion]]   GET /api/formulas[?topic=optics]
  *   GET  /api/progress    PUT /api/progress      GET /api/usage
  *   POST /api/ai          MonPhy AI, streamed word by word (text/event-stream)
+ *   POST /api/session     Google token → 30-day session cookie      DELETE /api/session   sign out
  *
- * Every /api route except health needs a Google ID token (Authorization: Bearer …): none → 401, bad → 403,
- * like API Gateway + the AWS authorizer. The user id is only ever the token's `sub`.
+ * Every /api route except health needs a Google ID token (Authorization: Bearer …) or MonPhy's session cookie
+ * (cf/session.ts): none or an old cookie → 401, bad token → 403. The user id is only ever the token's `sub`.
  * Config (wrangler.jsonc vars + secrets) is copied into process.env, so lib/env.ts works unchanged.
  * Never logged: tokens, questions, answers, keys.
  */
@@ -23,6 +24,7 @@ import { env as config } from '../lib/env'
 import { isSlug, MAX_PROGRESS_BYTES, parseProgressUpdate } from '../lib/validate'
 import { d1UsageStore, deleteExpiredUsage, deleteProgress, formulaRows, getProgress, imageRows, updateProgress, type D1Like } from '../store/d1'
 import { setUsageStore, usageStore } from '../store/usageStore'
+import { CLEAR_COOKIE, createSession, deleteExpiredSessions, deleteSession, deleteUserSessions, isOwnOrigin, readSession, sessionCookie } from './session'
 
 export type Env = {
   DB: D1Like
@@ -81,7 +83,7 @@ async function readText(request: Request, max: number): Promise<string | null> {
 }
 
 /** MonPhy AI: handleAi writes into a stream that the browser reads as it arrives. */
-async function ai(request: Request, env: Env, ctx: Ctx, cors: Record<string, string>): Promise<Response> {
+async function ai(request: Request, env: Env, ctx: Ctx, cors: Record<string, string>, user?: Identity): Promise<Response> {
   const body = await readText(request, MAX_BODY_BYTES)
   if (body === null) return json(413, { error: 'too_large' }, cors)
 
@@ -103,7 +105,7 @@ async function ai(request: Request, env: Env, ctx: Ctx, cors: Record<string, str
       writer.close().catch(() => undefined)
     },
   }
-  const run = handleAi({ authorization: request.headers.get('authorization') ?? undefined, body, signal: request.signal }, sink, { ...defaultDeps, verify: verifier(env) })
+  const run = handleAi({ authorization: request.headers.get('authorization') ?? undefined, user, body, signal: request.signal }, sink, { ...defaultDeps, verify: verifier(env) })
     .catch((e) => {
       logError('ai', e)
       if (started) writer.close().catch(() => undefined)
@@ -115,24 +117,64 @@ async function ai(request: Request, env: Env, ctx: Ctx, cors: Record<string, str
   return response
 }
 
+/** POST: a checked Google token becomes a session cookie. DELETE: sign out on this device. */
+async function session(request: Request, env: Env, cors: Record<string, string>): Promise<Response> {
+  if (request.method !== 'POST' && request.method !== 'DELETE') return json(405, { error: 'method_not_allowed' }, cors)
+  if (!isOwnOrigin(request)) return json(403, { error: 'forbidden' }, cors)
+  try {
+    const old = sessionCookie(request)
+    if (request.method === 'DELETE') {
+      if (old) await deleteSession(env.DB, old)
+      return json(200, { ok: true }, { ...cors, 'set-cookie': CLEAR_COOKIE })
+    }
+    const token = bearerToken(request.headers.get('authorization') ?? undefined)
+    if (!token) return json(401, { error: 'unauthorized' }, cors)
+    let user: Identity
+    try {
+      user = await verifier(env)(token)
+    } catch {
+      return json(403, { error: 'forbidden' }, cors)
+    }
+    if (old) await deleteSession(env.DB, old)
+    return json(200, { ok: true }, { ...cors, 'set-cookie': await createSession(env.DB, user.sub) })
+  } catch (e) {
+    logError('session', e)
+    return json(500, { error: 'server_error' }, cors)
+  }
+}
+
 async function api(request: Request, env: Env, ctx: Ctx, path: string): Promise<Response> {
   const cors = corsHeaders(request)
   const method = request.method
   if (method === 'OPTIONS') return new Response(null, { status: 204, headers: cors })
   if (path === '/health') return json(200, { ok: true }, cors)
-  if (path === '/ai' || path === '/ai/') return method === 'POST' ? ai(request, env, ctx, cors) : json(405, { error: 'method_not_allowed' }, cors)
+  if (path === '/session') return session(request, env, cors)
+
+  // A session cookie counts only when no Google token is sent
+  let user: Identity | undefined
+  const id = request.headers.has('authorization') ? null : sessionCookie(request)
+  if (id) {
+    if (method !== 'GET' && !isOwnOrigin(request)) return json(403, { error: 'forbidden' }, cors)
+    const found = await readSession(env.DB, id)
+    if (!found) return json(401, { error: 'unauthorized' }, { ...cors, 'set-cookie': CLEAR_COOKIE })
+    user = { sub: found.userId, email: '' }
+    if (found.setCookie) cors['set-cookie'] = found.setCookie // the 30 days start again
+  }
+
+  if (path === '/ai' || path === '/ai/') return method === 'POST' ? ai(request, env, ctx, cors, user) : json(405, { error: 'method_not_allowed' }, cors)
 
   const route = `${method} ${path}`
   const known = ['GET /images', 'GET /formulas', 'GET /progress', 'PUT /progress', 'GET /usage', 'DELETE /account']
   if (!known.includes(route)) return json(404, { error: 'not_found' }, cors)
 
-  const token = bearerToken(request.headers.get('authorization') ?? undefined)
-  if (!token) return json(401, { message: 'Unauthorized' }, cors)
-  let user: Identity
-  try {
-    user = await verifier(env)(token)
-  } catch {
-    return json(403, { message: 'Forbidden' }, cors) // never log the token
+  if (!user) {
+    const token = bearerToken(request.headers.get('authorization') ?? undefined)
+    if (!token) return json(401, { message: 'Unauthorized' }, cors)
+    try {
+      user = await verifier(env)(token)
+    } catch {
+      return json(403, { message: 'Forbidden' }, cors) // never log the token
+    }
   }
 
   const q = Object.fromEntries(new URL(request.url).searchParams)
@@ -159,7 +201,8 @@ async function api(request: Request, env: Env, ctx: Ctx, path: string): Promise<
       case 'DELETE /account': // "Delete my account": everything about this student on the server
         await deleteProgress(env.DB, user.sub)
         await usageStore().deleteAll(user.sub)
-        return json(200, { deleted: true }, cors)
+        await deleteUserSessions(env.DB, user.sub) // signed out on every device
+        return json(200, { deleted: true }, { ...cors, 'set-cookie': CLEAR_COOKIE })
       default: // GET /usage
         return json(200, await getUsage(user.sub), cors)
     }
@@ -178,8 +221,9 @@ export default {
     return env.ASSETS ? env.ASSETS.fetch(request) : json(404, { error: 'not_found' })
   },
 
-  /** Daily (wrangler.jsonc "triggers"): delete counters that no longer matter. */
+  /** Daily (wrangler.jsonc "triggers"): delete counters and sessions that no longer matter. */
   async scheduled(_event: unknown, env: Env) {
+    await deleteExpiredSessions(env.DB, Math.floor(Date.now() / 1000))
     await deleteExpiredUsage(env.DB, Math.floor(Date.now() / 1000))
   },
 }

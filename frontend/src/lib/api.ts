@@ -1,7 +1,7 @@
 /**
  * Talks to the MonPhy backend (AWS API Gateway, or the local API in development).
  * - Enabled only when VITE_API_BASE_URL is set; otherwise the app uses its built-in data.
- * - Every request carries the student's Google ID token; the backend verifies it.
+ * - Every request carries the student's Google ID token, or MonPhy's session cookie (lib/session.ts).
  * - NEVER sends the Gemini key (it isn't available here, and the backend refuses it).
  */
 export class ApiError extends Error {
@@ -16,7 +16,15 @@ export class ApiError extends Error {
 export const apiBaseUrl = () => (import.meta.env.VITE_API_BASE_URL ?? '').trim().replace(/\/+$/, '')
 export const apiEnabled = () => apiBaseUrl() !== ''
 
+/** Instead of a token: the browser sends MonPhy's session cookie by itself. */
+export const SESSION = 'session-cookie'
 type TokenProvider = () => Promise<string | null>
+let onSessionRejected: (sentAt: number) => void = () => {}
+/** Set by AuthProvider: the server no longer accepts the cookie. */
+export const setSessionRejected = (fn: (sentAt: number) => void) => {
+  onSessionRejected = fn
+}
+
 let tokenProvider: TokenProvider = async () => null
 
 /** Set by AuthProvider: returns a valid Google ID token, refreshing it silently if needed. */
@@ -32,8 +40,25 @@ export function onTokenProviderChange(fn: () => void) {
   return () => tokenListeners.delete(fn)
 }
 
-/** A valid Google ID token for MonPhy's own services (null when signed out). */
-export const getIdToken = () => tokenProvider()
+/**
+ * fetch() as the signed-in student: `send` gets the sign-in headers. null = not signed in.
+ * If the session cookie was refused (too old), tries once more with a new Google token.
+ */
+export async function fetchSignedIn(
+  send: (auth: Record<string, string>) => Promise<Response>,
+  getToken: TokenProvider = () => tokenProvider(),
+): Promise<Response | null> {
+  const headers = (t: string): Record<string, string> =>
+    t === SESSION ? {} : { Authorization: `Bearer ${t}` }
+  const token = await getToken()
+  if (!token) return null
+  const sentAt = Date.now()
+  const res = await send(headers(token))
+  if (token !== SESSION || res.status !== 401) return res
+  onSessionRejected(sentAt)
+  const next = await getToken()
+  return next ? send(headers(next)) : res
+}
 
 export async function apiRequest<T>(
   path: string,
@@ -45,27 +70,32 @@ export async function apiRequest<T>(
   } = {},
 ): Promise<T> {
   if (!apiEnabled()) throw new ApiError(0, 'API not configured')
-  const token = init.tokenTimeoutMs
-    ? await Promise.race([
-        tokenProvider(),
-        new Promise<null>((r) => setTimeout(() => r(null), init.tokenTimeoutMs)),
-      ])
-    : await tokenProvider()
-  if (!token) throw new ApiError(401, 'Not signed in')
-  let res: Response
+  const { tokenTimeoutMs } = init
+  let res: Response | null
   try {
-    res = await fetch(`${apiBaseUrl()}${path}`, {
-      method: init.method ?? 'GET',
-      headers: {
-        Authorization: `Bearer ${token}`,
-        ...(init.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
-      },
-      body: init.body !== undefined ? JSON.stringify(init.body) : undefined,
-      signal: AbortSignal.timeout(init.timeoutMs ?? 8000),
-    })
+    res = await fetchSignedIn(
+      (auth) =>
+        fetch(`${apiBaseUrl()}${path}`, {
+          method: init.method ?? 'GET',
+          headers: {
+            ...auth,
+            ...(init.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+          },
+          body: init.body !== undefined ? JSON.stringify(init.body) : undefined,
+          signal: AbortSignal.timeout(init.timeoutMs ?? 8000),
+        }),
+      tokenTimeoutMs
+        ? () =>
+            Promise.race([
+              tokenProvider(),
+              new Promise<null>((r) => setTimeout(() => r(null), tokenTimeoutMs)),
+            ])
+        : undefined,
+    )
   } catch {
     throw new ApiError(0, 'Network error')
   }
+  if (!res) throw new ApiError(401, 'Not signed in')
   if (!res.ok) throw new ApiError(res.status)
   return (await res.json()) as T
 }

@@ -3,7 +3,7 @@
  * so they follow the student to another device. Only when the API is configured.
  * Failures are silent: favorites always keep working on this device.
  */
-import { apiEnabled, apiRequest } from './api'
+import { apiEnabled, apiRequest, onTokenProviderChange } from './api'
 import { getFavorites, onFavoritesChange, setFavorites } from './favorites'
 
 type Progress = {
@@ -39,21 +39,31 @@ export function recordLastOpened(kind: 'formula' | 'image', id: string) {
 export function startProgressSync(): () => void {
   if (!apiEnabled()) return () => {}
   started = true
-  let merging = true
-  void apiRequest<Progress>('/progress')
-    .then((remote) => {
-      const local = getFavorites()
-      const merged = [...new Set([...(remote.favorites ?? []), ...local])]
-      if (merged.length !== local.length) setFavorites(merged)
-      if (merged.length !== (remote.favorites ?? []).length) {
-        pending.favorites = merged
-        flushSoon(0)
-      }
-    })
-    .catch(() => {})
-    .finally(() => {
-      merging = false
-    })
+  let merging = false
+  let loaded = false
+  const load = () => {
+    merging = true
+    void apiRequest<Progress>('/progress')
+      .then((remote) => {
+        loaded = true
+        const local = getFavorites()
+        const merged = [...new Set([...(remote.favorites ?? []), ...local])]
+        if (merged.length !== local.length) setFavorites(merged)
+        if (merged.length !== (remote.favorites ?? []).length) {
+          pending.favorites = merged
+          flushSoon(0)
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        merging = false
+      })
+  }
+  load()
+  // Right after a page load this starts before sign-in is ready: load again when it is
+  const offToken = onTokenProviderChange(() => {
+    if (!loaded) load()
+  })
   const off = onFavoritesChange(() => {
     if (merging) return
     pending.favorites = getFavorites()
@@ -62,6 +72,7 @@ export function startProgressSync(): () => void {
   return () => {
     started = false
     off()
+    offToken()
     if (timer) clearTimeout(timer)
     timer = null
     pending = {}

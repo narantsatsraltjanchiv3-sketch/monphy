@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { setTokenProvider } from '../lib/api'
+import { SESSION, setSessionRejected, setTokenProvider } from '../lib/api'
+import { endSession, finishSignOut, forgetSession, hasSession, startSession } from '../lib/session'
 import { getGoogleClientId, profileFromCredential, silentIdToken } from './google'
 import type { UserProfile } from './google'
 import { AuthContext } from './useAuth'
@@ -33,10 +34,16 @@ function readStoredProfile(): UserProfile | null {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<UserProfile | null>(readStoredProfile)
   const [session, setSession] = useState<Session | null>(null)
+  // The same, readable at once: requests start before React has updated the state
+  const sessionRef = useRef(session)
+  const userRef = useRef(user)
 
   const signIn = useCallback((profile: UserProfile, idToken: string, expiresAt: number) => {
+    userRef.current = profile
+    sessionRef.current = { idToken, expiresAt }
     setUser(profile)
     setSession({ idToken, expiresAt })
+    startSession(idToken, profile.id) // stay signed in after Google's hour is over
     try {
       // Minimal profile only — no tokens
       localStorage.setItem(PROFILE_KEY, JSON.stringify(profile))
@@ -46,8 +53,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const signOut = useCallback(() => {
+    userRef.current = null
+    sessionRef.current = null
     setUser(null)
     setSession(null)
+    endSession()
     try {
       localStorage.removeItem(PROFILE_KEY)
     } catch {
@@ -61,25 +71,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [session],
   )
 
-  // Give the API client a way to get a valid token, refreshing silently after a page reload.
-  const sessionRef = useRef(session)
-  const userRef = useRef(user)
+  // Give the API client a way to prove who is signed in: Google's token while it is fresh, then
+  // MonPhy's own session cookie, and only if that is gone a new token from Google.
   useEffect(() => {
-    sessionRef.current = session
-    userRef.current = user
-  })
-  useEffect(() => {
+    finishSignOut()
+    setSessionRejected(forgetSession)
     let refreshing: Promise<string | null> | null = null
     let lastAttempt = 0
-    // Fresh token kept right here too: React state updates later, and requests can't wait for it
-    let fresh: Session | null = null
     setTokenProvider(async () => {
-      for (const s of [sessionRef.current, fresh]) {
-        if (s && s.expiresAt > Date.now() + 60_000) return s.idToken
-      }
       const u = userRef.current
+      if (!u) return null
+      const s = sessionRef.current
+      if (s && s.expiresAt > Date.now() + 60_000) {
+        startSession(s.idToken, u.id) // only if it failed before
+        return s.idToken
+      }
+      if (hasSession(u.id)) return SESSION
       const clientId = getGoogleClientId()
-      if (!u || !clientId) return null
+      if (!clientId) return null
       if (!refreshing && Date.now() - lastAttempt < 5 * 60_000) return null // don't keep prompting
       refreshing ??= (async () => {
         lastAttempt = Date.now()
@@ -88,7 +97,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         try {
           const { profile, expiresAt } = profileFromCredential(credential, clientId)
           if (profile.id !== userRef.current?.id) return null // different Google account: ignore
-          fresh = { idToken: credential, expiresAt }
           signIn(profile, credential, expiresAt)
           return credential
         } catch {

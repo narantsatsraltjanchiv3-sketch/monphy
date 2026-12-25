@@ -109,15 +109,17 @@ function logError(e: unknown) {
   console.error(JSON.stringify({ level: 'error', where: 'ai', name: err?.name, kind: err?.kind, status: err?.status, message: err?.message }))
 }
 
-export async function handleAi(input: { authorization?: string; body?: string; signal?: AbortSignal }, sink: Sink, deps: Deps = defaultDeps) {
-  // 1. Who is asking (same rules as the API authorizer)
-  const token = bearerToken(input.authorization)
-  if (!token) return sendJson(sink, 401, { error: 'unauthorized' })
-  let user: Identity
-  try {
-    user = await deps.verify(token)
-  } catch {
-    return sendJson(sink, 403, { error: 'forbidden' })
+export async function handleAi(input: { authorization?: string; user?: Identity; body?: string; signal?: AbortSignal }, sink: Sink, deps: Deps = defaultDeps) {
+  // 1. Who is asking (same rules as the API authorizer; `user` = the Worker already checked a session cookie)
+  let user = input.user
+  if (!user) {
+    const token = bearerToken(input.authorization)
+    if (!token) return sendJson(sink, 401, { error: 'unauthorized' })
+    try {
+      user = await deps.verify(token)
+    } catch {
+      return sendJson(sink, 403, { error: 'forbidden' })
+    }
   }
 
   // 2. What they ask

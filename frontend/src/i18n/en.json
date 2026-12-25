@@ -498,16 +498,16 @@
   },
   "privacyPage": {
     "title": "Privacy policy",
-    "updated": "Last updated: 16 December 2026",
+    "updated": "Last updated: 26 December 2026",
     "intro": "MonPhy is a physics learning app for students. This page explains, in plain words, what MonPhy keeps about you, where, and how to delete it.",
     "sections": {
       "device": {
         "title": "Kept only on your device",
-        "text": "Your name, email and profile picture from Google (to show who is signed in).\nYour chat with AI Bagsh.\nYour own Gemini key, if you add one (encrypted).\nYour language and light/dark choice.\nMonPhy's server never receives your chat history or your Gemini key."
+        "text": "Your name, email and profile picture from Google (to show who is signed in).\nYour chat with AI Bagsh.\nYour own Gemini key, if you add one (encrypted).\nA sign-in cookie that keeps you signed in for 30 days after you last used MonPhy. It is deleted when you sign out. On a shared computer, always sign out when you finish.\nYour language and light/dark choice.\nMonPhy's server never receives your chat history or your Gemini key."
       },
       "server": {
         "title": "Kept on MonPhy's server",
-        "text": "Your Google account number (an ID from Google, not your name or email).\nYour favorite formulas and the last thing you opened.\nYour plan (Free, Pro or Max) and until when it is paid.\nHow many AI questions and animations you used, and the AI cost for this month in ₮, to apply the plan limits. Old counters are deleted automatically."
+        "text": "Your Google account number (an ID from Google, not your name or email).\nA sign-in record: a scrambled copy of the cookie and your ID. It is deleted when you sign out, delete your account, or don't use MonPhy for 30 days.\nYour favorite formulas and the last thing you opened.\nYour plan (Free, Pro or Max) and until when it is paid.\nHow many AI questions and animations you used, and the AI cost for this month in ₮, to apply the plan limits. Old counters are deleted automatically."
       },
       "ai": {
         "title": "AI Bagsh questions",

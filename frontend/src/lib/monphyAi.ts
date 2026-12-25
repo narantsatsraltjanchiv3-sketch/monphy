@@ -5,7 +5,7 @@
  * The app only sends safe choices (grade, difficulty, language, topic) and the conversation;
  * the server builds the instructions for Gemini itself.
  */
-import { apiBaseUrl, getIdToken } from './api'
+import { apiBaseUrl, fetchSignedIn } from './api'
 import { GeminiError, type ChatMessage, type GeminiErrorKind } from './gemini'
 import { isUsage, setUsage } from './usage'
 
@@ -57,22 +57,23 @@ export async function* streamMonphyAi(
 ): AsyncGenerator<string> {
   const url = aiUrl()
   if (!url) throw new GeminiError('server', 'MonPhy AI is not configured')
-  const token = await getIdToken()
-  if (!token) throw new GeminiError('signin', 'Not signed in')
 
-  let res: Response
+  let res: Response | null
   try {
-    res = await fetch(url, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify(request),
-      signal,
-    })
+    res = await fetchSignedIn((auth) =>
+      fetch(url, {
+        method: 'POST',
+        headers: { ...auth, 'Content-Type': 'application/json' },
+        body: JSON.stringify(request),
+        signal,
+      }),
+    )
   } catch (e) {
     if (signal?.aborted || (e instanceof DOMException && e.name === 'AbortError'))
       throw new GeminiError('aborted', 'Request cancelled')
     throw new GeminiError('network', 'Network error')
   }
+  if (!res) throw new GeminiError('signin', 'Not signed in')
   if (!res.ok || !res.body) {
     let body: { error?: string; usage?: unknown } = {}
     try {
