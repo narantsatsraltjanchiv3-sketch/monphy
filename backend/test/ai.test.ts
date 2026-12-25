@@ -523,7 +523,7 @@ describe('handleAi', () => {
       expect(c.status).toBe(200)
       expect(events(c.body).slice(0, 2)).toEqual([{ t: 'Хүч бол ' }, { t: 'түлхэлт.' }])
       const givenBack = ddb.commandCalls(UpdateCommand).filter((x) => x.args[0].input.ExpressionAttributeValues?.[':minus'] === -1).map((x) => String(x.args[0].input.Key?.sk))
-      expect(givenBack).toEqual(['b#2026-12'])
+      expect(givenBack).toEqual(['b#to-2026-12-11T00:00:00.000Z']) // the paid month, not the calendar month
     })
 
     test('best model too slow to start → cancelled, standard model answers', async () => {
@@ -614,7 +614,7 @@ describe('handleAi', () => {
     const { c, s } = sink()
     await handleAi({ authorization: auth, body: JSON.stringify({ kind: 'animation', lang: 'mn', topic: 'Дүүжин' }) }, s, deps(answer))
     expect(c.status).toBe(200)
-    expect(ddb.commandCalls(UpdateCommand)[0].args[0].input.Key).toEqual({ userId: '1234567', sk: 'a#2026-12' })
+    expect(ddb.commandCalls(UpdateCommand)[0].args[0].input.Key).toEqual({ userId: '1234567', sk: 'a#to-2026-12-11T00:00:00.000Z' })
     expect(ddb.commandCalls(PutCommand)).toHaveLength(0)
   })
 })

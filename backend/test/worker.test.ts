@@ -9,7 +9,8 @@ import { seedSql } from '../src/cf/seedSql'
 import { d1UsageStore, deleteExpiredUsage, type D1Like, type D1Stmt } from '../src/store/d1'
 import { dynamoUsageStore } from '../src/store/dynamo'
 import { setUsageStore } from '../src/store/usageStore'
-import { monthKey } from '../src/ai/plans'
+import { paidMonth, PLAN_MONTH_DAYS, PLANS } from '../src/ai/plans'
+import { addCost, getPlan, getUsage, reserve, setPlan } from '../src/ai/usage'
 
 function fakeD1(): D1Like & { sqlite: DatabaseSync } {
   const sqlite = new DatabaseSync(':memory:')
@@ -311,9 +312,9 @@ describe('MonPhy AI on the Worker', () => {
     expect(geminiCalls[1]).toContain('gemini-3.8-flash')
   })
 
-  test('Pro with 10 000₮ used this month → 429 "budget", Gemini not called; next month it answers again', async () => {
+  test('Pro with 10 000₮ used this paid month → 429 "budget", Gemini not called; next paid month it answers again', async () => {
     await d1UsageStore(db).put(TEST_SUB, 'plan', { plan: 'pro', until: '2099-01-01T00:00:00.000Z' })
-    const month = monthKey(new Date())
+    const month = paidMonth('2099-01-01T00:00:00.000Z', new Date()).key
     await d1UsageStore(db).add(TEST_SUB, `m#${month}`, 1_000_000, 4_102_444_800) // 10 000₮ in мөнгө
     const res = await ask('Хурд гэж юу вэ?')
     expect(res.status).toBe(429)
@@ -331,5 +332,48 @@ describe('MonPhy AI on the Worker', () => {
     expect(res.status).toBe(401)
     expect((await call('/api/ai', { method: 'POST', body: '{"kind":"nope"}' })).status).toBe(400)
     expect(geminiCalls).toHaveLength(0)
+  })
+})
+
+describe('one payment = one budget', () => {
+  const at = (s: string) => new Date(s)
+  const spendAll = async (now: Date) => {
+    const { plan, until } = await getPlan('42', now)
+    let mnt = 0
+    while (mnt < 100_000 && (await reserve('42', plan, 'question', now, { until })).ok) {
+      await addCost('42', 50_000, now, until) // 500₮
+      mnt += 500
+    }
+    return mnt
+  }
+  beforeEach(() => setUsageStore(d1UsageStore(db)))
+
+  test('Pro bought on 20 December: the budget does not start again on 1 January', async () => {
+    await setPlan('42', 'pro', '2027-01-20T04:00:00.000Z')
+    expect(await spendAll(at('2026-12-20T04:00:00Z'))).toBe(10_000)
+    expect(await spendAll(at('2027-01-10T04:00:00Z'))).toBe(0)
+    const usage = await getUsage('42', at('2027-01-10T04:00:00Z'))
+    expect(usage.budget).toMatchObject({ used: 1_000_000, limit: 1_000_000, resetsAt: '2027-01-20T04:00:00.000Z' })
+    expect(usage.best.used).toBe(20)
+    // paying again gives a new budget at once, even before the old month ends
+    await setPlan('42', 'pro', '2027-02-10T05:00:00.000Z')
+    expect(await spendAll(at('2027-01-10T05:00:00Z'))).toBe(10_000)
+  })
+
+  test('animations follow the paid month too', async () => {
+    await setPlan('42', 'pro', '2027-01-20T04:00:00.000Z')
+    const until = '2027-01-20T04:00:00.000Z'
+    for (let i = 0; i < 30; i++) expect((await reserve('42', PLANS.pro, 'animation', at('2026-12-25T04:00:00Z'), { until })).ok).toBe(true)
+    expect(await reserve('42', PLANS.pro, 'animation', at('2027-01-02T04:00:00Z'), { until })).toEqual({ ok: false, reason: 'limit' })
+  })
+
+  test('three months paid at once: three budgets, one per 31 days', async () => {
+    const start = Date.parse('2026-12-20T04:00:00Z')
+    const day = (n: number) => new Date(start + n * 86_400_000)
+    await setPlan('42', 'max', day(3 * PLAN_MONTH_DAYS).toISOString())
+    const spent: number[] = []
+    for (const n of [0, 30.9, 31, 61.9, 62, 92.9]) spent.push(await spendAll(day(n)))
+    expect(spent).toEqual([20_000, 0, 20_000, 0, 20_000, 0])
+    expect((await getPlan('42', day(93))).plan.id).toBe('free')
   })
 })

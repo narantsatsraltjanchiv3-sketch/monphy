@@ -6,7 +6,7 @@
  * The student's Google "sub" is shown in the app: Settings → AI plan → "Your id".
  */
 import { parseArgs } from 'node:util'
-import { isPlanId } from '../src/ai/plans'
+import { isPlanId, PLAN_MONTH_DAYS } from '../src/ai/plans'
 import '../src/store/dynamo'
 import { setPlan } from '../src/ai/usage'
 
@@ -19,6 +19,6 @@ if (!values.user || !/^[0-9]{5,30}$/.test(values.user) || !isPlanId(values.plan)
   console.error('Usage: npm run plan -- --user <Google sub (digits)> --plan free|pro|max [--months 1] [--note text] [--aws]')
   process.exit(1)
 }
-const until = values.plan === 'free' ? null : new Date(Date.now() + months * 31 * 86_400_000).toISOString()
+const until = values.plan === 'free' ? null : new Date(Date.now() + months * PLAN_MONTH_DAYS * 86_400_000).toISOString()
 await setPlan(values.user, values.plan, until, values.note)
 console.log(`✓ ${values.user}: ${values.plan}${until ? ` until ${until.slice(0, 10)}` : ''} (${values.aws ? 'AWS' : 'local'})`)

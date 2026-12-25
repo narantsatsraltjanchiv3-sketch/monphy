@@ -136,11 +136,14 @@ export async function handleAi(input: { authorization?: string; user?: Identity;
   let refund: () => Promise<void>
   let giveBackBest: () => Promise<void>
   let planId: string
+  let until: string | null
   let best: boolean
   try {
-    const { plan } = await getPlan(user.sub, now)
+    const current = await getPlan(user.sub, now)
+    const plan = current.plan
     planId = plan.id
-    const r = await reserve(user.sub, plan, meter, now, { wantBest: route ? route.hard : true })
+    until = current.until
+    const r = await reserve(user.sub, plan, meter, now, { wantBest: route ? route.hard : true, until })
     if (!r.ok) return sendJson(sink, 429, { error: r.reason, usage: await getUsage(user.sub, now) })
     refund = r.refund
     giveBackBest = r.refundBest
@@ -185,7 +188,7 @@ export async function handleAi(input: { authorization?: string; user?: Identity;
             const cost = costMicros(gen.model, step.value)
             const costMongo = microsToMongo(cost, env.mntPerUsd)
             counted = true
-            await addCost(user.sub, costMongo, now)
+            await addCost(user.sub, costMongo, now, until)
             event({ done: true, usage: await getUsage(user.sub, deps.now()) })
             log({ kind: req.kind, model: gen.model, plan: planId, fallback: i > 0, pHard: route ? Math.round(route.p * 100) / 100 : undefined, ms: Date.now() - started, costUsd: cost / 1e6, costMnt: costMongo / 100, ...step.value })
             break
@@ -202,7 +205,7 @@ export async function handleAi(input: { authorization?: string; user?: Identity;
           const used = seen.prompt === 0 && ctrl.signal.aborted ? estimateTokens(gen, Date.now() - attemptStarted) : seen
           const cost = costMicros(gen.model, used) + costMicros(env.standardModel, corrections)
           const costMongo = microsToMongo(cost, env.mntPerUsd)
-          await addCost(user.sub, costMongo, now).catch(logError)
+          await addCost(user.sub, costMongo, now, until).catch(logError)
           if (cost > 0) log({ kind: req.kind, model: gen.model, plan: planId, stopped: true, ms: Date.now() - attemptStarted, costUsd: cost / 1e6, costMnt: costMongo / 100, ...used })
         }
         if (canFallBack && !sentText && !input.signal?.aborted && shouldFallBack(e)) {

@@ -143,7 +143,9 @@ test('Pro money limit reached: "this month\'s limit is used up", sending stops',
   renderApp('/teacher')
   await ask('Даралт гэж юу вэ?')
   const alert = await screen.findByRole('alert')
-  expect(alert).toHaveTextContent('Таны энэ сарын AI багшийн эрх дууслаа. Дараа сард шинэчлэгдэнэ.')
+  expect(alert).toHaveTextContent(
+    'Энэ удаагийн төлбөрийн AI хэрэглээний хязгаар дууслаа. Дараагийн төлсөн сард шинэчлэгдэнэ.',
+  )
   expect(within(alert).getByRole('link', { name: 'Багцууд' })).toBeInTheDocument()
   await waitFor(() => expect(screen.getByRole('button', { name: 'Илгээх' })).toBeDisabled())
 })

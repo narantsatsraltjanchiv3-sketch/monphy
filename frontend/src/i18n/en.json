@@ -127,7 +127,7 @@
       "busy": "MonPhy AI is busy right now. Please wait a minute and try again.",
       "signin": "Please sign in again.",
       "free-cap": "Today’s free MonPhy AI questions are used up for everyone. Come back tomorrow. Pro and Max plans don’t have this limit.",
-      "budget": "Your AI Bagsh limit for this month is used up. It resets next month.",
+      "budget": "The AI limit for this paid month is used up. It resets with your next paid month.",
       "limitMonthly": "This month’s free questions are used up. They reset on the 1st of next month."
     },
     "savedButBusy": "Your key is valid and saved, but the test answer didn't come through:"
@@ -441,7 +441,7 @@
     "outToday": "Today’s questions are used up. They reset at midnight.",
     "animationsLeft": "{{left}} of {{limit}} animations left this month.",
     "animationsPro": "Animations come with the Pro and Max plans.",
-    "outMonth": "Your AI Bagsh limit for this month is used up. It resets next month.",
+    "outMonth": "The AI limit for this paid month is used up. It resets with your next paid month.",
     "questionsLeftLongMonthly": "{{left}} of {{limit}} questions left this month. See plans",
     "outMonthly": "This month’s free questions are used up. They reset on the 1st of next month."
   },
@@ -458,7 +458,7 @@
     "until": "Until {{date}}",
     "usedToday": "Today: {{left}} of {{limit}} questions left",
     "usedMonth": "This month: {{left}} of {{limit}} animations left",
-    "resets": "Free questions, the Pro and Max AI usage limit and animations reset on the 1st of each month (Ulaanbaatar time).",
+    "resets": "Free questions reset on the 1st of each month (Ulaanbaatar time). A Pro or Max month starts on the day you pay and lasts 31 days.",
     "yours": "Yours",
     "freePrice": "0₮",
     "price": "{{price}}₮ / month",

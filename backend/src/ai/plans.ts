@@ -11,7 +11,8 @@
  * - Monthly AI budget: Pro and Max stop for the month when their answers have cost MonPhy `budgetMnt`
  *   tugrik (real Gemini cost from Google's token counts, converted with env.mntPerUsd). The rest of the price
  *   is MonPhy's margin. Free has no money budget (it is kept small by 10 cheap questions a month).
- *   Budgets reset on the 1st of each month (Ulaanbaatar time).
+ *   A paid plan's month (budget, best-model questions, animations) starts when the student pays and lasts
+ *   PLAN_MONTH_DAYS, so one payment never gives two budgets (see paidMonth). Free resets on the 1st, UB time.
  * - Students who connect their own Gemini key are not counted at all (that path never reaches us).
  */
 export type PlanId = 'free' | 'pro' | 'max'
@@ -39,6 +40,20 @@ export function nextDayReset(now: Date): string {
   const local = new Date(now.getTime() + UB_OFFSET_MS)
   const next = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() + 1)
   return new Date(next - UB_OFFSET_MS).toISOString()
+}
+
+/** Length of one paid month. The admin scripts sell plans in steps of this many days. */
+export const PLAN_MONTH_DAYS = 31
+
+/**
+ * The paid month `now` is in, counted back from the plan's end: a 3-month plan has 3 paid months, each with its own budget.
+ * `key` names its counters (its end time, so a new payment always starts new counters); `resetsAt` is when it ends.
+ */
+export function paidMonth(until: string, now: Date): { key: string; resetsAt: string } {
+  const ms = PLAN_MONTH_DAYS * 86_400_000
+  const end = Date.parse(until)
+  const resetsAt = new Date(end - Math.max(0, Math.ceil((end - now.getTime()) / ms) - 1) * ms).toISOString()
+  return { key: `to-${resetsAt}`, resetsAt }
 }
 
 /** When this month's counters reset (1st of next month, UB midnight). */
