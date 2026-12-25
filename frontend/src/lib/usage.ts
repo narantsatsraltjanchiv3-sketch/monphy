@@ -9,9 +9,9 @@ export type PlanId = 'free' | 'pro' | 'max'
 export type Usage = {
   plan: PlanId
   until: string | null
-  /** period: 'week' on the free plan (resets Monday 00:00 UB), 'day' on Pro/Max. */
+  /** period: 'month' on the free plan (resets on the 1st, 00:00 UB), 'day' on Pro/Max. */
   /** limit null = no question count (Pro/Max: only the monthly budget). */
-  questions: { used: number; limit: number | null; resetsAt: string; period?: 'day' | 'week' }
+  questions: { used: number; limit: number | null; resetsAt: string; period?: 'day' | 'month' }
   animations: { used: number; limit: number; resetsAt: string }
   /** Pro/Max: questions this month on the newest model (then the standard model). */
   best?: { used: number; limit: number; resetsAt: string }
@@ -26,8 +26,8 @@ export const PLANS: {
   priceMnt: number
   /** null = no question count (Pro/Max) */
   questionsPerDay: number | null
-  /** questionsPerDay counts per day, or per week on the free plan */
-  questionPeriod: 'day' | 'week'
+  /** questionsPerDay counts per day, or per month on the free plan */
+  questionPeriod: 'day' | 'month'
   animationsPerMonth: number
   bestPerMonth: number
 }[] = [
@@ -35,7 +35,7 @@ export const PLANS: {
     id: 'free',
     priceMnt: 0,
     questionsPerDay: 10,
-    questionPeriod: 'week',
+    questionPeriod: 'month',
     animationsPerMonth: 0,
     bestPerMonth: 0,
   },
@@ -125,8 +125,8 @@ export const budgetPercent = (u: Usage) =>
     : null
 export const budgetUsedUp = (u: Usage) => !!u.budget && u.budget.used >= u.budget.limit
 
-/** Free plan: questions count per week. */
-export const isWeekly = (u: Usage) => u.questions.period === 'week'
+/** Free plan: questions count per month. */
+export const isMonthly = (u: Usage) => u.questions.period === 'month'
 /** Pro/Max: no question count. */
 export const hasQuestionLimit = (u: Usage) => u.questions.limit !== null
 export const questionsLeft = (u: Usage) =>

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import type { AiSource } from '../ai/engine'
 import { useAi } from '../ai/useAi'
 import { useGemini } from '../gemini/useGemini'
-import { hasQuestionLimit, isWeekly, questionsLeft, useUsage } from '../lib/usage'
+import { hasQuestionLimit, isMonthly, questionsLeft, useUsage } from '../lib/usage'
 
 /** Settings → which AI answers: MonPhy AI (default, daily limit) or the student's own key. */
 export function AiSourceSection() {
@@ -47,7 +47,7 @@ export function AiSourceSection() {
           t('ai.sourceMonphy'),
           usage
             ? hasQuestionLimit(usage)
-              ? t(isWeekly(usage) ? 'ai.sourceMonphyUsageWeek' : 'ai.sourceMonphyUsage', {
+              ? t(isMonthly(usage) ? 'ai.sourceMonphyUsageMonthly' : 'ai.sourceMonphyUsage', {
                   plan: t(`plans.names.${usage.plan}`),
                   left: questionsLeft(usage),
                   limit: usage.questions.limit,

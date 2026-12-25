@@ -3,7 +3,7 @@
  *
  *   { userId, sk: 'plan',          plan, until }        the student's paid plan (until = ISO time)
  *   { userId, sk: 'q#2026-12-05',  n, expiresAt }       questions asked that day (UB time, Pro/Max)
- *   { userId, sk: 'w#2026-12-21',  n, expiresAt }       questions asked that week (Monday's date, Free)
+ *   { userId, sk: 'f#2026-12',     n, expiresAt }       questions asked that month (Free)
  *   { userId, sk: 'a#2026-12',     n, expiresAt }       animations made that month
  *   { userId, sk: 'b#2026-12',     n, expiresAt }       Pro/Max questions answered by the best model that month
  *   { userId, sk: 'm#2026-12',     n, expiresAt }       what this student's answers cost MonPhy that month (мөнгө, 1/100 ₮)
@@ -16,14 +16,14 @@
 import { env } from '../lib/env'
 import { usageStore } from '../store/usageStore'
 import { mntToMongo } from './pricing'
-import { dayKey, isPlanId, monthKey, nextDayReset, nextMonthReset, nextWeekReset, PLANS, type Plan, type PlanId, weekKey } from './plans'
+import { dayKey, isPlanId, monthKey, nextDayReset, nextMonthReset, PLANS, type Plan, type PlanId } from './plans'
 
 export type Meter = 'question' | 'animation'
 export type UsageSummary = {
   plan: PlanId
   until: string | null
   /** limit null: no question count (Pro/Max: only the monthly budget limits them) */
-  questions: { used: number; limit: number | null; resetsAt: string; period: 'day' | 'week' }
+  questions: { used: number; limit: number | null; resetsAt: string; period: 'day' | 'month' }
   animations: { used: number; limit: number; resetsAt: string }
   /** Pro/Max: questions this month on the best model (after that: standard model). */
   best: { used: number; limit: number; resetsAt: string }
@@ -35,10 +35,10 @@ const GLOBAL = '#global'
 const DAY_S = 86_400
 
 const meterKey = (meter: Meter, now: Date, plan: Plan) =>
-  meter === 'animation' ? `a#${monthKey(now)}` : plan.questionPeriod === 'week' ? `w#${weekKey(now)}` : `q#${dayKey(now)}`
+  meter === 'animation' ? `a#${monthKey(now)}` : plan.questionPeriod === 'month' ? `f#${monthKey(now)}` : `q#${dayKey(now)}`
 /** Counters delete themselves (DynamoDB TTL) a while after they stop mattering. */
 const expiry = (meter: Meter, now: Date, plan?: Plan) =>
-  Math.floor(now.getTime() / 1000) + (meter === 'animation' ? 40 : plan?.questionPeriod === 'week' ? 10 : 3) * DAY_S
+  Math.floor(now.getTime() / 1000) + (meter === 'animation' || plan?.questionPeriod === 'month' ? 40 : 3) * DAY_S
 
 /** Pro/Max questions are still counted (for statistics) but never stopped by the count. */
 const NO_LIMIT = 1_000_000_000
@@ -74,7 +74,7 @@ export type ReserveResult =
 /**
  * Take one question/animation from the student's allowance.
  * - plan_required: this plan has no animations
- * - limit:         used up for today / this week on Free (questions) or this month (animations)
+ * - limit:         used up for today / this month on Free (questions) or this month (animations)
  * - budget:        this month's AI budget (Pro 10 000₮, Max 20 000₮) is used up: Gemini is not called
  * - free_cap:      all free questions for today across MonPhy are used (protects the budget /
  *                  the free Gemini key's daily quota). Paid plans are not affected.
@@ -160,7 +160,7 @@ export async function getUsage(userId: string, now = new Date()): Promise<UsageS
     questions: {
       used: Number(q?.n ?? 0),
       limit: plan.questionsPerDay,
-      resetsAt: plan.questionPeriod === 'week' ? nextWeekReset(now) : nextDayReset(now),
+      resetsAt: plan.questionPeriod === 'month' ? nextMonthReset(now) : nextDayReset(now),
       period: plan.questionPeriod,
     },
     animations: { used: Number(a?.n ?? 0), limit: plan.animationsPerMonth, resetsAt: nextMonthReset(now) },

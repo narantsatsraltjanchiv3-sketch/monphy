@@ -195,17 +195,17 @@ test('plans screen: three monthly plans, the current one marked, and the student
   expect(cards[1]).toHaveTextContent('Сард 200 хүнд бодлого')
   expect(cards[2]).toHaveTextContent('Сард 400 хүнд бодлого')
   expect(cards[1]).not.toHaveTextContent('Энгийн асуулт тоологдохгүй')
-  expect(cards[0]).toHaveTextContent('Долоо хоногт 10 асуулт')
+  expect(cards[0]).toHaveTextContent('Сард 10 асуулт')
   expect(screen.getByText(testUser.id)).toBeInTheDocument()
 })
 
-test('free plan counts per week: the plans screen says "this week"', async () => {
+test('free plan counts per month: the plans screen says "this month"', async () => {
   usageNow = usage({
-    questions: { used: 3, limit: 10, resetsAt: '2026-12-27T16:00:00.000Z', period: 'week' },
+    questions: { used: 3, limit: 10, resetsAt: '2026-12-31T16:00:00.000Z', period: 'month' },
   })
   renderApp('/plans')
-  expect(await screen.findByText('Энэ долоо хоног: 10-аас 7 асуулт үлдсэн')).toBeInTheDocument()
-  expect(screen.getByText(/Үнэгүй багцад долоо хоногт 10 асуулт байна/)).toBeInTheDocument()
+  expect(await screen.findByText('Энэ сар: 10-аас 7 асуулт үлдсэн')).toBeInTheDocument()
+  expect(screen.getByText(/Үнэгүй багцад сард 10 асуулт байна/)).toBeInTheDocument()
 })
 
 test('Settings: switching to "my own key" without a key asks to connect, with a way back', async () => {

@@ -9,7 +9,7 @@ import {
   animationsLeft,
   budgetPercent,
   hasQuestionLimit,
-  isWeekly,
+  isMonthly,
   type PlanId,
   PLANS,
   questionsLeft,
@@ -53,7 +53,7 @@ export function PlansScreen() {
           )}
           {hasQuestionLimit(usage) && (
             <p className="mt-3">
-              {t(isWeekly(usage) ? 'plans.usedWeek' : 'plans.usedToday', {
+              {t(isMonthly(usage) ? 'plans.usedMonthly' : 'plans.usedToday', {
                 left: questionsLeft(usage),
                 limit: usage.questions.limit,
               })}
@@ -131,8 +131,8 @@ export function PlansScreen() {
                   <li>
                     ✓{' '}
                     {t(
-                      p.questionPeriod === 'week'
-                        ? 'plans.questionsPerWeek'
+                      p.questionPeriod === 'month'
+                        ? 'plans.questionsPerMonth'
                         : 'plans.questionsPerDay',
                       { n: p.questionsPerDay },
                     )}

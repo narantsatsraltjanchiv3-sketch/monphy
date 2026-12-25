@@ -21,7 +21,7 @@ Students in grades 6–12 and first-year college, on phones first.
 ## AI and cost
 
 **Who pays for the AI?**
-MonPhy pays Google for MonPhy AI. Free students get 10 questions a day on a cheap model (about $0.003 a
+MonPhy pays Google for MonPhy AI. Free students get 10 questions a month on a cheap model (about $0.003 a
 question). Pro (15 000₮) and Max (30 000₮) are monthly plans with more questions and animations. Each has a
 monthly AI budget (10 000₮ and 20 000₮ of Gemini cost), so even the heaviest user costs less than their plan, and a daily cap protects the free budget. Students can
 also use their own Gemini key without limits. → [ADR 0016](decisions/0016-monphy-ai-plans.md)

@@ -23,7 +23,7 @@ test('Mongolian and English have the same keys', () => {
   expect(paths(mn).sort()).toEqual(paths(en).sort())
 })
 
-test('the weekly limit message is a real sentence', () => {
-  expect(i18n.t('gemini.errors.limitWeek', { lng: 'mn' })).toMatch(/долоо хоног/)
-  expect(i18n.t('gemini.errors.limitWeek', { lng: 'en' })).toMatch(/this week/i)
+test('the monthly limit message is a real sentence', () => {
+  expect(i18n.t('gemini.errors.limitMonthly', { lng: 'mn' })).toMatch(/Энэ сарын/)
+  expect(i18n.t('gemini.errors.limitMonthly', { lng: 'en' })).toMatch(/this month/i)
 })

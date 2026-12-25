@@ -2,12 +2,12 @@ import { ConditionalCheckFailedException } from '@aws-sdk/client-dynamodb'
 import { DynamoDBDocumentClient, GetCommand, PutCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb'
 import { mockClient } from 'aws-sdk-client-mock'
 import { AiError, resetKeyCache, streamGemini, type GenerateRequest, type TokenUsage } from '../src/ai/gemini'
-import { dayKey, monthKey, nextDayReset, nextMonthReset, nextWeekReset, PLANS, weekKey } from '../src/ai/plans'
+import { dayKey, monthKey, nextDayReset, nextMonthReset, PLANS } from '../src/ai/plans'
 import { costMicros, microsToMongo } from '../src/ai/pricing'
 import { parseAiRequest } from '../src/ai/request'
 import { ONE_PROBLEM_RULE } from '../src/ai/prompts'
 import { buildGeminiRequest, handleAi, type Deps, type Sink } from '../src/ai/service'
-import { getPlan, reserve } from '../src/ai/usage'
+import { getPlan, getUsage, reserve } from '../src/ai/usage'
 
 const ddb = mockClient(DynamoDBDocumentClient)
 const conditionFailed = () => new ConditionalCheckFailedException({ message: 'no', $metadata: {} })
@@ -160,19 +160,17 @@ describe('usage', () => {
     expect(input.ExpressionAttributeValues?.[':limit']).toBe(1_000_000_000) // Pro: counted, never stopped by the count (the monthly budget limits it)
   })
 
-  test('free plan: 10 questions a WEEK, counted from Monday 00:00 Ulaanbaatar time', async () => {
-    expect(PLANS.free).toMatchObject({ questionsPerDay: 10, questionPeriod: 'week' })
-    // Friday 25 Dec 2026 (UB) → week of Monday 21 Dec; resets Monday 28 Dec 00:00 UB = 27 Dec 16:00 UTC
-    expect(weekKey(new Date('2026-12-25T03:00:00Z'))).toBe('2026-12-21')
-    expect(nextWeekReset(new Date('2026-12-25T03:00:00Z'))).toBe('2026-12-27T16:00:00.000Z')
-    // Sunday 23:30 UB is still the same week; Monday 00:30 UB is the next one
-    expect(weekKey(new Date('2026-12-27T15:30:00Z'))).toBe('2026-12-21')
-    expect(weekKey(new Date('2026-12-27T16:30:00Z'))).toBe('2026-12-28')
+  test('free plan: 10 questions a MONTH, counted from the 1st, 00:00 Ulaanbaatar time', async () => {
+    expect(PLANS.free).toMatchObject({ questionsPerDay: 10, questionPeriod: 'month' })
     ddb.on(UpdateCommand).resolves({ Attributes: { n: 1 } })
-    await reserve('u1', PLANS.free, 'question', new Date('2026-12-25T03:00:00Z'))
-    const input = ddb.commandCalls(UpdateCommand)[0].args[0].input
-    expect(input.Key).toEqual({ userId: 'u1', sk: 'w#2026-12-21' })
-    expect(input.ExpressionAttributeValues?.[':limit']).toBe(10)
+    // 31 Dec 23:30 UB is still December; 1 Jan 00:30 UB is the new month
+    await reserve('u1', PLANS.free, 'question', new Date('2026-12-31T15:30:00Z'))
+    await reserve('u1', PLANS.free, 'question', new Date('2026-12-31T16:30:00Z'))
+    const mine = ddb.commandCalls(UpdateCommand).map((c) => c.args[0].input).filter((i) => i.Key?.userId === 'u1')
+    expect(mine.map((i) => i.Key?.sk)).toEqual(['f#2026-12', 'f#2027-01'])
+    expect(mine[0].ExpressionAttributeValues?.[':limit']).toBe(10)
+    const usage = await getUsage('u1', new Date('2026-12-05T03:00:00Z'))
+    expect(usage.questions).toMatchObject({ limit: 10, period: 'month', resetsAt: '2026-12-31T16:00:00.000Z' })
   })
 
   test('limit reached', async () => {
