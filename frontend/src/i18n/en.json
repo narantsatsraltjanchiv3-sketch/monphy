@@ -553,7 +553,7 @@
     "titleIos": "Please open in Safari",
     "why": "Google sign-in doesn't work inside Messenger, Facebook or Instagram.",
     "openChrome": "Open in Chrome",
-    "stepsAndroid": "If that doesn't work: tap ⋯ or ⋮ at the top right → “Open in Chrome” / “Open in browser”.",
+    "stepsAndroid": "If that doesn't work: tap “Copy link” below and paste it into the bar at the top of Chrome or Samsung Internet.",
     "stepsIos": "Tap the ⋯ button on the screen → “Open in Safari” / “Open in browser”. Or copy the link and paste it into Safari.",
     "copy": "Copy link",
     "copied": "Copied"

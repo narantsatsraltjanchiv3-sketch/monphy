@@ -10,8 +10,11 @@ import App from './App.tsx'
 import { AuthProvider } from './auth/AuthContext'
 import { GeminiProvider } from './gemini/GeminiProvider'
 import { installTapFeedback } from './lib/tapFeedback'
+import { startAutoUpdate } from './lib/autoUpdate'
 
 installTapFeedback()
+
+startAutoUpdate()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
