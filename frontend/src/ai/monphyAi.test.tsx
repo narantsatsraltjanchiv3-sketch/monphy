@@ -169,29 +169,43 @@ test('plans screen: three monthly plans, the current one marked, and the student
     {
       plan: 'pro',
       until: '2027-01-05T00:00:00.000Z',
-      questions: { used: 4, limit: 30, resetsAt: '2026-12-05T16:00:00.000Z' },
+      questions: { used: 4, limit: null, resetsAt: '2026-12-05T16:00:00.000Z', period: 'day' },
       animations: { used: 2, limit: 30, resetsAt: '2026-12-31T16:00:00.000Z' },
-      best: { used: 40, limit: 150, resetsAt: '2026-12-31T16:00:00.000Z' },
+      best: { used: 40, limit: 200, resetsAt: '2026-12-31T16:00:00.000Z' },
     },
     4,
   )
   renderApp('/plans')
   expect(await screen.findByText('Таны багц: Pro')).toBeInTheDocument()
-  expect(screen.getByText('Өнөөдөр: 30-аас 26 асуулт үлдсэн')).toBeInTheDocument()
+  // Pro has no question count: only the monthly hard questions, animations and money limit
+  expect(screen.queryByText(/Өнөөдөр:/)).toBeNull()
   expect(screen.getByText('Энэ сар: 30-аас 28 хөдөлгөөнт дүрс үлдсэн')).toBeInTheDocument()
   expect(
-    screen.getByText('Шинэ Gemini Flash: энэ сард 150-аас 110 асуулт үлдсэн'),
+    screen.getByText('Шинэ Gemini Flash: энэ сард 200-аас 160 асуулт үлдсэн'),
   ).toBeInTheDocument()
   const cards = screen.getAllByRole('listitem').filter((li) => li.querySelector('h2'))
   expect(cards.map((c) => c.querySelector('h2')?.textContent)).toEqual(['Үнэгүй', 'Pro', 'Max'])
   expect(cards[1]).toHaveAttribute('aria-current', 'true')
   expect(cards[1]).toHaveTextContent('15,000₮ / сар')
   expect(cards[2]).toHaveTextContent('30,000₮ / сар')
-  expect(cards[2]).toHaveTextContent('Өдөрт 80 асуулт')
+  expect(cards[1]).not.toHaveTextContent('Өдөрт')
+  expect(cards[2]).not.toHaveTextContent('Өдөрт')
   expect(cards[2]).toHaveTextContent('Сард 100 хөдөлгөөнт дүрс')
   expect(cards[0]).toHaveTextContent('Энгийн Gemini загвар')
-  expect(cards[1]).toHaveTextContent('сард 150 хүнд бодлого')
+  expect(cards[1]).toHaveTextContent('Сард 200 хүнд бодлого')
+  expect(cards[2]).toHaveTextContent('Сард 400 хүнд бодлого')
+  expect(cards[1]).not.toHaveTextContent('Энгийн асуулт тоологдохгүй')
+  expect(cards[0]).toHaveTextContent('Долоо хоногт 10 асуулт')
   expect(screen.getByText(testUser.id)).toBeInTheDocument()
+})
+
+test('free plan counts per week: the plans screen says "this week"', async () => {
+  usageNow = usage({
+    questions: { used: 3, limit: 10, resetsAt: '2026-12-27T16:00:00.000Z', period: 'week' },
+  })
+  renderApp('/plans')
+  expect(await screen.findByText('Энэ долоо хоног: 10-аас 7 асуулт үлдсэн')).toBeInTheDocument()
+  expect(screen.getByText(/Үнэгүй багцад долоо хоногт 10 асуулт байна/)).toBeInTheDocument()
 })
 
 test('Settings: switching to "my own key" without a key asks to connect, with a way back', async () => {

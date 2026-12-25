@@ -127,7 +127,8 @@
       "busy": "MonPhy AI is busy right now. Please wait a minute and try again.",
       "signin": "Please sign in again.",
       "free-cap": "Today’s free MonPhy AI questions are used up for everyone. Come back tomorrow. Pro and Max plans don’t have this limit.",
-      "budget": "Your AI Bagsh limit for this month is used up. It resets next month."
+      "budget": "Your AI Bagsh limit for this month is used up. It resets next month.",
+      "errors.limitWeek": "This week’s questions are used up. They reset on Monday at 00:00."
     },
     "savedButBusy": "Your key is valid and saved, but the test answer didn't come through:"
   },
@@ -404,7 +405,7 @@
     },
     "gemini": {
       "title": "The AI Teacher",
-      "text": "The AI Teacher uses Google’s Gemini. By default it runs as “MonPhy AI”: MonPhy’s server sends your question to Gemini with MonPhy’s own key, so you don’t need a key. The free plan has 10 questions a day.\nYou can also connect your own Gemini API key. Google’s Gemini API terms have age rules, which may require the key owner to be 18 or older. If you are under 18, a parent or guardian should create and manage such a key.\nImages, formulas, tools and the dictionary work without the AI."
+      "text": "The AI Teacher uses Google’s Gemini. By default it runs as “MonPhy AI”: MonPhy’s server sends your question to Gemini with MonPhy’s own key, so you don’t need a key. The free plan has 10 questions a week.\nYou can also connect your own Gemini API key. Google’s Gemini API terms have age rules, which may require the key owner to be 18 or older. If you are under 18, a parent or guardian should create and manage such a key.\nImages, formulas, tools and the dictionary work without the AI."
     },
     "ai": {
       "title": "Using AI safely",
@@ -422,15 +423,17 @@
   "ai": {
     "sectionTitle": "Which AI answers",
     "sourceMonphy": "MonPhy AI",
-    "sourceMonphyHint": "No key needed. 10 free questions a day.",
+    "sourceMonphyHint": "No key needed. 10 free questions a week.",
     "sourceMonphyUsage": "{{plan}} plan · {{left}}/{{limit}} questions left today",
     "sourceOwn": "My own Gemini key",
     "sourceOwnHint": "Connected. MonPhy sets no limits.",
     "ownNotConnected": "Not connected. Connect it under “Gemini” below.",
     "monphyTitle": "Use MonPhy AI",
-    "monphyAbout": "No key needed. Ask 10 questions a day for free.",
+    "monphyAbout": "No key needed. Ask 10 questions a week for free.",
     "useMonphy": "Use MonPhy AI",
-    "orOwnKey": "Or connect your own Gemini key and use it without limits."
+    "orOwnKey": "Or connect your own Gemini key and use it without limits.",
+    "sourceMonphyUsageWeek": "{{plan}} plan · {{left}}/{{limit}} questions left this week",
+    "sourceMonphyPlan": "{{plan}} plan"
   },
   "usage": {
     "questionsLeft": "{{left}}/{{limit}} questions",
@@ -438,12 +441,14 @@
     "outToday": "Today’s questions are used up. They reset at midnight.",
     "animationsLeft": "{{left}} of {{limit}} animations left this month.",
     "animationsPro": "Animations come with the Pro and Max plans.",
-    "outMonth": "Your AI Bagsh limit for this month is used up. It resets next month."
+    "outMonth": "Your AI Bagsh limit for this month is used up. It resets next month.",
+    "questionsLeftLongWeek": "{{left}} of {{limit}} questions left this week. See plans",
+    "outWeek": "This week’s questions are used up. They reset on Monday at 00:00."
   },
   "plans": {
     "link": "Plans",
     "title": "MonPhy AI plans",
-    "intro": "MonPhy AI works without a key. The free plan has 10 questions a day. Want more? Choose a monthly plan.",
+    "intro": "MonPhy AI works without a key. The free plan has 10 questions a week. Want more? Choose a monthly plan.",
     "names": {
       "free": "Free",
       "pro": "Pro",
@@ -453,7 +458,7 @@
     "until": "Until {{date}}",
     "usedToday": "Today: {{left}} of {{limit}} questions left",
     "usedMonth": "This month: {{left}} of {{limit}} animations left",
-    "resets": "Questions reset every day at midnight, animations on the 1st of each month (Ulaanbaatar time).",
+    "resets": "Free questions reset every Monday, Pro and Max questions every day at 00:00, animations on the 1st of each month (Ulaanbaatar time).",
     "yours": "Yours",
     "freePrice": "0₮",
     "price": "{{price}}₮ / month",
@@ -471,11 +476,13 @@
     "ownAbout": "Get a free key from Google AI Studio and connect it: MonPhy sets no limits. The key is stored encrypted on your device only.",
     "ownLink": "Connect a key",
     "usedBest": "Newest Gemini Flash: {{left}} of {{limit}} questions left this month",
-    "bestModel": "Newest Gemini Flash for {{n}} hard problems a month (better at Mongolian physics). Simple questions don't count.",
+    "bestModel": "{{n}} hard problems a month",
     "standardModel": "Standard Gemini model",
     "monthUse": "AI use this month: {{percent}}%",
     "monthUseLabel": "AI use this month",
-    "fairUse": "Fair-use monthly limit (very heavy use pauses until the next month)"
+    "fairUse": "Fair-use monthly limit (very heavy use pauses until the next month)",
+    "questionsPerWeek": "{{n}} questions a week",
+    "usedWeek": "This week: {{left}} of {{limit}} questions left"
   },
   "careers": {
     "title": "Future Engineer",

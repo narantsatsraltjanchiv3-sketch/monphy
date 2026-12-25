@@ -12,7 +12,7 @@ import { formulaTex, symbolTex } from '../content/formulaText'
 import { getImage } from '../content/imageRepo'
 import type { AiEngine } from '../ai/engine'
 import { useAi } from '../ai/useAi'
-import { budgetUsedUp, questionsLeft, useUsage } from '../lib/usage'
+import { budgetUsedUp, hasQuestionLimit, isWeekly, questionsLeft, useUsage } from '../lib/usage'
 import { useOnline } from '../lib/useOnline'
 import { imageFromFile, imageFromUrl } from '../teacher/imageData'
 import { readTeacherLaunch } from '../teacher/launch'
@@ -78,7 +78,8 @@ export function TeacherScreen() {
 /** Errors about the MonPhy AI plan get a link to the plans. */
 const PLAN_ERRORS = new Set(['limit', 'plan-required', 'free-cap', 'budget'])
 
-function errorText(kind: string, t: TFunction) {
+function errorText(kind: string, t: TFunction, weekly = false) {
+  if (kind === 'limit' && weekly) return t('gemini.errors.limitWeek')
   return kind === 'empty'
     ? t('teacher.empty')
     : t(`gemini.errors.${kind}`, { defaultValue: t('gemini.errors.unknown') })
@@ -122,6 +123,7 @@ function Message({
   streaming,
   onRetry,
   onAnimate,
+  weekly,
 }: {
   m: ChatMsg
   last: boolean
@@ -129,6 +131,8 @@ function Message({
   onRetry: () => void
   /** Turn this answer's problem into an animation. */
   onAnimate?: () => void
+  /** free plan: questions count per week */
+  weekly?: boolean
 }) {
   const { t } = useTranslation()
   const { signOut } = useAuth()
@@ -173,7 +177,7 @@ function Message({
         {m.error && (
           <div role="alert" className="mt-2 rounded-2xl bg-accent/5 p-3">
             <p>
-              {errorText(m.error, t)}
+              {errorText(m.error, t, weekly)}
               {PLAN_ERRORS.has(m.error) && (
                 <>
                   {' '}
@@ -411,14 +415,17 @@ function TeacherChat({ engine, userId }: { engine: AiEngine; userId: string }) {
               </button>
             ))}
           </div>
-          {monphy && usage && (
+          {monphy && usage && hasQuestionLimit(usage) && (
             <Link
               to="/plans"
               className="ml-auto min-h-10 content-center rounded-full border border-line bg-surface px-3 text-sm font-semibold hover:border-neutral-400 focus-visible:outline-2 focus-visible:outline-accent"
-              aria-label={t('usage.questionsLeftLong', {
-                left: questionsLeft(usage),
-                limit: usage.questions.limit,
-              })}
+              aria-label={t(
+                isWeekly(usage) ? 'usage.questionsLeftLongWeek' : 'usage.questionsLeftLong',
+                {
+                  left: questionsLeft(usage),
+                  limit: usage.questions.limit,
+                },
+              )}
             >
               {t('usage.questionsLeft', {
                 left: questionsLeft(usage),
@@ -475,6 +482,7 @@ function TeacherChat({ engine, userId }: { engine: AiEngine; userId: string }) {
             <Message
               key={m.id}
               m={m}
+              weekly={!!usage && isWeekly(usage)}
               last={i === chat.messages.length - 1}
               streaming={chat.streaming}
               onRetry={() => void chat.retry()}
@@ -497,7 +505,13 @@ function TeacherChat({ engine, userId }: { engine: AiEngine; userId: string }) {
         )}
         {outOfQuestions && (
           <p role="status" className="mb-2 rounded-xl bg-accent/5 px-3 py-2 text-sm">
-            {t(monthUsedUp ? 'usage.outMonth' : 'usage.outToday')}{' '}
+            {t(
+              monthUsedUp
+                ? 'usage.outMonth'
+                : usage && isWeekly(usage)
+                  ? 'usage.outWeek'
+                  : 'usage.outToday',
+            )}{' '}
             <Link to="/plans" className="font-semibold text-accent underline">
               {t('plans.link')}
             </Link>

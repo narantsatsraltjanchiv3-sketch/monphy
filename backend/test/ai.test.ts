@@ -2,7 +2,7 @@ import { ConditionalCheckFailedException } from '@aws-sdk/client-dynamodb'
 import { DynamoDBDocumentClient, GetCommand, PutCommand, UpdateCommand } from '@aws-sdk/lib-dynamodb'
 import { mockClient } from 'aws-sdk-client-mock'
 import { AiError, resetKeyCache, streamGemini, type GenerateRequest, type TokenUsage } from '../src/ai/gemini'
-import { dayKey, monthKey, nextDayReset, nextMonthReset, PLANS } from '../src/ai/plans'
+import { dayKey, monthKey, nextDayReset, nextMonthReset, nextWeekReset, PLANS, weekKey } from '../src/ai/plans'
 import { costMicros, microsToMongo } from '../src/ai/pricing'
 import { parseAiRequest } from '../src/ai/request'
 import { buildGeminiRequest, handleAi, type Deps, type Sink } from '../src/ai/service'
@@ -20,8 +20,8 @@ beforeEach(() => {
 describe('plans and time', () => {
   test('limits keep the worst case under the price', () => {
     expect(PLANS.free).toMatchObject({ questionsPerDay: 10, animationsPerMonth: 0, priceMnt: 0 })
-    expect(PLANS.pro).toMatchObject({ questionsPerDay: 30, animationsPerMonth: 30, priceMnt: 15_000 })
-    expect(PLANS.max).toMatchObject({ questionsPerDay: 80, animationsPerMonth: 100, priceMnt: 30_000 })
+    expect(PLANS.pro).toMatchObject({ questionsPerDay: null, animationsPerMonth: 30, bestPerMonth: 200, budgetMnt: 10_000, priceMnt: 15_000 })
+    expect(PLANS.max).toMatchObject({ questionsPerDay: null, animationsPerMonth: 100, bestPerMonth: 400, budgetMnt: 20_000, priceMnt: 30_000 })
     // the AI budget is below the price; the rest is MonPhy's margin
     for (const p of [PLANS.pro, PLANS.max]) expect(p.budgetMnt!).toBeLessThan(p.priceMnt)
   })
@@ -144,7 +144,22 @@ describe('usage', () => {
     const input = ddb.commandCalls(UpdateCommand)[0].args[0].input
     expect(input.Key).toEqual({ userId: 'u1', sk: 'q#2026-12-05' })
     expect(input.ConditionExpression).toBe('attribute_not_exists(#n) OR #n < :limit')
-    expect(input.ExpressionAttributeValues?.[':limit']).toBe(30)
+    expect(input.ExpressionAttributeValues?.[':limit']).toBe(1_000_000_000) // Pro: counted, never stopped by the count (the monthly budget limits it)
+  })
+
+  test('free plan: 10 questions a WEEK, counted from Monday 00:00 Ulaanbaatar time', async () => {
+    expect(PLANS.free).toMatchObject({ questionsPerDay: 10, questionPeriod: 'week' })
+    // Friday 25 Dec 2026 (UB) → week of Monday 21 Dec; resets Monday 28 Dec 00:00 UB = 27 Dec 16:00 UTC
+    expect(weekKey(new Date('2026-12-25T03:00:00Z'))).toBe('2026-12-21')
+    expect(nextWeekReset(new Date('2026-12-25T03:00:00Z'))).toBe('2026-12-27T16:00:00.000Z')
+    // Sunday 23:30 UB is still the same week; Monday 00:30 UB is the next one
+    expect(weekKey(new Date('2026-12-27T15:30:00Z'))).toBe('2026-12-21')
+    expect(weekKey(new Date('2026-12-27T16:30:00Z'))).toBe('2026-12-28')
+    ddb.on(UpdateCommand).resolves({ Attributes: { n: 1 } })
+    await reserve('u1', PLANS.free, 'question', new Date('2026-12-25T03:00:00Z'))
+    const input = ddb.commandCalls(UpdateCommand)[0].args[0].input
+    expect(input.Key).toEqual({ userId: 'u1', sk: 'w#2026-12-21' })
+    expect(input.ExpressionAttributeValues?.[':limit']).toBe(10)
   })
 
   test('limit reached', async () => {
@@ -186,7 +201,7 @@ describe('usage', () => {
     expect(pro).toMatchObject({ ok: true, best: true })
     const bestCall = ddb.commandCalls(UpdateCommand)[1].args[0].input
     expect(bestCall.Key).toEqual({ userId: 'u1', sk: 'b#2026-12' })
-    expect(bestCall.ExpressionAttributeValues?.[':limit']).toBe(150)
+    expect(bestCall.ExpressionAttributeValues?.[':limit']).toBe(200)
 
     ddb.reset()
     ddb.on(UpdateCommand).resolvesOnce({ Attributes: { n: 5 } }).rejectsOnce(conditionFailed())

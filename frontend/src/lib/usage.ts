@@ -9,7 +9,9 @@ export type PlanId = 'free' | 'pro' | 'max'
 export type Usage = {
   plan: PlanId
   until: string | null
-  questions: { used: number; limit: number; resetsAt: string }
+  /** period: 'week' on the free plan (resets Monday 00:00 UB), 'day' on Pro/Max. */
+  /** limit null = no question count (Pro/Max: only the monthly budget). */
+  questions: { used: number; limit: number | null; resetsAt: string; period?: 'day' | 'week' }
   animations: { used: number; limit: number; resetsAt: string }
   /** Pro/Max: questions this month on the newest model (then the standard model). */
   best?: { used: number; limit: number; resetsAt: string }
@@ -22,19 +24,44 @@ export const PLANS: {
   id: PlanId
   /** Monthly price in tugrik. */
   priceMnt: number
-  questionsPerDay: number
+  /** null = no question count (Pro/Max) */
+  questionsPerDay: number | null
+  /** questionsPerDay counts per day, or per week on the free plan */
+  questionPeriod: 'day' | 'week'
   animationsPerMonth: number
   bestPerMonth: number
 }[] = [
-  { id: 'free', priceMnt: 0, questionsPerDay: 10, animationsPerMonth: 0, bestPerMonth: 0 },
-  { id: 'pro', priceMnt: 15_000, questionsPerDay: 30, animationsPerMonth: 30, bestPerMonth: 150 },
-  { id: 'max', priceMnt: 30_000, questionsPerDay: 80, animationsPerMonth: 100, bestPerMonth: 500 },
+  {
+    id: 'free',
+    priceMnt: 0,
+    questionsPerDay: 10,
+    questionPeriod: 'week',
+    animationsPerMonth: 0,
+    bestPerMonth: 0,
+  },
+  {
+    id: 'pro',
+    priceMnt: 15_000,
+    questionsPerDay: null,
+    questionPeriod: 'day',
+    animationsPerMonth: 30,
+    bestPerMonth: 200,
+  },
+  {
+    id: 'max',
+    priceMnt: 30_000,
+    questionsPerDay: null,
+    questionPeriod: 'day',
+    animationsPerMonth: 100,
+    bestPerMonth: 400,
+  },
 ]
 
-const isMeter = (x: unknown): x is Usage['questions'] =>
+const isMeter = (x: unknown, limitMayBeNull = false): x is Usage['questions'] =>
   !!x &&
   typeof (x as Usage['questions']).used === 'number' &&
-  typeof (x as Usage['questions']).limit === 'number' &&
+  (typeof (x as Usage['questions']).limit === 'number' ||
+    (limitMayBeNull && (x as Usage['questions']).limit === null)) &&
   typeof (x as Usage['questions']).resetsAt === 'string'
 
 export const isUsage = (x: unknown): x is Usage => {
@@ -42,7 +69,7 @@ export const isUsage = (x: unknown): x is Usage => {
   return (
     !!u &&
     (u.plan === 'free' || u.plan === 'pro' || u.plan === 'max') &&
-    isMeter(u.questions) &&
+    isMeter(u.questions, true) &&
     isMeter(u.animations)
   )
 }
@@ -98,5 +125,10 @@ export const budgetPercent = (u: Usage) =>
     : null
 export const budgetUsedUp = (u: Usage) => !!u.budget && u.budget.used >= u.budget.limit
 
-export const questionsLeft = (u: Usage) => Math.max(0, u.questions.limit - u.questions.used)
+/** Free plan: questions count per week. */
+export const isWeekly = (u: Usage) => u.questions.period === 'week'
+/** Pro/Max: no question count. */
+export const hasQuestionLimit = (u: Usage) => u.questions.limit !== null
+export const questionsLeft = (u: Usage) =>
+  u.questions.limit === null ? Infinity : Math.max(0, u.questions.limit - u.questions.used)
 export const animationsLeft = (u: Usage) => Math.max(0, u.animations.limit - u.animations.used)

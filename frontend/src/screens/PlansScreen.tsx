@@ -8,10 +8,12 @@ import { copyText } from '../lib/clipboard'
 import {
   animationsLeft,
   budgetPercent,
+  hasQuestionLimit,
+  isWeekly,
+  type PlanId,
   PLANS,
   questionsLeft,
   useUsage,
-  type PlanId,
 } from '../lib/usage'
 
 /** 2027.01.05 in Mongolian (browsers often lack Mongolian month names), "5 January 2027" in English. */
@@ -49,12 +51,14 @@ export function PlansScreen() {
               {t('plans.until', { date: dateText(usage.until, i18n.language) })}
             </p>
           )}
-          <p className="mt-3">
-            {t('plans.usedToday', {
-              left: questionsLeft(usage),
-              limit: usage.questions.limit,
-            })}
-          </p>
+          {hasQuestionLimit(usage) && (
+            <p className="mt-3">
+              {t(isWeekly(usage) ? 'plans.usedWeek' : 'plans.usedToday', {
+                left: questionsLeft(usage),
+                limit: usage.questions.limit,
+              })}
+            </p>
+          )}
           {usage.best && usage.best.limit > 0 && (
             <p>
               {t('plans.usedBest', {
@@ -123,7 +127,17 @@ export function PlansScreen() {
                   : t('plans.price', { price: p.priceMnt.toLocaleString('en-US') })}
               </p>
               <ul className="mt-3 flex flex-col gap-1 text-sm">
-                <li>✓ {t('plans.questionsPerDay', { n: p.questionsPerDay })}</li>
+                {p.questionsPerDay !== null && (
+                  <li>
+                    ✓{' '}
+                    {t(
+                      p.questionPeriod === 'week'
+                        ? 'plans.questionsPerWeek'
+                        : 'plans.questionsPerDay',
+                      { n: p.questionsPerDay },
+                    )}
+                  </li>
+                )}
                 <li>
                   {p.bestPerMonth
                     ? `✓ ${t('plans.bestModel', { n: p.bestPerMonth })}`
