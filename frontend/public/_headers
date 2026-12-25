@@ -1,0 +1,13 @@
+# Security headers for the app (Cloudflare static assets). The API sets its own in backend/src/cf/worker.ts.
+# - script-src needs 'unsafe-inline': AI animations are srcdoc frames, which inherit this policy, and their code is
+#   inline. They stay locked in by sandbox="allow-scripts" and their own stricter policy (visuals/animationDoc.ts).
+# - accounts.google.com = Sign in with Google. generativelanguage = a student's own Gemini key.
+# - raw.githubusercontent.com = the MP4s. If the videos move, change media-src too.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data: blob: https://*.googleusercontent.com; font-src 'self' data:; media-src 'self' data: blob: https://raw.githubusercontent.com; connect-src 'self' data: blob: https://accounts.google.com/gsi/ https://generativelanguage.googleapis.com; frame-src 'self' https://accounts.google.com/gsi/; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
