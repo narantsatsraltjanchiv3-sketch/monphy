@@ -13,6 +13,7 @@
 import { bearerToken, verifyGoogleIdToken, type Identity } from '../lib/auth'
 import { env } from '../lib/env'
 import { AiError, streamGemini, type GenerateRequest, type StreamFn } from './gemini'
+import { fixLetters } from './letters'
 import { animationPrompt, buildSystemInstruction, diagramPrompt, ONE_PROBLEM_RULE, VISUAL_SYSTEM } from './prompts'
 import { parseAiRequest, type AiRequest } from './request'
 import { costMicros, microsToMongo } from './pricing'
@@ -168,7 +169,8 @@ export async function handleAi(input: { authorization?: string; body?: string; s
       const stopIfClosed = () => ctrl.abort()
       input.signal?.addEventListener('abort', stopIfClosed)
       try {
-        const it = deps.stream(gen, ctrl.signal)
+        const raw = deps.stream(gen, ctrl.signal)
+        const it = req.kind === 'chat' ? fixLetters(raw, deps.stream, ctrl.signal) : raw
         let step = await (canFallBack ? firstWithin(it.next(), deps.firstTextTimeoutMs ?? env.firstTextTimeoutMs, ctrl) : it.next())
         for (;;) {
           if (step.done) {
