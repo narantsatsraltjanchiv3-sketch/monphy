@@ -128,7 +128,7 @@
       "signin": "Please sign in again.",
       "free-cap": "Today’s free MonPhy AI questions are used up for everyone. Come back tomorrow. Pro and Max plans don’t have this limit.",
       "budget": "Your AI Bagsh limit for this month is used up. It resets next month.",
-      "errors.limitWeek": "This week’s questions are used up. They reset on Monday at 00:00."
+      "limitWeek": "This week’s questions are used up. They reset on Monday at 00:00."
     },
     "savedButBusy": "Your key is valid and saved, but the test answer didn't come through:"
   },
