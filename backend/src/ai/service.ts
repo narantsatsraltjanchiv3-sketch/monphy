@@ -13,7 +13,7 @@
 import { bearerToken, verifyGoogleIdToken, type Identity } from '../lib/auth'
 import { env } from '../lib/env'
 import { AiError, streamGemini, type GenerateRequest, type StreamFn } from './gemini'
-import { animationPrompt, buildSystemInstruction, diagramPrompt, VISUAL_SYSTEM } from './prompts'
+import { animationPrompt, buildSystemInstruction, diagramPrompt, ONE_PROBLEM_RULE, VISUAL_SYSTEM } from './prompts'
 import { parseAiRequest, type AiRequest } from './request'
 import { costMicros, microsToMongo } from './pricing'
 import { routeChat, type Route } from './router/router'
@@ -71,21 +71,25 @@ function sendJson(sink: Sink, status: number, body: unknown) {
 }
 
 const MAX_TOKENS = { answer: 1536, steps: 3072, full: 4096 } as const
+/** Free plan: enough for one problem, not for a whole test in one photo. */
+const MAX_TOKENS_FREE = { answer: 768, steps: 1536, full: 2048 } as const
 
 export const meterFor = (r: AiRequest): Meter => (r.kind === 'animation' ? 'animation' : 'question')
 
 /** The exact Gemini request for an app request (the system prompt is always built here). */
-export function buildGeminiRequest(r: AiRequest, best: boolean): GenerateRequest {
+export function buildGeminiRequest(r: AiRequest, best: boolean, free = false): GenerateRequest {
   const model = best ? env.bestModel : env.standardModel
-  if (r.kind === 'chat')
+  if (r.kind === 'chat') {
+    const system = buildSystemInstruction(r.grade, r.difficulty, r.style)
     return {
       model,
       contents: r.contents,
-      systemInstruction: buildSystemInstruction(r.grade, r.difficulty, r.style),
+      systemInstruction: free ? `${system}\n\n${ONE_PROBLEM_RULE}` : system,
       temperature: 0.4,
       // shorter styles → shorter, cheaper answers (thinking tokens count here too)
-      maxOutputTokens: MAX_TOKENS[r.style],
+      maxOutputTokens: (free ? MAX_TOKENS_FREE : MAX_TOKENS)[r.style],
     }
+  }
   const prompt = r.kind === 'diagram' ? diagramPrompt(r.topic, r.lang) : animationPrompt(r.topic, r.lang)
   return {
     model,
@@ -146,7 +150,7 @@ export async function handleAi(input: { authorization?: string; body?: string; s
   // 5. Ask Gemini and stream the answer. If the best model is overloaded or too slow to start,
   //    answer with the standard model instead (and give the best-model share back).
   const started = Date.now()
-  const attempts = best ? [buildGeminiRequest(req, true), buildGeminiRequest(req, false)] : [buildGeminiRequest(req, false)]
+  const attempts = best ? [buildGeminiRequest(req, true), buildGeminiRequest(req, false)] : [buildGeminiRequest(req, false, planId === 'free')]
   let sentText = false
   let streamStarted = false
   const event = (data: unknown) => sink.write(`data: ${JSON.stringify(data)}\n\n`)

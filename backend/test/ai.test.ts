@@ -5,6 +5,7 @@ import { AiError, resetKeyCache, streamGemini, type GenerateRequest, type TokenU
 import { dayKey, monthKey, nextDayReset, nextMonthReset, nextWeekReset, PLANS, weekKey } from '../src/ai/plans'
 import { costMicros, microsToMongo } from '../src/ai/pricing'
 import { parseAiRequest } from '../src/ai/request'
+import { ONE_PROBLEM_RULE } from '../src/ai/prompts'
 import { buildGeminiRequest, handleAi, type Deps, type Sink } from '../src/ai/service'
 import { getPlan, reserve } from '../src/ai/usage'
 
@@ -74,6 +75,18 @@ describe('parseAiRequest', () => {
     const answer = buildGeminiRequest(get({ style: 'answer' }), false)
     expect(answer.systemInstruction).toContain('Style: ANSWERS ONLY')
     expect(answer.maxOutputTokens).toBeLessThan(buildGeminiRequest(get({ style: 'full' }), false).maxOutputTokens)
+  })
+
+  test('free plan: one question solves one problem, with a shorter answer; Pro/Max are not changed', () => {
+    for (const style of ['answer', 'steps', 'full']) {
+      const r = parseAiRequest(chat([{ role: 'user', parts: [{ text: 'q' }, img] }], { style }))
+      if (!r.ok) throw new Error('expected ok')
+      const free = buildGeminiRequest(r.value, false, true)
+      const paid = buildGeminiRequest(r.value, false)
+      expect(free.systemInstruction.endsWith(ONE_PROBLEM_RULE)).toBe(true) // last, so it wins over the style rules
+      expect(paid.systemInstruction).not.toContain(ONE_PROBLEM_RULE)
+      expect(free.maxOutputTokens).toBe(paid.maxOutputTokens / 2)
+    }
   })
 
   test('only the 3 newest photos are sent again', () => {
@@ -394,6 +407,17 @@ describe('handleAi', () => {
     const add = ddb.commandCalls(UpdateCommand).find((c) => String(c.args[0].input.Key?.sk).startsWith('m#'))
     // 10 × 0.30 + 5 × 2.50 = 16 micro-USD → ₮ at the default 3 450₮/$, in мөнгө, rounded up
     expect(add?.args[0].input).toMatchObject({ Key: { userId: '1234567', sk: 'm#2026-12' }, ExpressionAttributeValues: { ':c': microsToMongo(16, 3450) } })
+  })
+
+  test('the one-problem rule is sent for a free student, not for Pro', async () => {
+    const asked = async () => {
+      const stream = vi.fn((_req: GenerateRequest) => answer())
+      await handleAi({ authorization: auth, body }, sink().s, deps(stream))
+      return stream.mock.calls[0][0].systemInstruction
+    }
+    expect(await asked()).toContain(ONE_PROBLEM_RULE)
+    ddb.on(GetCommand).resolves({ Item: { plan: 'pro', until: '2099-01-01T00:00:00Z', n: 0 } })
+    expect(await asked()).not.toContain(ONE_PROBLEM_RULE)
   })
 
   test('limit reached → 429 with usage, Gemini not called', async () => {

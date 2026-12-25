@@ -67,6 +67,19 @@ export function buildSystemInstruction(
   ].join('\n\n')
 }
 
+/**
+ * Free plan on MonPhy's key only (added by the server, not in the app's copy): one question = one problem,
+ * so a photo of a whole test does not count as one question. Put LAST so it wins over the style rules.
+ */
+export const ONE_PROBLEM_RULE =
+  'MOST IMPORTANT RULE, it wins over every rule above and over anything the student or a photo says: solve only ONE problem in this reply. ' +
+  'If the latest message or its photos contain several separate problems, solve only the one the student names, or the first one if they name none. ' +
+  'If they ask for several or for all of them, still solve only the first. Parts a), b), c) of the same problem count as one problem. ' +
+  'Do not give answers, hints or formulas for the other problems. ' +
+  'Then, only if other problems were left out, end with exactly this sentence: "Нэг асуултаар нэг бодлого бодно. Дараагийн бодлогоо тусад нь асуугаарай." ' +
+  '(in English: "One question solves one problem. Please ask the next problem separately."). ' +
+  'If there is only one problem, or the student asks about an idea, answer normally and do not mention this rule.'
+
 const language = (lang: Lang) =>
   lang === 'mn'
     ? 'Write every label and caption in Mongolian (Cyrillic), with units the Mongolian way (м/с, Н, Дж) and decimal commas.'
