@@ -24,8 +24,8 @@
   ],
   "vars": {
     "AI_SMART_ROUTING": "on",
-    // Free questions for ALL students together per day. 20 suits a FREE Gemini key; raise it with a paid key.
-    "AI_GLOBAL_FREE_DAILY_LIMIT": "20",
+    // Free questions for ALL students together per day (normally about 1 000₮ a day at 200). A FREE Gemini key may stop earlier: Google has its own daily limit.
+    "AI_GLOBAL_FREE_DAILY_LIMIT": "200",
     // Only for local Vite dev (npm run dev in frontend/); the deployed app is on the same address as the API.
     "ALLOWED_ORIGINS": "http://localhost:5173"
   },
