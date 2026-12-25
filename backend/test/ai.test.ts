@@ -3,7 +3,7 @@ import { DynamoDBDocumentClient, GetCommand, PutCommand, UpdateCommand } from '@
 import { mockClient } from 'aws-sdk-client-mock'
 import { AiError, resetKeyCache, streamGemini, type GenerateRequest, type TokenUsage } from '../src/ai/gemini'
 import { dayKey, monthKey, nextDayReset, nextMonthReset, PLANS } from '../src/ai/plans'
-import { costMicros, microsToMongo } from '../src/ai/pricing'
+import { estimateTokens, costMicros, microsToMongo } from '../src/ai/pricing'
 import { parseAiRequest } from '../src/ai/request'
 import { ONE_PROBLEM_RULE } from '../src/ai/prompts'
 import { buildGeminiRequest, handleAi, type Deps, type Sink } from '../src/ai/service'
@@ -450,6 +450,55 @@ describe('handleAi', () => {
     await handleAi({ authorization: auth, body }, s, deps(half))
     expect(c.status).toBe(200)
     expect(events(c.body)).toEqual([{ t: 'Хүч ' }, { error: 'network' }])
+  })
+
+  describe('answers that do not finish still count for the monthly budget', () => {
+    const costs = () =>
+      ddb
+        .commandCalls(UpdateCommand)
+        .filter((c) => String(c.args[0].input.Key?.sk).startsWith('m#'))
+        .map((c) => c.args[0].input.ExpressionAttributeValues?.[':c'])
+
+    test('stopped halfway → the tokens used so far are counted once, and the question is not given back', async () => {
+      const stop = new AbortController()
+      const stream: Deps['stream'] = async function* (_req, signal, seen) {
+        Object.assign(seen!, { prompt: 100, output: 40, thoughts: 0 })
+        yield 'Хүч бол '
+        stop.abort()
+        expect(signal?.aborted).toBe(true)
+        throw new AiError('network', 'Stream interrupted')
+      }
+      await handleAi({ authorization: auth, body, signal: stop.signal }, sink().s, deps(stream))
+      expect(costs()).toEqual([microsToMongo(100 * 0.3 + 40 * 2.5, 3450)])
+      expect(ddb.commandCalls(UpdateCommand).some((x) => x.args[0].input.ExpressionAttributeValues?.[':minus'] === -1)).toBe(false)
+    })
+
+    test('stopped before the first word → an estimate is counted', async () => {
+      const stop = new AbortController()
+      // eslint-disable-next-line require-yield
+      const stream: Deps['stream'] = async function* () {
+        stop.abort()
+        throw new AiError('network', 'Could not reach Gemini')
+      }
+      await handleAi({ authorization: auth, body, signal: stop.signal }, sink().s, deps(stream))
+      expect(costs()).toHaveLength(1)
+      expect(costs()[0]).toBeGreaterThan(0)
+    })
+
+    test('Google refused the request → nothing is counted', async () => {
+      // eslint-disable-next-line require-yield
+      const stream: Deps['stream'] = async function* () {
+        throw new AiError('quota', 'Gemini 429', 429)
+      }
+      await handleAi({ authorization: auth, body }, sink().s, deps(stream))
+      expect(costs()).toEqual([])
+    })
+
+    test('the estimate: text, photos and thinking time, never more than the longest answer', () => {
+      const req: GenerateRequest = { model: 'x', systemInstruction: 'аб', temperature: 0, maxOutputTokens: 1000, contents: [{ role: 'user', parts: [{ text: 'абвг' }, { inlineData: { mimeType: 'image/jpeg', data: 'x' } }] }] }
+      expect(estimateTokens(req, 2000)).toEqual({ prompt: 1123, output: 0, thoughts: 300 })
+      expect(estimateTokens(req, 60_000).thoughts).toBe(1000)
+    })
   })
 
   describe('backup model when the best one is overloaded or slow', () => {

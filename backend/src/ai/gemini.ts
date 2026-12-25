@@ -19,6 +19,7 @@ export type GenerateRequest = {
   maxOutputTokens: number
 }
 export type TokenUsage = { prompt: number; output: number; thoughts: number }
+export const noTokens = (): TokenUsage => ({ prompt: 0, output: 0, thoughts: 0 })
 
 export type AiErrorKind = 'blocked' | 'quota' | 'server' | 'model-unavailable' | 'config' | 'network'
 export class AiError extends Error {
@@ -74,13 +75,14 @@ function errorFor(status: number): AiError {
   return new AiError('server', `Gemini ${status}`, status)
 }
 
-export type StreamFn = (req: GenerateRequest, signal?: AbortSignal) => AsyncGenerator<string, TokenUsage>
+/** `seen` is filled with the token counts as they arrive, so a stopped answer can be counted too. */
+export type StreamFn = (req: GenerateRequest, signal?: AbortSignal, seen?: TokenUsage) => AsyncGenerator<string, TokenUsage>
 
 /**
  * Stream an answer from Gemini. Yields text pieces; returns the token counts at the end.
  * Retries once on a temporary Google error before anything was sent to the student.
  */
-export async function* streamGemini(req: GenerateRequest, signal?: AbortSignal, fetchImpl: typeof fetch = fetch): AsyncGenerator<string, TokenUsage> {
+export async function* streamGemini(req: GenerateRequest, signal?: AbortSignal, fetchImpl: typeof fetch = fetch, usage: TokenUsage = noTokens()): AsyncGenerator<string, TokenUsage> {
   const key = await getGeminiKey()
   const body = JSON.stringify({
     contents: req.contents,
@@ -105,7 +107,6 @@ export async function* streamGemini(req: GenerateRequest, signal?: AbortSignal, 
   }
   if (!res?.ok || !res.body) throw new AiError('server', 'Empty answer from Gemini')
 
-  const usage: TokenUsage = { prompt: 0, output: 0, thoughts: 0 }
   let gotText = false
   const handle = (event: string): string => {
     const data = event

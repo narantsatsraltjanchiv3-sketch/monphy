@@ -4,7 +4,7 @@
  * broken one is corrected with one tiny extra question. If that fails, the word is sent as it was.
  */
 import { env } from '../lib/env'
-import type { StreamFn, TokenUsage } from './gemini'
+import { noTokens, type StreamFn, type TokenUsage } from './gemini'
 
 const REPAIR_TIMEOUT_MS = 4000
 /** Stop paying for corrections if an answer is full of broken words. */
@@ -49,9 +49,8 @@ async function repair(word: string, sentence: string, stream: StreamFn, signal: 
   }
 }
 
-/** The same answer stream, sent in whole words, with broken words corrected. */
-export async function* fixLetters(source: AsyncGenerator<string, TokenUsage>, stream: StreamFn, signal?: AbortSignal): AsyncGenerator<string, TokenUsage> {
-  const extra: TokenUsage = { prompt: 0, output: 0, thoughts: 0 }
+/** The same answer stream, sent in whole words, with broken words corrected. `extra` = tokens used for corrections. */
+export async function* fixLetters(source: AsyncGenerator<string, TokenUsage>, stream: StreamFn, signal?: AbortSignal, extra: TokenUsage = noTokens()): AsyncGenerator<string, TokenUsage> {
   let repairs = 0
   let before = ''
   let buffer = ''

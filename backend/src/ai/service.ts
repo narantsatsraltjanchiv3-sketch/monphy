@@ -12,11 +12,11 @@
  */
 import { bearerToken, verifyGoogleIdToken, type Identity } from '../lib/auth'
 import { env } from '../lib/env'
-import { AiError, streamGemini, type GenerateRequest, type StreamFn } from './gemini'
+import { AiError, noTokens, streamGemini, type GenerateRequest, type StreamFn } from './gemini'
 import { fixLetters } from './letters'
 import { animationPrompt, buildSystemInstruction, diagramPrompt, ONE_PROBLEM_RULE, VISUAL_SYSTEM } from './prompts'
 import { parseAiRequest, type AiRequest } from './request'
-import { costMicros, microsToMongo } from './pricing'
+import { costMicros, estimateTokens, microsToMongo } from './pricing'
 import { routeChat, type Route } from './router/router'
 import { addCost, getPlan, getUsage, reserve, type Meter } from './usage'
 
@@ -58,7 +58,7 @@ const shouldFallBack = (e: unknown) =>
 
 export const defaultDeps: Deps = {
   verify: (token) => verifyGoogleIdToken(token, env.googleClientId),
-  stream: (req, signal) => streamGemini(req, signal),
+  stream: (req, signal, seen) => streamGemini(req, signal, undefined, seen),
   now: () => new Date(),
 }
 
@@ -170,9 +170,13 @@ export async function handleAi(input: { authorization?: string; user?: Identity;
       const ctrl = new AbortController()
       const stopIfClosed = () => ctrl.abort()
       input.signal?.addEventListener('abort', stopIfClosed)
+      const attemptStarted = Date.now()
+      const seen = noTokens()
+      const corrections = noTokens()
+      let counted = false
       try {
-        const raw = deps.stream(gen, ctrl.signal)
-        const it = req.kind === 'chat' ? fixLetters(raw, deps.stream, ctrl.signal) : raw
+        const raw = deps.stream(gen, ctrl.signal, seen)
+        const it = req.kind === 'chat' ? fixLetters(raw, deps.stream, ctrl.signal, corrections) : raw
         let step = await (canFallBack ? firstWithin(it.next(), deps.firstTextTimeoutMs ?? env.firstTextTimeoutMs, ctrl) : it.next())
         for (;;) {
           if (step.done) {
@@ -180,6 +184,7 @@ export async function handleAi(input: { authorization?: string; user?: Identity;
             if (!sentText) await refund() // empty answer: don't charge the student
             const cost = costMicros(gen.model, step.value)
             const costMongo = microsToMongo(cost, env.mntPerUsd)
+            counted = true
             await addCost(user.sub, costMongo, now)
             event({ done: true, usage: await getUsage(user.sub, deps.now()) })
             log({ kind: req.kind, model: gen.model, plan: planId, fallback: i > 0, pHard: route ? Math.round(route.p * 100) / 100 : undefined, ms: Date.now() - started, costUsd: cost / 1e6, costMnt: costMongo / 100, ...step.value })
@@ -192,6 +197,14 @@ export async function handleAi(input: { authorization?: string; user?: Identity;
         }
         break
       } catch (e) {
+        // Stopped, cut off or too slow: Google still charges for what it did, so it counts for the budget
+        if (!counted) {
+          const used = seen.prompt === 0 && ctrl.signal.aborted ? estimateTokens(gen, Date.now() - attemptStarted) : seen
+          const cost = costMicros(gen.model, used) + costMicros(env.standardModel, corrections)
+          const costMongo = microsToMongo(cost, env.mntPerUsd)
+          await addCost(user.sub, costMongo, now).catch(logError)
+          if (cost > 0) log({ kind: req.kind, model: gen.model, plan: planId, stopped: true, ms: Date.now() - attemptStarted, costUsd: cost / 1e6, costMnt: costMongo / 100, ...used })
+        }
         if (canFallBack && !sentText && !input.signal?.aborted && shouldFallBack(e)) {
           log({ kind: req.kind, model: gen.model, plan: planId, fallbackBecause: e instanceof AiError ? e.kind : 'timeout' })
           await giveBackBest()
