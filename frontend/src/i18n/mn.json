@@ -547,5 +547,15 @@
     "failed": "Бүртгэлийг устгаж чадсангүй. Юу ч устаагүй. Дахин оролдоно уу.",
     "signInAgain": "Дахин нэвтэрсний дараа бүртгэлээ устгана уу.",
     "deleted": "Таны MonPhy бүртгэл устгагдлаа."
+  },
+  "openInBrowser": {
+    "titleAndroid": "Chrome-оор нээнэ үү",
+    "titleIos": "Safari-аар нээнэ үү",
+    "why": "Messenger, Facebook, Instagram дотроос Google-ээр нэвтрэх боломжгүй.",
+    "openChrome": "Chrome-оор нээх",
+    "stepsAndroid": "Болохгүй бол: баруун дээд буланд байгаа ⋯ эсвэл ⋮ → «Open in Chrome» / «Open in browser».",
+    "stepsIos": "Дэлгэц дээрх ⋯ товч → «Open in Safari» / «Open in browser». Эсвэл холбоосыг хуулаад Safari-д буулгана уу.",
+    "copy": "Холбоос хуулах",
+    "copied": "Хуулсан"
   }
 }

@@ -547,5 +547,15 @@
     "failed": "Your account could not be deleted. Nothing was removed. Please try again.",
     "signInAgain": "Please sign in again, then delete your account.",
     "deleted": "Your MonPhy account was deleted."
+  },
+  "openInBrowser": {
+    "titleAndroid": "Please open in Chrome",
+    "titleIos": "Please open in Safari",
+    "why": "Google sign-in doesn't work inside Messenger, Facebook or Instagram.",
+    "openChrome": "Open in Chrome",
+    "stepsAndroid": "If that doesn't work: tap ⋯ or ⋮ at the top right → “Open in Chrome” / “Open in browser”.",
+    "stepsIos": "Tap the ⋯ button on the screen → “Open in Safari” / “Open in browser”. Or copy the link and paste it into Safari.",
+    "copy": "Copy link",
+    "copied": "Copied"
   }
 }

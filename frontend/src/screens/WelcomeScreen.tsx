@@ -5,7 +5,9 @@ import { useAuth } from '../auth/useAuth'
 import { GoogleSignInButton } from '../components/GoogleSignInButton'
 import { LanguageSwitch } from '../components/LanguageSwitch'
 import { Logo } from '../components/Logo'
+import { OpenInBrowserNotice } from '../components/OpenInBrowserNotice'
 import { clearAccountDeleted, wasAccountJustDeleted } from '../lib/account'
+import { isInAppBrowser } from '../lib/inAppBrowser'
 
 export function WelcomeScreen() {
   const { t } = useTranslation()
@@ -42,7 +44,11 @@ export function WelcomeScreen() {
             {t('account.deleted')}
           </p>
         )}
-        <GoogleSignInButton onSuccess={() => navigate(from, { replace: true })} />
+        {isInAppBrowser() ? (
+          <OpenInBrowserNotice />
+        ) : (
+          <GoogleSignInButton onSuccess={() => navigate(from, { replace: true })} />
+        )}
         <p className="mt-4 text-center text-sm text-balance text-muted">
           {t('auth.privacyNote')}{' '}
           <Link to="/privacy" className="font-medium underline underline-offset-4 hover:text-ink">
