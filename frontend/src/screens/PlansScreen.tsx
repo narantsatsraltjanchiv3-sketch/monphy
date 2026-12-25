@@ -5,6 +5,7 @@ import { useAi } from '../ai/useAi'
 import { useAuth } from '../auth/useAuth'
 import { Button } from '../components/Button'
 import { copyText } from '../lib/clipboard'
+import { CONTACT_EMAIL, mailTo } from '../lib/contact'
 import {
   animationsLeft,
   budgetPercent,
@@ -174,6 +175,13 @@ export function PlansScreen() {
             </Button>
           </div>
         )}
+        <a
+          href={mailTo(t('contact.buySubject'), t('contact.buyBody', { id: user?.id ?? '' }))}
+          className="mt-4 inline-flex min-h-12 items-center rounded-2xl bg-accent-fill px-5 font-semibold text-white hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          {t('contact.write')}
+        </a>
+        <p className="mt-2 text-sm break-all text-muted select-all">{CONTACT_EMAIL}</p>
       </section>
 
       <section aria-labelledby="plan-own" className="rounded-3xl border border-line bg-surface p-5">

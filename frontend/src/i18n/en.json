@@ -468,7 +468,7 @@
     "diagrams": "Diagrams (count as questions)",
     "photos": "Ask with a photo of your homework",
     "howToBuyTitle": "How to get a plan",
-    "howToBuy": "Paying with QPay is coming soon. For now, contact MonPhy and give them your ID below.",
+    "howToBuy": "Paying with QPay is coming soon. For now, write to the email address below. Say if you want Pro or Max, and include your ID.",
     "yourId": "Your ID:",
     "copy": "Copy",
     "copied": "Copied ✓",
@@ -531,7 +531,6 @@
       }
     },
     "contact": "Questions? Contact MonPhy: {{email}}",
-    "contactNoEmail": "Questions? Contact MonPhy through your teacher or the MonPhy team.",
     "link": "Privacy policy"
   },
   "account": {
@@ -556,5 +555,13 @@
     "stepsIos": "Tap the ⋯ button on the screen → “Open in Safari” / “Open in browser”. Or copy the link and paste it into Safari.",
     "copy": "Copy link",
     "copied": "Copied"
+  },
+  "contact": {
+    "report": "Report a problem",
+    "reportSubject": "MonPhy: a problem",
+    "reportBody": "What went wrong?\n\nPhone type (iPhone / Android):\n",
+    "write": "Write an email",
+    "buySubject": "Getting a MonPhy plan",
+    "buyBody": "Hello. I would like a MonPhy plan.\n\nPlan (Pro / Max): \nMy ID: {{id}}\n"
   }
 }

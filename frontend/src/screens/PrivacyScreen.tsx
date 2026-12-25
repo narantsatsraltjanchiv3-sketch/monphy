@@ -2,11 +2,9 @@ import { useTranslation } from 'react-i18next'
 import { Link, useNavigate } from 'react-router-dom'
 import { ChevronIcon, ShieldIcon } from '../components/icons'
 import { LanguageSwitch } from '../components/LanguageSwitch'
+import { CONTACT_EMAIL } from '../lib/contact'
 
 const SECTIONS = ['device', 'server', 'ai', 'share', 'kids', 'delete', 'changes'] as const
-
-/** Contact address on the privacy page: set VITE_CONTACT_EMAIL when building. */
-const contactEmail = (import.meta.env.VITE_CONTACT_EMAIL ?? '').trim()
 
 /** Privacy policy: public, readable before sign-in (Google sign-in and app stores link to it). */
 export function PrivacyScreen() {
@@ -47,19 +45,13 @@ export function PrivacyScreen() {
           </section>
         ))}
         <p className="mt-8 rounded-2xl bg-card p-4">
-          {contactEmail ? (
-            <>
-              {t('privacyPage.contact', { email: '' })}
-              <a
-                href={`mailto:${contactEmail}`}
-                className="font-semibold text-accent underline underline-offset-4"
-              >
-                {contactEmail}
-              </a>
-            </>
-          ) : (
-            t('privacyPage.contactNoEmail')
-          )}
+          {t('privacyPage.contact', { email: '' })}
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="font-semibold break-all text-accent underline underline-offset-4"
+          >
+            {CONTACT_EMAIL}
+          </a>
         </p>
       </main>
     </div>

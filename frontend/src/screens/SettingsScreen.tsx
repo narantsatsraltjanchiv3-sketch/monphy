@@ -9,6 +9,7 @@ import { InstallAppSection } from '../components/InstallAppSection'
 import { LanguageSwitch } from '../components/LanguageSwitch'
 import { ThemeSwitch } from '../components/ThemeSwitch'
 import { useGemini } from '../gemini/useGemini'
+import { CONTACT_EMAIL, mailTo } from '../lib/contact'
 
 export function SettingsScreen() {
   const { t } = useTranslation()
@@ -81,6 +82,14 @@ export function SettingsScreen() {
           {t(geminiStatus === 'connected' ? 'gemini.manage' : 'gemini.connect')}
         </span>
       </Link>
+
+      <a
+        href={mailTo(t('contact.reportSubject'), t('contact.reportBody'))}
+        className="mt-4 block rounded-3xl border border-line bg-card p-5 hover:border-neutral-300 focus-visible:outline-2 focus-visible:outline-accent"
+      >
+        <span className="block font-semibold">{t('contact.report')}</span>
+        <span className="block text-sm break-all text-muted">{CONTACT_EMAIL}</span>
+      </a>
 
       <p className="mt-6 text-sm text-muted">{t('gemini.signOutNote')}</p>
       <Button
