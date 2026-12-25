@@ -150,7 +150,6 @@ export function PlansScreen() {
                 </li>
                 <li>✓ {t('plans.diagrams')}</li>
                 <li>✓ {t('plans.photos')}</li>
-                {p.id !== 'free' && <li className="text-muted">· {t('plans.fairUse')}</li>}
               </ul>
             </li>
           )

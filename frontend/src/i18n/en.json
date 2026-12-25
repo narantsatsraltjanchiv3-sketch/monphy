@@ -458,7 +458,7 @@
     "until": "Until {{date}}",
     "usedToday": "Today: {{left}} of {{limit}} questions left",
     "usedMonth": "This month: {{left}} of {{limit}} animations left",
-    "resets": "Free questions reset every Monday, Pro and Max questions every day at 00:00, animations on the 1st of each month (Ulaanbaatar time).",
+    "resets": "Free questions reset every Monday. The Pro and Max AI usage limit and animations reset on the 1st of each month (Ulaanbaatar time).",
     "yours": "Yours",
     "freePrice": "0₮",
     "price": "{{price}}₮ / month",
@@ -480,7 +480,6 @@
     "standardModel": "Standard Gemini model",
     "monthUse": "AI use this month: {{percent}}%",
     "monthUseLabel": "AI use this month",
-    "fairUse": "Fair-use monthly limit (very heavy use pauses until the next month)",
     "questionsPerWeek": "{{n}} questions a week",
     "usedWeek": "This week: {{left}} of {{limit}} questions left"
   },
