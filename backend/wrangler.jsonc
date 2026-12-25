@@ -18,7 +18,7 @@
       "binding": "DB",
       "database_name": "monphy",
       // Replaced by the real id after `npx wrangler d1 create monphy` (step 4 in docs/cloudflare-setup.md)
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "3a93b642-4eef-4e8f-9e56-8bdc60ca8fe5",
       "migrations_dir": "cf/migrations"
     }
   ],
