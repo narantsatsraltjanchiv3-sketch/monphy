@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Only the pages people can open without signing in. Update the address if the site's name changes. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://monphy.physics-mn.workers.dev/welcome</loc></url>
+  <url><loc>https://monphy.physics-mn.workers.dev/privacy</loc></url>
+</urlset>

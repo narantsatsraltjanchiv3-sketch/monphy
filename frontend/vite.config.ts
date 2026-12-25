@@ -19,7 +19,7 @@ export default defineConfig({
         // (public/videos, ≈28 MB) are NOT precached for now.
         globPatterns: ['**/*.{js,css,html,svg,woff2,webp,png,jpg}'],
         globIgnores: ['animations/**', 'videos/**'],
-        navigateFallbackDenylist: [/^\/api\//],
+        navigateFallbackDenylist: [/^\/api\//, /^\/(robots\.txt|sitemap\.xml)$/],
         // Images from another server (VITE_API_BASE_URL / IMAGES_BASE_URL) are kept after the first view.
         runtimeCaching: [
           {

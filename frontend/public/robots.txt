@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /api/
+
+Sitemap: https://monphy.physics-mn.workers.dev/sitemap.xml
