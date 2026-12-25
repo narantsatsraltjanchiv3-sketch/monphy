@@ -563,5 +563,12 @@
     "write": "Write an email",
     "buySubject": "Getting a MonPhy plan",
     "buyBody": "Hello. I would like a MonPhy plan.\n\nPlan (Pro / Max): \nMy ID: {{id}}\n"
+  },
+  "crash": {
+    "title": "Sorry, something went wrong",
+    "text": "Please try loading MonPhy again. Nothing you saved is deleted.",
+    "reload": "Load again",
+    "home": "Home page",
+    "again": "If it happens again, write to us:"
   }
 }

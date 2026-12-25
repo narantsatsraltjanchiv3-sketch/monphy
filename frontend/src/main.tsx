@@ -7,6 +7,7 @@ import './i18n'
 import './lib/theme'
 import './lib/install' // catch the install prompt early, before Settings opens
 import App from './App.tsx'
+import { CrashBoundary } from './components/CrashBoundary'
 import { AuthProvider } from './auth/AuthContext'
 import { GeminiProvider } from './gemini/GeminiProvider'
 import { installTapFeedback } from './lib/tapFeedback'
@@ -18,12 +19,14 @@ startAutoUpdate()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <AuthProvider>
-      <GeminiProvider>
-        <BrowserRouter>
-          <App />
-        </BrowserRouter>
-      </GeminiProvider>
-    </AuthProvider>
+    <CrashBoundary>
+      <AuthProvider>
+        <GeminiProvider>
+          <BrowserRouter>
+            <App />
+          </BrowserRouter>
+        </GeminiProvider>
+      </AuthProvider>
+    </CrashBoundary>
   </StrictMode>,
 )
