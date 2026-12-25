@@ -86,9 +86,9 @@ dashboard in a browser; no Node, wrangler or Docker on your computer.
    |---|---|
    | Project name | `monphy` (must match `"name"` in wrangler.jsonc) |
    | Production branch | `main` |
-   | Root directory | `backend` |
-   | Build command | `npm ci && npm --prefix ../frontend ci` |
-   | Deploy command | `npm run cf:ci` |
+   | Root directory | empty (`/`) |
+   | Build command | `cd backend && npm ci && npm --prefix ../frontend ci` |
+   | Deploy command | `cd backend && npm run cf:ci` |
    Under **Build variables** add `VITE_GOOGLE_CLIENT_ID` = the Client ID from `frontend/.env` (public, not a
    secret). Click **Save and Deploy**.
    `npm run cf:ci` creates/updates the tables, loads formulas and images, builds the app and deploys it.
