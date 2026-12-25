@@ -17,7 +17,10 @@ const backend = fileURLToPath(new URL('../', import.meta.url))
 
 const envFile = `${frontend}.env`
 const fromFile = existsSync(envFile) ? /^VITE_GOOGLE_CLIENT_ID=(.*)$/m.exec(readFileSync(envFile, 'utf8'))?.[1]?.trim() : undefined
-const clientId = (process.env.VITE_GOOGLE_CLIENT_ID || fromFile || '').replace(/^["']|["']$/g, '')
+// MonPhy's Google OAuth Client ID. Public (it is in every built page), so it lives here and the
+// Cloudflare build needs no variable for it (a dashboard variable is ignored: it was easy to mistype).
+const PUBLIC_GOOGLE_CLIENT_ID = '173556936192-ptcmvg2tlrual15d2nmonf42k1ubqeg4.apps.googleusercontent.com'
+const clientId = (fromFile || PUBLIC_GOOGLE_CLIENT_ID).replace(/^["']|["']$/g, '')
 if (!/^[0-9]+-[a-z0-9]+\.apps\.googleusercontent\.com$/.test(clientId)) {
   console.error('Set VITE_GOOGLE_CLIENT_ID in frontend/.env (Google Cloud → Credentials → OAuth client ID)')
   process.exit(1)
