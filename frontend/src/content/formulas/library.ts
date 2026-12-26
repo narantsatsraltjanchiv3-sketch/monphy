@@ -702,6 +702,7 @@ export const FORMULAS: Formula[] = [
           mn: 'Ж',
           en: 'J',
         },
+        symbolEn: 'W',
       },
       {
         symbol: 'F',
@@ -2046,12 +2047,12 @@ export const FORMULAS: Formula[] = [
       {
         symbol: 'G',
         meaning: {
-          mn: 'гравитацийн тогтмол',
-          en: 'gravitational constant (6.674 × 10⁻¹¹ N·m²/kg²)',
+          mn: 'гравитацийн тогтмол (6,674 × 10⁻¹¹)',
+          en: 'gravitational constant (6.674 × 10⁻¹¹)',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'Н·м²/кг²',
+          en: 'N·m²/kg²',
         },
       },
       {
@@ -2110,12 +2111,12 @@ export const FORMULAS: Formula[] = [
       {
         symbol: 'G',
         meaning: {
-          mn: 'гравитацийн тогтмол',
-          en: 'gravitational constant',
+          mn: 'гравитацийн тогтмол (6,674 × 10⁻¹¹)',
+          en: 'gravitational constant (6.674 × 10⁻¹¹)',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'Н·м²/кг²',
+          en: 'N·m²/kg²',
         },
       },
       {
@@ -5549,12 +5550,12 @@ export const FORMULAS: Formula[] = [
       {
         symbol: 'k_B',
         meaning: {
-          mn: 'Больцманы тогтмол',
-          en: 'Boltzmann constant',
+          mn: 'Больцманы тогтмол (1,38 × 10⁻²³)',
+          en: 'Boltzmann constant (1.38 × 10⁻²³)',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'Ж/К',
+          en: 'J/K',
         },
       },
       {
@@ -5604,23 +5605,23 @@ export const FORMULAS: Formula[] = [
       {
         symbol: '\\nu',
         meaning: {
-          mn: 'моль',
-          en: 'moles',
+          mn: 'бодисын хэмжээ',
+          en: 'amount of substance',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'моль',
+          en: 'mol',
         },
       },
       {
         symbol: 'R',
         meaning: {
-          mn: 'хийн тогтмол',
-          en: 'molar gas constant (8.314 J/(mol·K))',
+          mn: 'хийн тогтмол (8,314)',
+          en: 'molar gas constant (8.314)',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'Ж/(моль·К)',
+          en: 'J/(mol·K)',
         },
       },
       {
@@ -5703,12 +5704,12 @@ export const FORMULAS: Formula[] = [
       {
         symbol: '\\nu',
         meaning: {
-          mn: 'моль',
+          mn: 'бодисын хэмжээ',
           en: 'amount of substance',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'моль',
+          en: 'mol',
         },
       },
       {
@@ -7227,12 +7228,12 @@ export const FORMULAS: Formula[] = [
       {
         symbol: 'v',
         meaning: {
-          mn: 'дууны хурд (агаарт ≈ 340 м/с)',
-          en: 'speed of sound (≈ 340 m/s in air)',
+          mn: 'дууны хурд (агаарт ≈ 340)',
+          en: 'speed of sound (≈ 340 in air)',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'м/с',
+          en: 'm/s',
         },
       },
       {
@@ -7286,8 +7287,8 @@ export const FORMULAS: Formula[] = [
           en: 'speed of sound',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'м/с',
+          en: 'm/s',
         },
       },
       {
@@ -7297,8 +7298,8 @@ export const FORMULAS: Formula[] = [
           en: 'observer speed',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'м/с',
+          en: 'm/s',
         },
       },
       {
@@ -7308,8 +7309,8 @@ export const FORMULAS: Formula[] = [
           en: 'source speed',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'м/с',
+          en: 'm/s',
         },
       },
     ],
@@ -7877,12 +7878,12 @@ export const FORMULAS: Formula[] = [
       {
         symbol: 'k',
         meaning: {
-          mn: 'Кулоны тогтмол',
-          en: 'Coulomb constant (8.99 × 10⁹ N·m²/C²)',
+          mn: 'Кулоны тогтмол (8,99 × 10⁹)',
+          en: 'Coulomb constant (8.99 × 10⁹)',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'Н·м²/Кл²',
+          en: 'N·m²/C²',
         },
       },
       {
@@ -8430,8 +8431,8 @@ export const FORMULAS: Formula[] = [
           en: 'inductive reactance',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'Ом',
+          en: 'Ω',
         },
       },
       {
@@ -8441,8 +8442,8 @@ export const FORMULAS: Formula[] = [
           en: 'capacitive reactance',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'Ом',
+          en: 'Ω',
         },
       },
     ],
@@ -8464,8 +8465,8 @@ export const FORMULAS: Formula[] = [
           en: 'electric field',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'В/м',
+          en: 'V/m',
         },
       },
       {
@@ -8475,8 +8476,8 @@ export const FORMULAS: Formula[] = [
           en: 'magnetic field',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'Тл',
+          en: 'T',
         },
       },
       {
@@ -8486,8 +8487,8 @@ export const FORMULAS: Formula[] = [
           en: 'charge density',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'Кл/м³',
+          en: 'C/m³',
         },
       },
       {
@@ -8497,8 +8498,8 @@ export const FORMULAS: Formula[] = [
           en: 'current density',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'А/м²',
+          en: 'A/m²',
         },
       },
     ],
@@ -10357,12 +10358,12 @@ export const FORMULAS: Formula[] = [
       {
         symbol: 'k',
         meaning: {
-          mn: 'эрэмбийн дугаар',
-          en: 'order',
+          mn: 'эрэмбийн дугаар (бүхэл тоо)',
+          en: 'order (an integer)',
         },
         unit: {
           mn: '—',
-          en: 'integer',
+          en: '—',
         },
       },
       {
@@ -11129,8 +11130,8 @@ export const FORMULAS: Formula[] = [
           en: 'relativistic momentum',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'кг·м/с',
+          en: 'kg·m/s',
         },
       },
     ],
@@ -11152,8 +11153,8 @@ export const FORMULAS: Formula[] = [
           en: 'Ricci tensor',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'м⁻²',
+          en: 'm⁻²',
         },
       },
       {
@@ -11174,8 +11175,8 @@ export const FORMULAS: Formula[] = [
           en: 'cosmological constant',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'м⁻²',
+          en: 'm⁻²',
         },
       },
       {
@@ -11185,8 +11186,8 @@ export const FORMULAS: Formula[] = [
           en: 'stress-energy tensor',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'Ж/м³',
+          en: 'J/m³',
         },
       },
     ],
@@ -11500,12 +11501,12 @@ export const FORMULAS: Formula[] = [
       {
         symbol: 'h',
         meaning: {
-          mn: 'Планкийн тогтмол',
-          en: 'Planck constant (6.626 × 10⁻³⁴ J·s)',
+          mn: 'Планкийн тогтмол (6,626 × 10⁻³⁴)',
+          en: 'Planck constant (6.626 × 10⁻³⁴)',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'Ж·с',
+          en: 'J·s',
         },
       },
       {
@@ -11628,8 +11629,8 @@ export const FORMULAS: Formula[] = [
           en: 'energy levels',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'эВ',
+          en: 'eV',
         },
       },
       {
@@ -11679,12 +11680,12 @@ export const FORMULAS: Formula[] = [
       {
         symbol: '\\hbar',
         meaning: {
-          mn: 'h / 2π',
-          en: 'reduced Planck constant',
+          mn: 'бууруулсан Планкийн тогтмол ħ = h/2π (1,055 × 10⁻³⁴)',
+          en: 'reduced Planck constant ħ = h/2π (1.055 × 10⁻³⁴)',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'Ж·с',
+          en: 'J·s',
         },
       },
     ],
@@ -11716,19 +11717,19 @@ export const FORMULAS: Formula[] = [
           en: 'Hamiltonian operator',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'Ж',
+          en: 'J',
         },
       },
       {
         symbol: '\\hbar',
         meaning: {
-          mn: 'диракийн тогтмол',
-          en: 'reduced Planck constant (Dirac constant)',
+          mn: 'бууруулсан Планкийн тогтмол ħ = h/2π (1,055 × 10⁻³⁴)',
+          en: 'reduced Planck constant ħ = h/2π (1.055 × 10⁻³⁴)',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'Ж·с',
+          en: 'J·s',
         },
       },
     ],
@@ -12497,12 +12498,12 @@ export const FORMULAS: Formula[] = [
       {
         symbol: '\\sigma',
         meaning: {
-          mn: 'Стефан-Больцманы тогтмол',
-          en: 'Stefan–Boltzmann constant (5.67 × 10⁻⁸ W/(m²·K⁴))',
+          mn: 'Стефан-Больцманы тогтмол (5,67 × 10⁻⁸)',
+          en: 'Stefan–Boltzmann constant (5.67 × 10⁻⁸)',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'Вт/(м²·К⁴)',
+          en: 'W/(m²·K⁴)',
         },
       },
       {
@@ -12552,12 +12553,12 @@ export const FORMULAS: Formula[] = [
       {
         symbol: 'b',
         meaning: {
-          mn: 'Винийн тогтмол (≈ 2.898e-3 м·К)',
-          en: "Wien's constant (≈ 2.898 × 10⁻³ m·K)",
+          mn: 'Винийн тогтмол (≈ 2,898 × 10⁻³)',
+          en: "Wien's constant (≈ 2.898 × 10⁻³)",
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'м·К',
+          en: 'm·K',
         },
       },
     ],
@@ -12585,12 +12586,12 @@ export const FORMULAS: Formula[] = [
       {
         symbol: 'G',
         meaning: {
-          mn: 'гравитацийн тогтмол',
-          en: 'gravitational constant',
+          mn: 'гравитацийн тогтмол (6,674 × 10⁻¹¹)',
+          en: 'gravitational constant (6.674 × 10⁻¹¹)',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'Н·м²/кг²',
+          en: 'N·m²/kg²',
         },
       },
       {
@@ -12640,12 +12641,12 @@ export const FORMULAS: Formula[] = [
       {
         symbol: 'H_0',
         meaning: {
-          mn: 'Хабблийн тогтмол (≈ 70 км/(с·Мпк))',
-          en: 'Hubble constant (~70 km/s/Mpc)',
+          mn: 'Хабблийн тогтмол (≈ 70)',
+          en: 'Hubble constant (≈ 70)',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: 'км/(с·Мпк)',
+          en: 'km/(s·Mpc)',
         },
       },
       {
@@ -12761,12 +12762,12 @@ export const FORMULAS: Formula[] = [
       {
         symbol: 'p',
         meaning: {
-          mn: 'жилийн параллакс (нумын секундээр)',
-          en: 'annual parallax (in arcseconds)',
+          mn: 'жилийн параллакс (нумын секунд)',
+          en: 'annual parallax (arcseconds)',
         },
         unit: {
-          mn: '—',
-          en: '—',
+          mn: '″',
+          en: '″',
         },
       },
     ],

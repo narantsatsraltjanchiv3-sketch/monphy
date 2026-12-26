@@ -57,6 +57,27 @@ describe('formula library (generated from docs/formulas/*.json)', () => {
       expect((await getFormulas(t.id)).length).toBeGreaterThanOrEqual(8)
   })
 
+  test('speeds, energies, resistances and physical constants always have a unit', () => {
+    const missing = FORMULAS.flatMap((f) =>
+      f.variables
+        .filter(
+          (v) =>
+            (v.unit.mn === '—' || v.unit.en === '—') &&
+            /speed|velocity|constant|reactance|resistance|momentum|energy|amount of|charge density|field$/i.test(
+              v.meaning.en,
+            ),
+        )
+        .map((v) => `${f.id}: ${v.symbol}`),
+    )
+    expect(missing).toEqual([])
+  })
+
+  test('the English view uses the same letter in the formula and in its list', () => {
+    const work = FORMULAS.find((f) => f.id === 'vectors-work-dot')!
+    expect(work.latexEn).toMatch(/^W = /)
+    expect(work.variables[0]).toMatchObject({ symbol: 'A', symbolEn: 'W' })
+  })
+
   test('ids are unique, start with the topic id and are URL/API-safe', () => {
     const ids = FORMULAS.map((f) => f.id)
     expect(new Set(ids).size).toBe(ids.length)

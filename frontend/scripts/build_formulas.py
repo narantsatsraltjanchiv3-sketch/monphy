@@ -191,6 +191,46 @@ for ci, (c, ce) in enumerate(zip(mn['categories'], en['categories'])):
         formulas.append(item)
     add_additions(c['id'], tid)
 
+# ---------- units and names missing from the source files (written by hand) ----------
+UNIT_EN['Мпк'] = 'Mpc'
+G = ('гравитацийн тогтмол (6,674 × 10⁻¹¹)', 'gravitational constant (6.674 × 10⁻¹¹)', 'Н·м²/кг²')
+HBAR = ('бууруулсан Планкийн тогтмол ħ = h/2π (1,055 × 10⁻³⁴)', 'reduced Planck constant ħ = h/2π (1.055 × 10⁻³⁴)', 'Ж·с')
+MOLES = ('бодисын хэмжээ', 'amount of substance', 'моль')
+FIX = {  # (app formula id, symbol) → (Mongolian meaning or None = keep, English meaning or None = keep, unit)
+ ('dynamics-05', 'G'): G, ('dynamics-06', 'G'): G, ('astrophysics-03', 'G'): G,
+ ('thermodynamics-03', 'k_B'): ('Больцманы тогтмол (1,38 × 10⁻²³)', 'Boltzmann constant (1.38 × 10⁻²³)', 'Ж/К'),
+ ('thermodynamics-04', '\\nu'): MOLES, ('thermodynamics-06', '\\nu'): MOLES,
+ ('thermodynamics-04', 'R'): ('хийн тогтмол (8,314)', 'molar gas constant (8.314)', 'Ж/(моль·К)'),
+ ('waves-07', 'v'): ('дууны хурд (агаарт ≈ 340)', 'speed of sound (≈ 340 in air)', 'м/с'),
+ ('waves-08', 'v'): (None, None, 'м/с'), ('waves-08', 'v_o'): (None, None, 'м/с'), ('waves-08', 'v_s'): (None, None, 'м/с'),
+ ('electromagnetism-01', 'k'): ('Кулоны тогтмол (8,99 × 10⁹)', 'Coulomb constant (8.99 × 10⁹)', 'Н·м²/Кл²'),
+ ('electromagnetism-10', 'X_L'): (None, None, 'Ом'), ('electromagnetism-10', 'X_C'): (None, None, 'Ом'),
+ ('electromagnetism-11', 'E'): (None, None, 'В/м'), ('electromagnetism-11', 'B'): (None, None, 'Тл'),
+ ('electromagnetism-11', '\\rho'): (None, None, 'Кл/м³'), ('electromagnetism-11', 'J'): (None, None, 'А/м²'),
+ ('optics-07', 'k'): ('эрэмбийн дугаар (бүхэл тоо)', 'order (an integer)', '—'),
+ ('relativity-04', 'p'): (None, None, 'кг·м/с'),
+ ('relativity-05', 'R_{\\mu\\nu}'): (None, None, 'м⁻²'), ('relativity-05', '\\Lambda'): (None, None, 'м⁻²'),
+ ('relativity-05', 'T_{\\mu\\nu}'): (None, None, 'Ж/м³'),
+ ('quantum-01', 'h'): ('Планкийн тогтмол (6,626 × 10⁻³⁴)', 'Planck constant (6.626 × 10⁻³⁴)', 'Ж·с'),
+ ('quantum-04', 'E_n, E_m'): (None, None, 'эВ'),
+ ('quantum-05', '\\hbar'): HBAR, ('quantum-06', '\\hbar'): HBAR, ('quantum-06', '\\hat{H}'): (None, None, 'Ж'),
+ ('astrophysics-01', '\\sigma'): ('Стефан-Больцманы тогтмол (5,67 × 10⁻⁸)', 'Stefan–Boltzmann constant (5.67 × 10⁻⁸)', 'Вт/(м²·К⁴)'),
+ ('astrophysics-02', 'b'): ('Винийн тогтмол (≈ 2,898 × 10⁻³)', "Wien's constant (≈ 2.898 × 10⁻³)", 'м·К'),
+ ('astrophysics-04', 'H_0'): ('Хабблийн тогтмол (≈ 70)', 'Hubble constant (≈ 70)', 'км/(с·Мпк)'),
+ ('astrophysics-parallax', 'p'): ('жилийн параллакс (нумын секунд)', 'annual parallax (arcseconds)', '″'),
+}
+SYMBOL_EN = {('vectors-work-dot', 'A'): 'W'}  # the English formula uses another letter
+UNIT_EN.setdefault('км', 'km')
+for f in formulas:
+    for v in f['variables']:
+        key = (f['id'], v['symbol'])
+        if key in FIX:
+            a, b, u = FIX.pop(key)
+            v['meaning'] = dict(mn=a or v['meaning']['mn'], en=b or v['meaning']['en'])
+            v['unit'] = dict(mn=u, en=unit_en(u))
+        if key in SYMBOL_EN: v['symbolEn'] = SYMBOL_EN.pop(key)
+if FIX or SYMBOL_EN: raise SystemExit(f'Fixes that match nothing: {list(FIX) + list(SYMBOL_EN)}')
+
 constants = []
 CONST_EN = {'g':'Free-fall acceleration','G':'Gravitational constant','c':'Speed of light in vacuum','h':'Planck constant','k_B':'Boltzmann constant','N_A':'Avogadro constant',
             'R':'Molar gas constant','k':'Coulomb constant','e':'Elementary charge','m_e':'Electron mass','m_p':'Proton mass','\\sigma':'Stefan–Boltzmann constant'}
