@@ -11,6 +11,8 @@ import type { D1Like } from '../store/d1'
 /** __Host-: the browser accepts it only with Secure, Path=/ and for this exact address. */
 const COOKIE = '__Host-monphy'
 export const SESSION_SECONDS = 30 * 86_400
+/** Devices one student can be signed in on. */
+export const MAX_SESSIONS = 10
 /** Move the end date at most once a day, not on every request (each move is a database write). */
 const RENEW_AFTER_SECONDS = 86_400
 
@@ -34,6 +36,11 @@ export async function createSession(db: D1Like, userId: string): Promise<string>
   await db
     .prepare('INSERT INTO sessions (id_hash, user_id, expires_at) VALUES (?1, ?2, ?3)')
     .bind(await sha256(id), userId, nowSeconds() + SESSION_SECONDS)
+    .run()
+  // The newest devices stay signed in; older sign-ins end, so the table can't be filled up
+  await db
+    .prepare('DELETE FROM sessions WHERE user_id = ?1 AND id_hash NOT IN (SELECT id_hash FROM sessions WHERE user_id = ?1 ORDER BY expires_at DESC, rowid DESC LIMIT ?2)')
+    .bind(userId, MAX_SESSIONS)
     .run()
   return cookie(id, SESSION_SECONDS)
 }

@@ -26,6 +26,7 @@ import { isSlug, MAX_PROGRESS_BYTES, parseProgressUpdate } from '../lib/validate
 import { d1UsageStore, deleteExpiredUsage, deleteProgress, formulaRows, getProgress, imageRows, updateProgress, type D1Like } from '../store/d1'
 import { setUsageStore, usageStore } from '../store/usageStore'
 import { forgetUsage, restoreUsage } from './deletedAccount'
+import { allowed } from './rateLimit'
 import { deleteExpiredReports, MAX_REPORT_BYTES, parseReport, saveReport } from './reports'
 import { CLEAR_COOKIE, createSession, deleteExpiredSessions, deleteSession, deleteUserSessions, isOwnOrigin, readSession, sessionCookie } from './session'
 
@@ -38,7 +39,14 @@ export type Env = {
 }
 type Ctx = { waitUntil(promise: Promise<unknown>): void }
 
-const SECURITY = { 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer' }
+/** For every API answer. The app's own pages have theirs in frontend/public/_headers. */
+const SECURITY = {
+  'x-content-type-options': 'nosniff',
+  'referrer-policy': 'no-referrer',
+  'x-frame-options': 'DENY',
+  'content-security-policy': "default-src 'none'; frame-ancestors 'none'",
+  'strict-transport-security': 'max-age=31536000',
+}
 const CACHEABLE = { 'cache-control': 'private, max-age=300' }
 
 function json(status: number, body: unknown, headers: Record<string, string> = {}) {
@@ -56,9 +64,10 @@ function loadConfig(env: Env) {
   for (const [k, v] of Object.entries(env)) if (typeof v === 'string') process.env[k] = v
 }
 
-function corsHeaders(request: Request): Record<string, string> {
+/** LOCAL ONLY (Vite on another port). The live app and API share one address, so no other site is ever let in. */
+function corsHeaders(request: Request, env: Env): Record<string, string> {
   const origin = request.headers.get('origin')
-  if (!origin || !config.allowedOrigins.includes(origin)) return {}
+  if (env.MONPHY_LOCAL !== '1' || !origin || !config.allowedOrigins.includes(origin)) return {}
   return {
     'access-control-allow-origin': origin,
     vary: 'origin',
@@ -85,8 +94,22 @@ function verifier(env: Env) {
 async function readText(request: Request, max: number): Promise<string | null> {
   const declared = Number(request.headers.get('content-length') ?? 0)
   if (declared > max) return null
-  const text = await request.text()
-  return new TextEncoder().encode(text).length > max ? null : text
+  if (!request.body) return ''
+  // Counted while it arrives: the declared size can be missing or false
+  const reader = request.body.getReader()
+  const decoder = new TextDecoder()
+  let size = 0
+  let text = ''
+  for (;;) {
+    const { value, done } = await reader.read()
+    if (done) return text + decoder.decode()
+    size += value.byteLength
+    if (size > max) {
+      await reader.cancel().catch(() => undefined)
+      return null
+    }
+    text += decoder.decode(value, { stream: true })
+  }
 }
 
 /** MonPhy AI: handleAi writes into a stream that the browser reads as it arrives. */
@@ -112,7 +135,7 @@ async function ai(request: Request, env: Env, ctx: Ctx, cors: Record<string, str
       writer.close().catch(() => undefined)
     },
   }
-  const run = handleAi({ authorization: request.headers.get('authorization') ?? undefined, user, body, signal: request.signal }, sink, { ...defaultDeps, verify: verifier(env) })
+  const run = handleAi({ authorization: request.headers.get('authorization') ?? undefined, user, body, signal: request.signal }, sink, { ...defaultDeps, verify: verifier(env), allow: (id) => allowed(env.RATE_AI, id) })
     .catch((e) => {
       logError('ai', e)
       if (started) writer.close().catch(() => undefined)
@@ -151,10 +174,12 @@ async function session(request: Request, env: Env, cors: Record<string, string>)
 }
 
 async function api(request: Request, env: Env, ctx: Ctx, path: string): Promise<Response> {
-  const cors = corsHeaders(request)
+  const cors = corsHeaders(request, env)
   const method = request.method
   if (method === 'OPTIONS') return new Response(null, { status: 204, headers: cors })
   if (path === '/health') return json(200, { ok: true }, cors)
+  const tooMany = () => json(429, { error: 'busy' }, { ...cors, 'retry-after': '60' })
+  if (!(await allowed(env.RATE_ADDRESS, request.headers.get('cf-connecting-ip') ?? 'unknown'))) return tooMany()
   if (path === '/session') return session(request, env, cors)
 
   // A session cookie counts only when no Google token is sent
@@ -183,6 +208,8 @@ async function api(request: Request, env: Env, ctx: Ctx, path: string): Promise<
       return json(403, { message: 'Forbidden' }, cors) // never log the token
     }
   }
+
+  if (!(await allowed(env.RATE_STUDENT, user.sub))) return tooMany()
 
   const q = Object.fromEntries(new URL(request.url).searchParams)
   try {

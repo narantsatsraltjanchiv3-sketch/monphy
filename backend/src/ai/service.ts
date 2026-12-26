@@ -28,6 +28,8 @@ export interface Sink {
 }
 
 export type Deps = {
+  /** Short-term limit per student (Cloudflare: cf/rateLimit.ts). Missing = no such limit. */
+  allow?: (userId: string) => Promise<boolean>
   verify: (token: string) => Promise<Identity>
   stream: StreamFn
   now: () => Date
@@ -121,6 +123,9 @@ export async function handleAi(input: { authorization?: string; user?: Identity;
       return sendJson(sink, 403, { error: 'forbidden' })
     }
   }
+
+  // Too many at once (a script, or a stuck button): stop before anything is counted or paid for
+  if (deps.allow && !(await deps.allow(user.sub))) return sendJson(sink, 429, { error: 'busy' })
 
   // 2. What they ask
   const parsed = parseAiRequest(input.body)

@@ -76,6 +76,89 @@ describe('routing and sign-in (same rules as API Gateway + authorizer)', () => {
   })
 })
 
+describe('security', () => {
+  /** Like Cloudflare's limiter: `max` calls per key, then no. */
+  const limiter = (max: number) => {
+    const seen = new Map<string, number>()
+    return {
+      seen,
+      limit: async ({ key }: { key: string }) => {
+        seen.set(key, (seen.get(key) ?? 0) + 1)
+        return { success: seen.get(key)! <= max }
+      },
+    }
+  }
+
+  test('the live server (no MONPHY_LOCAL) lets no other address in, not even localhost', async () => {
+    env.MONPHY_LOCAL = undefined
+    const res = await call('/api/health', { token: null, headers: { origin: 'http://localhost:5173' } })
+    expect(res.headers.get('access-control-allow-origin')).toBeNull()
+  })
+
+  test('every API answer has the security headers', async () => {
+    for (const res of [await call('/api/health', { token: null }), await call('/api/usage', { token: null }), await call('/api/usage'), await call('/api/ai', { method: 'POST', body: '{}' })]) {
+      expect(res.headers.get('content-security-policy')).toContain("frame-ancestors 'none'")
+      expect(res.headers.get('x-frame-options')).toBe('DENY')
+      expect(res.headers.get('strict-transport-security')).toContain('max-age=')
+      expect(res.headers.get('x-content-type-options')).toBe('nosniff')
+    }
+  })
+
+  test('too many calls from one address → 429 before the token is even checked', async () => {
+    env.RATE_ADDRESS = limiter(2)
+    const from = (ip: string) => call('/api/usage', { token: 'x'.repeat(40), headers: { 'cf-connecting-ip': ip } })
+    expect([(await from('1.1.1.1')).status, (await from('1.1.1.1')).status]).toEqual([403, 403])
+    const res = await from('1.1.1.1')
+    expect(res.status).toBe(429)
+    expect(res.headers.get('retry-after')).toBe('60')
+    expect((await from('2.2.2.2')).status).toBe(403) // another address is not affected
+  })
+
+  test('too many calls from one student → 429', async () => {
+    env.RATE_STUDENT = limiter(1)
+    expect((await call('/api/usage')).status).toBe(200)
+    expect((await call('/api/usage')).status).toBe(429)
+  })
+
+  test('too many AI questions at once → 429 "busy", and no question is used up', async () => {
+    const rate = limiter(0)
+    env.RATE_AI = rate
+    const gemini = vi.fn()
+    vi.stubGlobal('fetch', gemini)
+    const body = JSON.stringify({ kind: 'chat', grade: 9, difficulty: 'medium', contents: [{ role: 'user', parts: [{ text: 'F = ma?' }] }] })
+    const res = await call('/api/ai', { method: 'POST', body })
+    expect(res.status).toBe(429)
+    expect(await res.json()).toEqual({ error: 'busy' })
+    expect([...rate.seen.keys()]).toEqual([TEST_SUB])
+    expect(gemini).not.toHaveBeenCalled()
+    expect((await (await call('/api/usage')).json()).questions.used).toBe(0)
+  })
+
+  test('a broken limiter does not lock students out', async () => {
+    env.RATE_STUDENT = { limit: async () => Promise.reject(new Error('down')) }
+    expect((await call('/api/usage')).status).toBe(200)
+  })
+
+  test('a body that hides its size is cut off at the limit', async () => {
+    let sent = 0
+    const body = new ReadableStream<Uint8Array>({
+      pull(c) {
+        sent++
+        if (sent > 100) c.close()
+        else c.enqueue(new Uint8Array(1024 * 1024).fill(97))
+      },
+    })
+    const res = await call('/api/ai', { method: 'POST', body, duplex: 'half' } as RequestInit)
+    expect(res.status).toBe(413)
+    expect(sent).toBeLessThan(12)
+  })
+
+  test('only the 10 newest sign-ins of a student are kept', async () => {
+    for (let i = 0; i < 12; i++) await call('/api/session', { method: 'POST', headers: { origin: 'https://monphy.test' } })
+    expect(db.sqlite.prepare('SELECT count(*) n FROM sessions').get()).toEqual({ n: 10 })
+  })
+})
+
 describe('content from D1', () => {
   test('formulas: all topics in order, with formulas; one topic; bad topic → 400', async () => {
     const all = await (await call('/api/formulas')).json()

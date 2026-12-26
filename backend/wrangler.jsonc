@@ -25,10 +25,14 @@
   "vars": {
     "AI_SMART_ROUTING": "on",
     // Free questions for ALL students together per day (normally about 1 000₮ a day at 200). A FREE Gemini key may stop earlier: Google has its own daily limit.
-    "AI_GLOBAL_FREE_DAILY_LIMIT": "200",
-    // Only for local Vite dev (npm run dev in frontend/); the deployed app is on the same address as the API.
-    "ALLOWED_ORIGINS": "http://localhost:5173"
+    "AI_GLOBAL_FREE_DAILY_LIMIT": "200"
   },
+  // Short-term limits per minute (src/cf/rateLimit.ts). RATE_ADDRESS is high because a whole school shares one address.
+  "ratelimits": [
+    { "name": "RATE_ADDRESS", "namespace_id": "1001", "simple": { "limit": 1500, "period": 60 } },
+    { "name": "RATE_STUDENT", "namespace_id": "1002", "simple": { "limit": 120, "period": 60 } },
+    { "name": "RATE_AI", "namespace_id": "1003", "simple": { "limit": 8, "period": 60 } }
+  ],
   // Daily at 04:00 Ulaanbaatar time: delete old AI counters
   "triggers": { "crons": ["0 20 * * *"] },
   "observability": { "enabled": true }
