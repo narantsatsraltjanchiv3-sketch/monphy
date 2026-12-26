@@ -6,12 +6,14 @@ import { useAuth } from '../auth/useAuth'
 import { Button } from '../components/Button'
 import { Logo } from '../components/Logo'
 import { Markdown } from '../components/Markdown'
+import { ReportAnswer, type ReportContent } from '../components/ReportAnswer'
 import { Tex } from '../components/Tex'
 import { getFormula } from '../content/formulaRepo'
 import { formulaTex, symbolTex } from '../content/formulaText'
 import { getImage } from '../content/imageRepo'
 import type { AiEngine } from '../ai/engine'
 import { useAi } from '../ai/useAi'
+import { apiEnabled } from '../lib/api'
 import { budgetUsedUp, hasQuestionLimit, isMonthly, questionsLeft, useUsage } from '../lib/usage'
 import { useOnline } from '../lib/useOnline'
 import { imageFromFile, imageFromUrl } from '../teacher/imageData'
@@ -123,6 +125,8 @@ function Message({
   streaming,
   onRetry,
   onAnimate,
+  report,
+  onReported,
   monthly,
 }: {
   m: ChatMsg
@@ -131,6 +135,9 @@ function Message({
   onRetry: () => void
   /** Turn this answer's problem into an animation. */
   onAnimate?: () => void
+  /** What "Report a mistake" would send. Missing: no button. */
+  report?: ReportContent
+  onReported: () => void
   /** free plan: questions count per month */
   monthly?: boolean
 }) {
@@ -173,6 +180,11 @@ function Message({
             <span aria-hidden>▶</span>
             {t('teacher.animateThis')}
           </button>
+        )}
+        {report && !live && m.text && !m.error && (
+          <div>
+            <ReportAnswer content={report} sent={!!m.reported} onSent={onReported} />
+          </div>
         )}
         {m.error && (
           <div role="alert" className="mt-2 rounded-2xl bg-accent/5 p-3">
@@ -224,6 +236,20 @@ function TeacherChat({ engine, userId }: { engine: AiEngine; userId: string }) {
   const usage = useUsage(monphy)
   const monthUsedUp = monphy && !!usage && budgetUsedUp(usage)
   const outOfQuestions = monphy && !!usage && (questionsLeft(usage) === 0 || monthUsedUp)
+
+  const reportFor = (i: number): ReportContent => {
+    const asked = chat.messages
+      .slice(0, i)
+      .filter((x) => x.role === 'user')
+      .pop()
+    return {
+      grade,
+      style,
+      photo: !!asked?.attachments?.some((a) => a.kind === 'image'),
+      question: asked?.text ?? '',
+      answer: chat.messages[i].text,
+    }
+  }
 
   const [text, setText] = useState('')
   const [pending, setPending] = useState<Attachment[]>([])
@@ -487,6 +513,8 @@ function TeacherChat({ engine, userId }: { engine: AiEngine; userId: string }) {
               streaming={chat.streaming}
               onRetry={() => void chat.retry()}
               onAnimate={m.role === 'model' ? () => animateAnswer(i) : undefined}
+              report={m.role === 'model' && apiEnabled() ? reportFor(i) : undefined}
+              onReported={() => chat.markReported(m.id)}
             />
           ))}
         </ol>

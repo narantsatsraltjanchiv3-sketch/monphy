@@ -132,11 +132,16 @@ export function useTeacherChat({ userId, engine, lang, grade, difficulty, style 
 
   const stop = useCallback(() => abort.current?.abort(), [])
 
+  const markReported = useCallback(
+    (id: string) => update((all) => all.map((m) => (m.id === id ? { ...m, reported: true } : m))),
+    [update],
+  )
+
   const clear = useCallback(async () => {
     abort.current?.abort()
     await deleteChat(userId)
     update(() => [])
   }, [userId, update])
 
-  return { messages, loaded, streaming, send, retry, stop, clear }
+  return { messages, loaded, streaming, send, retry, stop, clear, markReported }
 }

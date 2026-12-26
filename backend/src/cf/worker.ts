@@ -8,6 +8,7 @@
  *   GET  /api/images[?grade=7[&topic=motion]]   GET /api/formulas[?topic=optics]
  *   GET  /api/progress    PUT /api/progress      GET /api/usage
  *   POST /api/ai          MonPhy AI, streamed word by word (text/event-stream)
+ *   POST /api/report      "Report a mistake": one question and answer, only when the student agrees (cf/reports.ts)
  *   POST /api/session     Google token → 30-day session cookie      DELETE /api/session   sign out
  *
  * Every /api route except health needs a Google ID token (Authorization: Bearer …) or MonPhy's session cookie
@@ -25,6 +26,7 @@ import { isSlug, MAX_PROGRESS_BYTES, parseProgressUpdate } from '../lib/validate
 import { d1UsageStore, deleteExpiredUsage, deleteProgress, formulaRows, getProgress, imageRows, updateProgress, type D1Like } from '../store/d1'
 import { setUsageStore, usageStore } from '../store/usageStore'
 import { forgetUsage, restoreUsage } from './deletedAccount'
+import { deleteExpiredReports, MAX_REPORT_BYTES, parseReport, saveReport } from './reports'
 import { CLEAR_COOKIE, createSession, deleteExpiredSessions, deleteSession, deleteUserSessions, isOwnOrigin, readSession, sessionCookie } from './session'
 
 export type Env = {
@@ -169,7 +171,7 @@ async function api(request: Request, env: Env, ctx: Ctx, path: string): Promise<
   if (path === '/ai' || path === '/ai/') return method === 'POST' ? ai(request, env, ctx, cors, user) : json(405, { error: 'method_not_allowed' }, cors)
 
   const route = `${method} ${path}`
-  const known = ['GET /images', 'GET /formulas', 'GET /progress', 'PUT /progress', 'GET /usage', 'DELETE /account']
+  const known = ['GET /images', 'GET /formulas', 'GET /progress', 'PUT /progress', 'GET /usage', 'DELETE /account', 'POST /report']
   if (!known.includes(route)) return json(404, { error: 'not_found' }, cors)
 
   if (!user) {
@@ -203,6 +205,11 @@ async function api(request: Request, env: Env, ctx: Ctx, path: string): Promise<
         const now = new Date().toISOString()
         return json(200, progressView(await updateProgress(env.DB, user.sub, parsed.value, now), now), cors)
       }
+      case 'POST /report': {
+        const parsed = parseReport(await readText(request, MAX_REPORT_BYTES))
+        if (!parsed.ok) return json(400, { error: 'bad_request', message: parsed.message }, cors)
+        return (await saveReport(env.DB, user.sub, parsed.value)) ? json(200, { ok: true }, cors) : json(429, { error: 'limit' }, cors)
+      }
       case 'DELETE /account': // "Delete my account"
         await deleteProgress(env.DB, user.sub)
         await forgetUsage(env.DB, user.sub) // all but the free count and a paid plan, under a scrambled ID
@@ -230,5 +237,6 @@ export default {
   async scheduled(_event: unknown, env: Env) {
     await deleteExpiredSessions(env.DB, Math.floor(Date.now() / 1000))
     await deleteExpiredUsage(env.DB, Math.floor(Date.now() / 1000))
+    await deleteExpiredReports(env.DB, Math.floor(Date.now() / 1000))
   },
 }

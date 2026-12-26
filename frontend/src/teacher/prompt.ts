@@ -174,6 +174,8 @@ export type ChatMsg = {
   attachments?: Attachment[]
   /** A failed/blocked answer: shown to the student, never sent to Gemini. */
   error?: string
+  /** The student reported a mistake in this answer. */
+  reported?: boolean
   createdAt: number
 }
 

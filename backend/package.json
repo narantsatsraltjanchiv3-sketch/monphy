@@ -22,7 +22,8 @@
     "cf:db:local": "wrangler d1 migrations apply monphy --local",
     "cf:db:remote": "wrangler d1 migrations apply monphy --remote",
     "cf:seed": "tsx scripts/cf-seed.ts",
-    "cf:plan": "tsx scripts/cf-set-plan.ts"
+    "cf:plan": "tsx scripts/cf-set-plan.ts",
+    "cf:reports": "tsx scripts/cf-reports.ts"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1181.0",

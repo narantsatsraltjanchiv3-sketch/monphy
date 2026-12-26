@@ -14,7 +14,7 @@ import { addCost, getPlan, getUsage, reserve, setPlan } from '../src/ai/usage'
 
 function fakeD1(): D1Like & { sqlite: DatabaseSync } {
   const sqlite = new DatabaseSync(':memory:')
-  for (const f of ['0001_init', '0002_sessions']) sqlite.exec(readFileSync(new URL(`../cf/migrations/${f}.sql`, import.meta.url), 'utf8'))
+  for (const f of ['0001_init', '0002_sessions', '0003_reports']) sqlite.exec(readFileSync(new URL(`../cf/migrations/${f}.sql`, import.meta.url), 'utf8'))
   const stmt = (sql: string, params: unknown[] = []): D1Stmt => {
     for (const p of params) if (p === undefined) throw new Error('D1_TYPE_ERROR: undefined is not supported') // like real D1
     const values = params as SQLInputValue[]
@@ -202,6 +202,43 @@ describe('stay signed in (session cookie)', () => {
     expect((await withCookie(phone, '/api/account', { method: 'DELETE' })).status).toBe(200)
     expect((await withCookie(laptop, '/api/usage')).status).toBe(401)
     expect(rows().map((r) => r.user_id)).toEqual(['someone-else'])
+  })
+})
+
+describe('report a mistake', () => {
+  const good = { reason: 'wrong', grade: 10, style: 'answer', photo: false, question: 'Гүйдэл?', answer: '**Хариу:** 2 А' }
+  const send = (body: unknown, init: { token?: string | null } = {}) => call('/api/report', { method: 'POST', body: JSON.stringify(body), ...init })
+  const rows = () => db.sqlite.prepare('SELECT * FROM reports').all() as Record<string, unknown>[]
+
+  test('saves the question and answer, and nothing about the student', async () => {
+    expect((await send(good)).status).toBe(200)
+    expect(rows()).toHaveLength(1)
+    expect(rows()[0]).toMatchObject({ reason: 'wrong', grade: 10, style: 'answer', photo: 0, question: 'Гүйдэл?', answer: '**Хариу:** 2 А' })
+    expect(JSON.stringify(rows()[0])).not.toContain(TEST_SUB)
+    expect(Object.keys(rows()[0]).sort()).toEqual(['answer', 'day', 'expires_at', 'grade', 'id', 'photo', 'question', 'reason', 'style'])
+  })
+
+  test('needs sign-in; junk, keys, extra fields and huge bodies are refused', async () => {
+    expect((await send(good, { token: null })).status).toBe(401)
+    const bad = [{ ...good, reason: 'x' }, { ...good, grade: 13 }, { ...good, style: 'x' }, { ...good, photo: 'data' }, { ...good, answer: ' ' }, { ...good, email: 'a@b.c' }, { ...good, question: `AIza${'x'.repeat(35)}` }, { ...good, question: 'x'.repeat(70_000) }, [], null]
+    for (const b of bad) expect((await send(b)).status, JSON.stringify(b)?.slice(0, 60)).toBe(400)
+    expect(rows()).toHaveLength(0)
+  })
+
+  test('at most 10 a day for one student; the AI questions are not touched', async () => {
+    for (let i = 0; i < 10; i++) expect((await send(good)).status).toBe(200)
+    expect((await send(good)).status).toBe(429)
+    expect(rows()).toHaveLength(10)
+    expect((await (await call('/api/usage')).json()).questions.used).toBe(0)
+  })
+
+  test('the daily cleanup deletes reports after 90 days', async () => {
+    await send(good)
+    await worker.scheduled({}, env)
+    expect(rows()).toHaveLength(1)
+    db.sqlite.exec("UPDATE reports SET expires_at = strftime('%s', 'now') - 1")
+    await worker.scheduled({}, env)
+    expect(rows()).toHaveLength(0)
   })
 })
 

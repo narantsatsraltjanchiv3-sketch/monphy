@@ -113,6 +113,12 @@ A new table or column: add `cf/migrations/0002_….sql`, then `npm run cf:db:rem
 npm run cf:plan -- --user <Google sub> --plan pro --months 1 --remote
 ```
 
+## Read the mistakes students reported
+```sh
+npm run cf:reports -- --remote
+```
+One question and answer each, sent only when the student agrees. No names, IDs or photos; deleted after 90 days.
+
 ## Run it on your computer
 ```sh
 npm run cf:db:local && npm run cf:seed   # once

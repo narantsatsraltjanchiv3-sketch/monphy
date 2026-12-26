@@ -267,7 +267,23 @@
       "steps": "Short calculation",
       "full": "Full explanation with an example"
     },
-    "signInAgain": "Sign in again"
+    "signInAgain": "Sign in again",
+    "report": {
+      "open": "Report a mistake",
+      "title": "What is wrong?",
+      "reasons": {
+        "wrong": "Wrong answer",
+        "unclear": "Hard to understand",
+        "language": "Language mistakes"
+      },
+      "about": "If you agree, this question and answer are sent to MonPhy to improve AI Bagsh. Your name, email and photos are not sent. They are deleted after 90 days. Don't send it if your question has private information.",
+      "send": "Agree and send",
+      "sending": "Sending…",
+      "sent": "Thank you! MonPhy got your report.",
+      "failed": "Couldn't send it. Please try again.",
+      "limit": "Enough reports were sent today. Please try again tomorrow.",
+      "offline": "You need internet to send it."
+    }
   },
   "visuals": {
     "title": "Visuals",
@@ -413,7 +429,7 @@
     },
     "data": {
       "title": "What MonPhy keeps",
-      "text": "With MonPhy AI, your question (and photo, if any) passes through MonPhy’s server to Google to get the answer. MonPhy does not store questions or answers; it only counts how many you asked.\nIf you use your own Gemini key, it is stored encrypted on this device only and goes straight to Google, never to MonPhy.\nAI Teacher chats are saved only on this device.\nMonPhy’s server keeps your favourite formulas, what you opened last, your plan and your question count."
+      "text": "With MonPhy AI, your question (and photo, if any) passes through MonPhy’s server to Google to get the answer. MonPhy does not store questions or answers; it only counts how many you asked. If a student agrees to send one with \"Report a mistake\", that question and answer are kept for 90 days without a name or photo.\nIf you use your own Gemini key, it is stored encrypted on this device only and goes straight to Google, never to MonPhy.\nAI Teacher chats are saved only on this device.\nMonPhy’s server keeps your favourite formulas, what you opened last, your plan and your question count."
     },
     "help": {
       "title": "Removing your data",
@@ -503,15 +519,15 @@
     "sections": {
       "device": {
         "title": "Kept only on your device",
-        "text": "Your name, email and profile picture from Google (to show who is signed in).\nYour chat with AI Bagsh.\nYour own Gemini key, if you add one (encrypted).\nA sign-in cookie that keeps you signed in for 30 days after you last used MonPhy. It is deleted when you sign out. On a shared computer, always sign out when you finish.\nYour language and light/dark choice.\nMonPhy's server never receives your chat history or your Gemini key."
+        "text": "Your name, email and profile picture from Google (to show who is signed in).\nYour chat with AI Bagsh.\nYour own Gemini key, if you add one (encrypted).\nA sign-in cookie that keeps you signed in for 30 days after you last used MonPhy. It is deleted when you sign out. On a shared computer, always sign out when you finish.\nYour language and light/dark choice.\nMonPhy's server does not receive your chat history or your Gemini key. Only a question and answer that you agree to send with \"Report a mistake\" goes there."
       },
       "server": {
         "title": "Kept on MonPhy's server",
-        "text": "Your Google account number (an ID from Google, not your name or email).\nA sign-in record: a scrambled copy of the cookie and your ID. It is deleted when you sign out, delete your account, or don't use MonPhy for 30 days.\nYour favorite formulas and the last thing you opened.\nYour plan (Free, Pro or Max) and until when it is paid.\nHow many AI questions and animations you used, and the AI cost for this month in ₮, to apply the plan limits. Old counters are deleted automatically."
+        "text": "Your Google account number (an ID from Google, not your name or email).\nA sign-in record: a scrambled copy of the cookie and your ID. It is deleted when you sign out, delete your account, or don't use MonPhy for 30 days.\nYour favorite formulas and the last thing you opened.\nYour plan (Free, Pro or Max) and until when it is paid.\nHow many AI questions and animations you used, and the AI cost for this month in ₮, to apply the plan limits. Old counters are deleted automatically.\nA question and answer you send with \"Report a mistake\", with the grade and the reason. They are kept without your name, email, ID or photo and deleted after 90 days. We don't record who sent them, so deleting your account does not delete them. How many reports you sent in a day is counted with your ID for a few days."
       },
       "ai": {
         "title": "AI Bagsh questions",
-        "text": "When you use MonPhy AI, your question (and photo, if you add one) goes through MonPhy's server to Google Gemini to make the answer. MonPhy does not store the question, the photo or the answer.\nIf you use your own Gemini key, your question goes straight from your device to Google, not through MonPhy.\nDo not write passwords, your address, phone number or other private information in the chat."
+        "text": "When you use MonPhy AI, your question (and photo, if you add one) goes through MonPhy's server to Google Gemini to make the answer. MonPhy does not store the question, the photo or the answer. Only if you agree to send them with \"Report a mistake\" does it store that question and answer (never the photo).\nIf you use your own Gemini key, your question goes straight from your device to Google, not through MonPhy (except when you report a mistake).\nDo not write passwords, your address, phone number or other private information in the chat."
       },
       "share": {
         "title": "Who else is involved",

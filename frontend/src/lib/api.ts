@@ -63,7 +63,7 @@ export async function fetchSignedIn(
 export async function apiRequest<T>(
   path: string,
   init: {
-    method?: 'GET' | 'PUT' | 'DELETE'
+    method?: 'GET' | 'PUT' | 'POST' | 'DELETE'
     body?: unknown
     timeoutMs?: number
     tokenTimeoutMs?: number
