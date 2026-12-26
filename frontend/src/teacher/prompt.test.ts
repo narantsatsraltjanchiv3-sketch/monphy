@@ -31,7 +31,7 @@ describe('system instruction', () => {
 
   test('answer styles: short by default, full only when chosen', () => {
     expect(buildSystemInstruction(9, 'medium')).toContain('Style: CALCULATION')
-    expect(buildSystemInstruction(9, 'medium', 'answer')).toContain('Style: ANSWERS ONLY')
+    expect(buildSystemInstruction(9, 'medium', 'answer')).toContain('Style: SHORT ANSWER')
     const full = buildSystemInstruction(9, 'medium', 'full')
     expect(full).toContain('Style: FULL EXPLANATION')
     expect(full).toContain('guide them with hints first')

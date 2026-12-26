@@ -71,9 +71,9 @@ function sendJson(sink: Sink, status: number, body: unknown) {
   sink.end()
 }
 
-const MAX_TOKENS = { answer: 1536, steps: 3072, full: 4096 } as const
+const MAX_TOKENS = { answer: 3072, steps: 3072, full: 4096 } as const
 /** Free plan: enough for one problem, not for a whole test in one photo. */
-const MAX_TOKENS_FREE = { answer: 768, steps: 1536, full: 2048 } as const
+const MAX_TOKENS_FREE = { answer: 1536, steps: 1536, full: 2048 } as const
 
 export const meterFor = (r: AiRequest): Meter => (r.kind === 'animation' ? 'animation' : 'question')
 

@@ -143,7 +143,7 @@ test('answer style buttons: "Answers only" changes the instruction and is rememb
     await screen.findByText((_, el) => el?.tagName === 'P' && el.textContent === 'Хариу: A'),
   ).toBeInTheDocument()
   const sent = bodies().find((b) => b.systemInstruction)
-  expect(sent.systemInstruction.parts[0].text).toContain('Style: ANSWERS ONLY')
+  expect(sent.systemInstruction.parts[0].text).toContain('Style: SHORT ANSWER')
   expect(JSON.parse(localStorage.getItem('monphy.teacher.settings')!).style).toBe('answer')
 })
 

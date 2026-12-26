@@ -263,7 +263,7 @@
     },
     "animateThis": "Make an animation",
     "styleHints": {
-      "answer": "Answers only (1. A, 2. B…)",
+      "answer": "A few lines and the answer",
       "steps": "Short calculation",
       "full": "Full explanation with an example"
     },

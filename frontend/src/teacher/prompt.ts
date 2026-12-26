@@ -25,9 +25,11 @@ export const BASE_INSTRUCTION =
 /** The answer style decides the length. It wins over anything else that asks for more. */
 const STYLE_RULES: Record<AnswerStyle, string> = {
   answer:
-    'Style: ANSWERS ONLY. For each problem give only the final answer, numbered like the problems ("1. A" for multiple choice, "2. $5$ м/с²" for numbers). ' +
-    'After each answer add ONE short line with the key formula or reason (at most 15 words). ' +
-    'No explanations, no theory, no examples, no check question. Follow this style even if the level below asks for more.',
+    'Style: SHORT ANSWER. Work it out BEFORE you state a result: never write the answer first. ' +
+    'For each problem, numbered like the problems, write the calculation in 1 to 5 very short lines of formulas with the numbers put in (one line per step, almost no words), and check the arithmetic of each line. ' +
+    'Then end the problem with one line "**Хариу:**" ("**Answer:**" in English) with every quantity asked for, with units, or the letter for multiple choice. ' +
+    'For a question without calculation, give one short reason and then the answer. ' +
+    'No Given or Find lists, no theory, no examples, no check question. Follow this style even if the level below asks for more.',
   steps:
     'Style: CALCULATION. For each problem write only: Given (Өгөгдсөн), Find (Олох), Formula (Томьёо), substitution and calculation (Бодолт), and the Answer (Хариу) in bold with units; in Mongolian use exactly these Mongolian labels. ' +
     'Write each label in bold with a colon, exactly like **Өгөгдсөн:** or **Хариу:**. ' +

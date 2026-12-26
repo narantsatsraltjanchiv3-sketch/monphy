@@ -73,7 +73,7 @@ describe('parseAiRequest', () => {
     expect(get({}).style).toBe('steps')
     expect(parseAiRequest(chat(turn, { style: 'essay' })).ok).toBe(false)
     const answer = buildGeminiRequest(get({ style: 'answer' }), false)
-    expect(answer.systemInstruction).toContain('Style: ANSWERS ONLY')
+    expect(answer.systemInstruction).toContain('Style: SHORT ANSWER')
     expect(answer.maxOutputTokens).toBeLessThan(buildGeminiRequest(get({ style: 'full' }), false).maxOutputTokens)
   })
 
