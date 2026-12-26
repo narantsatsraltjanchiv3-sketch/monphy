@@ -109,9 +109,9 @@ test('the combined manifest (public/videos): 120 grade 6 Shorts and 25 separate 
   expect(lessons[0].title.mn).toBe('Энерги ба хөдөлгөөн')
 
   const careers = parseCareerVideos(json, '/videos')
-  expect(careers).toHaveLength(45)
+  expect(careers).toHaveLength(65)
   expect(careers.map((c) => c.id)).toEqual(
-    Array.from({ length: 45 }, (_, i) => `career-${String(i + 1).padStart(2, '0')}`),
+    Array.from({ length: 65 }, (_, i) => `career-${String(i + 1).padStart(2, '0')}`),
   )
   expect(careers[0]).toMatchObject({
     title: { mn: 'Геофизикч', en: 'Geophysicist' },

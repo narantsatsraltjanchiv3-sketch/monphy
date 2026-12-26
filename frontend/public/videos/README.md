@@ -8,7 +8,7 @@ For local work, clone it next to this repo: `git clone https://github.com/narant
 
 - `manifest.json`: the index of all videos. Start here.
   - `physics`: series "Амьдрал дахь физик (Physics in Our Life)", grade 6. Chapters → lessons → 120 Shorts (15–25 s each).
-  - `careers`: series "Ирээдүйн инженер (Future Engineer)", grades 10–12. 45 career videos (about 62–66 s each).
+  - `careers`: series "Ирээдүйн инженер (Future Engineer)", grades 10–12. 65 career videos (about 62–66 s each).
 - `physics/chapter-N/<lesson>/`: a poster `.jpg` and Mongolian captions (`.mn.vtt`, `.mn.srt`) for each Short.
 - `careers/`: a poster and captions for each career video.
 
@@ -22,7 +22,7 @@ Every video entry has:
 - `transcript_mn`: the full Mongolian narration
 - `duration_s`, `size_bytes`, `width`, `height`, `fps`
 
-All videos are vertical 9:16, H.264 video with AAC audio. Most are 720×1280 at 60 fps; career videos 16–45 are 360×640 at 30 fps.
+All videos are vertical 9:16, H.264 video with AAC audio. Most are 720×1280 at 60 fps; career videos 16–65 are 360×640 at 30 fps.
 
 ## Playing a video
 

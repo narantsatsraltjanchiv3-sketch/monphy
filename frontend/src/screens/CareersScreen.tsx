@@ -5,7 +5,7 @@ import { VideoGrid, VideoPlayer } from '../components/VideoGallery'
 import { getCareerVideos } from '../content/animations'
 import { useAsync } from '../lib/useAsync'
 
-/** /careers/:animationId? — "Ирээдүйн инженер": 45 career videos (≈1 min each) and the player. */
+/** /careers/:animationId? — "Ирээдүйн инженер": 65 career videos (≈1 min each) and the player. */
 export function CareersScreen() {
   const { t } = useTranslation()
   const { animationId } = useParams()

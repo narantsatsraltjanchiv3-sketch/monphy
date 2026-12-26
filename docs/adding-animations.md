@@ -6,7 +6,7 @@ MonPhy shows two series of vertical 9:16 videos with Mongolian captions, both li
 | Series | Where in the app | What |
 |---|---|---|
 | `physics`: «Амьдрал дахь физик» | **Ерөнхий боловсрол → 6-р анги → Animation** | 120 Shorts (15–25 s) in 8 lessons |
-| `careers`: «Ирээдүйн инженер» | Home → **Ирээдүйн инженер** (`/careers`) | 45 career videos (≈62–66 s), grades 10–12 |
+| `careers`: «Ирээдүйн инженер» | Home → **Ирээдүйн инженер** (`/careers`) | 65 career videos (≈62–66 s), grades 10–12 |
 
 ## What is where
 - **Posters, captions and the manifest** (≈28 MB) are in git under `frontend/public/videos/` and ship with the app
@@ -31,4 +31,4 @@ The reader (`frontend/src/content/animations.ts`) uses `physics` for the grade p
 careers page. For each video it takes `video_url` (or any `.mp4` path), the poster (`.jpg`/`.png`/`.webp`),
 captions (`.mn.vtt`), `title_mn` / `title_en`, `transcript_mn` and `duration_s`. Lessons come from `code`
 (e.g. `1.1`) or the id prefix (`1.1-01` → `1.1`). The test `animations.test.ts` checks that the manifest gives
-120 Shorts and 45 career videos and that every poster and caption file it names exists.
+120 Shorts and 65 career videos and that every poster and caption file it names exists.

@@ -146,7 +146,7 @@ test('grade 6 shows animations from the manifest and plays one with captions', a
   }
 })
 
-test('home: "Ирээдүйн инженер" card opens the 45 career videos from the real manifest', async () => {
+test('home: "Ирээдүйн инженер" card opens the 65 career videos from the real manifest', async () => {
   const { resetAnimationCache } = await import('../../content/animations')
   resetAnimationCache()
   const real = JSON.stringify(videosManifest)
@@ -166,7 +166,7 @@ test('home: "Ирээдүйн инженер" card opens the 45 career videos fr
     ).toBeGreaterThanOrEqual(45)
     fireEvent.click(screen.getByRole('link', { name: /Робот техникийн инженер/ }))
     const dialog = await screen.findByRole('dialog')
-    expect(within(dialog).getByText('15 / 45')).toBeInTheDocument()
+    expect(within(dialog).getByText('15 / 65')).toBeInTheDocument()
     const video = dialog.querySelector('video')!
     expect(video.getAttribute('src')).toMatch(/^https:\/\/.+career-15-.+\.mp4$/)
     expect(video).not.toHaveAttribute('crossorigin') // captions are on our own server
